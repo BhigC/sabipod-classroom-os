@@ -30,10 +30,12 @@
   --accent-primary: #1D4ED8;
   --accent-primary-hover: #1E40AF;
   --accent-ochre: #B45309;
+  --accent-ochre-hover: #92400E;
   --accent-ochre-soft: #FDE68A;
   --accent-sun: #F59E0B;
 
   --status-success: #047857;
+  --status-success-hover: #065F46;
   --status-success-bg: #ECFDF5;
   --status-warning: #B45309;
   --status-warning-bg: #FFFBEB;

@@ -40,7 +40,7 @@ button {
   transition: background-color 0.12s ease, transform 0.08s ease;
 }
 
-button:hover:not(:disabled) {
+button:hover:not(:disabled):not(.btn-primary):not(.btn-success):not(.btn-ochre) {
   background-color: var(--bg-surface-muted);
 }
 
@@ -77,6 +77,7 @@ button:disabled {
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
 }
 
 .btn-success {
@@ -85,10 +86,20 @@ button:disabled {
   color: #FFFFFF;
 }
 
+.btn-success:hover:not(:disabled) {
+  background-color: var(--status-success-hover);
+  border-color: var(--status-success-hover);
+}
+
 .btn-ochre {
   background-color: var(--accent-ochre);
   border-color: var(--accent-ochre);
   color: #FFFFFF;
+}
+
+.btn-ochre:hover:not(:disabled) {
+  background-color: var(--accent-ochre-hover);
+  border-color: var(--accent-ochre-hover);
 }
 
 .app-shell {
