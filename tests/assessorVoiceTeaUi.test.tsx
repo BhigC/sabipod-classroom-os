@@ -1,0 +1,378 @@
+import 'fake-indexeddb/auto';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { EgraAssessor } from '../src/components/teacher/EgraAssessor';
+import { PrintKitView } from '../src/components/teacher/PrintKitView';
+import { VoicePackStudio } from '../src/components/teacher/VoicePackStudio';
+import { TeaSimulator } from '../src/components/judge/TeaSimulator';
+import { App } from '../src/App';
+import { buildSampleNigerianClassroom } from '../src/storage/seed';
+import { createSomaLoopStore } from '../src/storage/db';
+import { getLanguagePack } from '../src/data/languagePacks';
+
+describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
+  const originalMediaDevices = Object.getOwnPropertyDescriptor(navigator, 'mediaDevices');
+  const originalMediaRecorder = Object.getOwnPropertyDescriptor(globalThis, 'MediaRecorder');
+  const originalCreateObjectURL = Object.getOwnPropertyDescriptor(URL, 'createObjectURL');
+  const originalRevokeObjectURL = Object.getOwnPropertyDescriptor(URL, 'revokeObjectURL');
+  const originalOnLine = Object.getOwnPropertyDescriptor(navigator, 'onLine');
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+    if (originalMediaDevices) {
+      Object.defineProperty(navigator, 'mediaDevices', originalMediaDevices);
+    } else {
+      delete (navigator as unknown as { mediaDevices?: unknown }).mediaDevices;
+    }
+    if (originalMediaRecorder) {
+      Object.defineProperty(globalThis, 'MediaRecorder', originalMediaRecorder);
+    } else {
+      delete (globalThis as unknown as { MediaRecorder?: unknown }).MediaRecorder;
+    }
+    if (originalCreateObjectURL) {
+      Object.defineProperty(URL, 'createObjectURL', originalCreateObjectURL);
+    } else {
+      delete (URL as unknown as { createObjectURL?: unknown }).createObjectURL;
+    }
+    if (originalRevokeObjectURL) {
+      Object.defineProperty(URL, 'revokeObjectURL', originalRevokeObjectURL);
+    } else {
+      delete (URL as unknown as { revokeObjectURL?: unknown }).revokeObjectURL;
+    }
+    if (originalOnLine) {
+      Object.defineProperty(navigator, 'onLine', originalOnLine);
+    }
+  });
+
+  it('shows 5-consecutive-miss early-stop warning in EGRA Assessor and displays cohort +pp gain', () => {
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    render(
+      <EgraAssessor
+        childrenList={seed.children}
+        assessments={seed.assessments}
+        activeLanguage="en-NG"
+        onSaveAssessment={vi.fn()}
+      />,
+    );
+    expect(screen.getByText(/Moonshot Target/i)).toBeInTheDocument();
+    const letterButtons = screen.getAllByTestId(/^egra-letter-/);
+    expect(letterButtons).toHaveLength(20);
+    for (let i = 0; i < 5; i++) fireEvent.click(letterButtons[i]); // mark first 5 missed
+    expect(screen.getByText(/Early-Stop Rule/i)).toBeInTheDocument();
+  });
+
+  it('displays $18.43/yr default Moonshot PASS and switches to <$10 Core Hardware-Light preset', () => {
+    render(<TeaSimulator />);
+    expect(screen.getByText(/\$18\.43/)).toBeInTheDocument();
+    expect(screen.getByText(/Moonshot.*PASS/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Core Hardware-Light/i }));
+    expect(screen.getByText(/Core.*PASS/i)).toBeInTheDocument();
+  });
+
+  it('renders unrecorded Teacher Voice badges and supports offline Voice Pack JSON import', async () => {
+    const store = await createSomaLoopStore(`voice-ui-${Date.now()}`);
+    render(<VoicePackStudio activeLanguage="yo-NG" store={store} />);
+    expect(screen.getAllByText(/Record Teacher Voice/i).length).toBeGreaterThan(0);
+
+    // Export from a donor store with 1 clip and import into this studio
+    const donor = await createSomaLoopStore(`voice-donor-${Date.now()}`);
+    const yoPack = getLanguagePack('yo-NG');
+    const firstAudioId = yoPack.literacySkills[0].items[0].audioPromptId;
+    await donor.saveTeacherVoiceBlob({
+      promptKey: firstAudioId,
+      languageCode: 'yo-NG',
+      kind: 'single',
+      durationMs: 1100,
+      blob: new Blob([new Uint8Array([1, 2, 3, 4])], { type: 'audio/webm' }),
+      updatedAt: '2026-12-10T10:00:00.000Z',
+    });
+    const packJson = await donor.exportTeacherVoicePack('yo-NG');
+
+    fireEvent.change(screen.getByLabelText(/Paste Voice Pack JSON/i), {
+      target: { value: packJson },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Import Voice Pack/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/Imported 1/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/✓ Recorded/i).length).toBeGreaterThanOrEqual(1);
+    });
+  });
+
+  it('supports Child Stimulus View toggle, 60s timer, saving EGRA/EGMA assessment, and anonymized CSV download', () => {
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onSaveAssessment = vi.fn();
+
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => 'blob:egra-csv'),
+    });
+    const revokeSpy = vi.fn();
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      configurable: true,
+      value: revokeSpy,
+    });
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    render(
+      <EgraAssessor
+        childrenList={seed.children}
+        assessments={seed.assessments}
+        activeLanguage="en-NG"
+        onSaveAssessment={onSaveAssessment}
+      />,
+    );
+
+    // Toggle to Child Stimulus View and back
+    fireEvent.click(screen.getByRole('button', { name: /Child Stimulus View/i }));
+    expect(screen.getByTestId('child-stimulus-sheet')).toBeInTheDocument();
+    expect(screen.getByText(/Ada has a red mat by the door\./i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Back to Assessor/i }));
+
+    // Verify 60s countdown timer ticks cleanly and computes CLPM from elapsed seconds
+    vi.useFakeTimers();
+    fireEvent.click(screen.getAllByRole('button', { name: /Start 60s Timer/i })[0]);
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(screen.getByTestId('letter-timer-pill')).toHaveTextContent(/55s left/i);
+    fireEvent.click(screen.getByRole('button', { name: /Pause Timer/i }));
+    vi.useRealTimers();
+
+    // Select learner, snapshot, mark 2 letters missed, check 2 comprehension boxes, mark 1 number missed
+    fireEvent.change(screen.getByLabelText(/Select Learner/i), { target: { value: 'CL1-03' } });
+    fireEvent.change(screen.getByLabelText(/Snapshot/i), { target: { value: 'endline' } });
+
+    const letters = screen.getAllByTestId(/^egra-letter-/);
+    fireEvent.click(letters[0]);
+    fireEvent.click(letters[1]);
+
+    const compBoxes = screen.getAllByTestId(/^egra-comp-/);
+    expect(compBoxes).toHaveLength(3);
+    fireEvent.click(compBoxes[0]);
+    fireEvent.click(compBoxes[1]);
+
+    const numbers = screen.getAllByTestId(/^egma-number-/);
+    expect(numbers).toHaveLength(15);
+    fireEvent.click(numbers[0]);
+
+    fireEvent.click(screen.getByRole('button', { name: /Save Assessment/i }));
+    expect(onSaveAssessment).toHaveBeenCalledTimes(1);
+    expect(onSaveAssessment).toHaveBeenCalledWith(
+      expect.objectContaining({
+        childId: 'CL1-03',
+        languageCode: 'en-NG',
+        snapshot: 'endline',
+        literacy: expect.objectContaining({
+          letterCorrect: 18,
+          letterElapsedSec: 5,
+          clpm: 216,
+          wordCorrect: 10,
+          comprehensionCorrect: 2,
+        }),
+        numeracy: expect.objectContaining({
+          numberIdCorrect: 14,
+          quantityCorrect: 6,
+          operationsCorrect: 10,
+          mastered: true,
+        }),
+      }),
+    );
+
+    // CSV download with deferred revokeObjectURL
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole('button', { name: /Export Anonymized CSV/i }));
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    expect(revokeSpy).not.toHaveBeenCalled();
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(revokeSpy).toHaveBeenCalledWith('blob:egra-csv');
+  });
+
+  it('renders PrintKitView with 1-page stimulus sheet, cut-out badges (or 16 sample badges), and triggers window.print()', () => {
+    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+
+    const { rerender } = render(
+      <PrintKitView childrenList={seed.children} activeLanguage="en-NG" />,
+    );
+    expect(screen.getByText(/Print Kit/i, { selector: 'h2, h3' })).toBeInTheDocument();
+    expect(screen.getByText(/Ada has a red mat by the door\./i)).toBeInTheDocument();
+    expect(screen.getAllByTestId('badge-cutout-card')).toHaveLength(12);
+
+    fireEvent.click(screen.getByRole('button', { name: /Print Stimulus & Badge Kit/i }));
+    expect(printSpy).toHaveBeenCalledTimes(1);
+
+    // When roster is empty, prints 16 sample cut-out badges
+    rerender(<PrintKitView childrenList={[]} activeLanguage="sw-KE" />);
+    expect(screen.getAllByTestId('badge-cutout-card')).toHaveLength(16);
+  });
+
+  it('handles live teacher voice recording, track cleanup, mic-error fallback, and JSON export in VoicePackStudio', async () => {
+    const store = await createSomaLoopStore(`voice-rec-${Date.now()}`);
+    const stopTrack = vi.fn();
+
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockRejectedValueOnce(new Error('Mic unavailable')),
+      },
+    });
+
+    render(<VoicePackStudio activeLanguage="en-NG" store={store} />);
+    const recordButtons = screen.getAllByRole('button', { name: /Record/i });
+    await act(async () => {
+      fireEvent.click(recordButtons[0]);
+    });
+    expect(screen.getByRole('alert')).toHaveTextContent(/Microphone/i);
+
+    // Valid recording flow + cleanup + export
+    class FakeMediaRecorder {
+      state: RecordingState = 'inactive';
+      mimeType = 'audio/webm';
+      ondataavailable: ((ev: BlobEvent) => void) | null = null;
+      onstop: ((ev: Event) => void) | null = null;
+      static isTypeSupported = () => true;
+      start() {
+        this.state = 'recording';
+      }
+      stop() {
+        this.state = 'inactive';
+        this.ondataavailable?.({
+          data: new Blob([new Uint8Array(64)], { type: 'audio/webm' }),
+        } as BlobEvent);
+        this.onstop?.(new Event('stop'));
+      }
+    }
+    Object.defineProperty(globalThis, 'MediaRecorder', {
+      configurable: true,
+      value: FakeMediaRecorder,
+    });
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn(async () => ({
+          getTracks: () => [{ stop: stopTrack }],
+        })),
+      },
+    });
+
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('button', { name: /Record/i })[0]);
+    });
+    const stopBtn = screen.getByRole('button', { name: /Stop Recording/i });
+    await act(async () => {
+      fireEvent.click(stopBtn);
+    });
+
+    await waitFor(() => {
+      expect(screen.getAllByText(/✓ Recorded/i).length).toBeGreaterThanOrEqual(1);
+    });
+    expect(stopTrack).toHaveBeenCalled();
+
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => 'blob:voice-pack-json'),
+    });
+    const revokeSpy = vi.fn();
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      configurable: true,
+      value: revokeSpy,
+    });
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole('button', { name: /Export Voice Pack/i }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(50);
+    });
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    expect(revokeSpy).not.toHaveBeenCalled();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    expect(revokeSpy).toHaveBeenCalledWith('blob:voice-pack-json');
+  });
+
+  it('updates TeaSimulator sliders, presets, and exports Appendix C CSV', () => {
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => 'blob:tea-csv'),
+    });
+    const revokeSpy = vi.fn();
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      configurable: true,
+      value: revokeSpy,
+    });
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    render(<TeaSimulator />);
+    expect(screen.getByText(/\$21\.57/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Small Rural/i }));
+    expect(screen.getByText(/Moonshot.*PASS/i)).toBeInTheDocument();
+
+    // Push studentsPerClass down to 10 so fixed classroom OpEx exceeds $40 cap
+    fireEvent.change(screen.getByLabelText(/Students per Class \(number\)/i), {
+      target: { value: '10' },
+    });
+    expect(screen.getByText(/Moonshot.*FAIL/i)).toBeInTheDocument();
+
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole('button', { name: /Export Appendix C CSV/i }));
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(revokeSpy).toHaveBeenCalledWith('blob:tea-csv');
+  });
+
+  it('boots root App, loads 12-child sample classroom in 1 tap, tracks offline badge, and wires Teacher tabs', async () => {
+    const dbName = `somaloop-app-test-${Date.now()}`;
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
+
+    render(<App dbName={dbName} />);
+
+    // Welcome card appears when roster is empty
+    const loadSampleBtn = await screen.findByRole('button', {
+      name: /Load Sample 12-Child Nigerian Classroom/i,
+    });
+    expect(screen.getByTestId('offline-status-pill')).toHaveTextContent(/Offline Ready/i);
+
+    // Offline event flips status pill cleanly
+    act(() => {
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+      window.dispatchEvent(new Event('offline'));
+    });
+    expect(screen.getByTestId('offline-status-pill')).toHaveTextContent(/Offline Mode/i);
+
+    // Load 12-child sample classroom -> POD-1 badges appear (6 kids)
+    await act(async () => {
+      fireEvent.click(loadSampleBtn);
+    });
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Amina/i })).toBeInTheDocument();
+    });
+
+    // Switch to Teacher mode and unlock with default PIN '1234'
+    fireEvent.click(screen.getByRole('button', { name: /Teacher Mode/i }));
+    const pinInput = await screen.findByLabelText(/Teacher PIN/i);
+    fireEvent.change(pinInput, { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: /Unlock/i }));
+
+    // Verify all 4 newly wired tabs render real components
+    fireEvent.click(screen.getByRole('tab', { name: /EGRA\/EGMA/i }));
+    expect(screen.getByText(/Moonshot Target/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /Voice Studio/i }));
+    expect(screen.getAllByText(/Record Teacher Voice/i).length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('tab', { name: /TEA Judge Hub/i }));
+    expect(screen.getByText(/\$18\.43/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /Print Kit/i }));
+    expect(within(screen.getByRole('tabpanel')).getByText(/Print Kit/i, { selector: 'h2, h3' })).toBeInTheDocument();
+  });
+});

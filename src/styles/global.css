@@ -283,9 +283,27 @@ button:disabled {
 
   .no-print,
   .app-topbar,
+  .app-utility-strip,
+  .teacher-tabs,
+  .teacher-reminder-banner,
   nav,
   button.no-print {
     display: none !important;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-badge-sheet {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .print-stimulus-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .app-main {
@@ -1501,5 +1519,593 @@ button:disabled {
 
   .teacher-tab-btn {
     flex: 0 0 auto;
+  }
+}
+
+/* App Shell Utility Strip & Welcome Card */
+.app-utility-strip {
+  background-color: #0f1d38;
+  color: var(--ink-on-dark);
+  padding: 6px var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border-bottom: 1px solid rgba(255, 251, 244, 0.14);
+}
+
+.app-utility-strip__left,
+.app-utility-strip__modes,
+.app-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-utility-note {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.app-utility-btn {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+
+.app-welcome-wrap {
+  max-width: 1080px;
+  margin: var(--space-3) auto 0;
+  padding: 0 var(--space-4);
+}
+
+.app-welcome-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background-color: var(--bg-surface-warm);
+  border-color: var(--accent-ochre);
+}
+
+/* EGRA / EGMA Assessor UI */
+.egra-cohort-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.egra-stat-tile {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.egra-stat-tile__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.egra-stat-tile__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.egra-stat-tile__meta {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.egra-form-bar,
+.egra-toolbar-actions,
+.egra-timer-controls,
+.egra-save-bar,
+.egra-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.egra-save-bar {
+  justify-content: space-between;
+}
+
+.egra-sec-input-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.egra-sec-input {
+  width: 68px;
+  min-height: var(--touch-teacher-min);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  font-weight: 700;
+}
+
+.egra-tap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.egra-tap-grid--words {
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+}
+
+.egra-item-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: var(--space-2);
+  background-color: var(--bg-canvas);
+}
+
+.egra-item-btn__main {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.egra-item-btn__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--status-success);
+}
+
+.egra-item-btn--missed {
+  background-color: var(--status-danger-bg);
+  border-color: var(--status-danger);
+  color: var(--status-danger);
+}
+
+.egra-item-btn--missed .egra-item-btn__main {
+  text-decoration: line-through;
+}
+
+.egra-item-btn--missed .egra-item-btn__tag {
+  color: var(--status-danger);
+}
+
+.egra-story-preview {
+  margin: var(--space-2) 0;
+  padding-left: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.egra-comp-list,
+.egra-num-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.egra-stimulus-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.egra-stimulus-heading {
+  margin: 0 0 var(--space-2);
+  font-size: 1.1rem;
+}
+
+.egra-stimulus-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.egra-stimulus-grid--words {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.egra-stimulus-cell {
+  padding: var(--space-3);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background-color: var(--bg-canvas);
+}
+
+.egra-stimulus-story {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
+.egra-stimulus-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+
+.egra-stimulus-pair-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: var(--space-3);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-md);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* Print Kit UI */
+.print-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.print-sheet__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink-primary);
+  padding-bottom: var(--space-2);
+}
+
+.print-sheet__title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.print-sheet__meta {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.print-stimulus-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+.print-grid {
+  display: grid;
+  gap: 6px;
+}
+
+.print-grid--letters {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.print-grid--words {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.print-grid--pairs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.print-cell {
+  border: 1.5px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.print-cell--large {
+  font-size: 1.25rem;
+}
+
+.print-story-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  font-size: 1.05rem;
+}
+
+.print-pair-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1.5px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+
+.print-pair-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 60px;
+}
+
+.print-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ink-primary);
+}
+
+.print-pair-num {
+  font-weight: 800;
+}
+
+.print-pair-sep {
+  opacity: 0.5;
+}
+
+.print-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.badge-cutout {
+  border: 2px dashed var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--bg-surface);
+}
+
+.badge-cutout__swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  border: 2px solid var(--ink-primary);
+}
+
+.badge-cutout__name {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.badge-cutout__meta,
+.badge-cutout__pattern {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+/* Teacher Voice Pack Studio */
+.voice-import-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0;
+}
+
+.voice-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.voice-search-label {
+  min-width: 220px;
+}
+
+.voice-prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.voice-prompt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+}
+
+.voice-prompt-row__info {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.voice-prompt-row__badges,
+.voice-prompt-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.voice-prompt-row__spoken {
+  font-weight: 700;
+}
+
+.voice-prompt-meta {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+/* Appendix C TEA / LCOP Simulator */
+.tea-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.tea-status-banner {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 2px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tea-kpi-main {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.tea-kpi-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.tea-kpi-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.tea-kpi-unit {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.tea-kpi-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tea-params-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.tea-param-row {
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.tea-param-row__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: 4px;
+}
+
+.tea-param-row__unit {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.tea-param-row__inputs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tea-param-row__inputs input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent-primary);
+}
+
+.tea-number-input {
+  width: 84px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  font-weight: 700;
+}
+
+.tea-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.tea-table th,
+.tea-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tea-table th:last-child,
+.tea-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tea-table__subtotal td {
+  font-weight: 700;
+  background-color: var(--bg-canvas);
+}
+
+.tea-table__total td {
+  font-weight: 800;
+  background-color: var(--bg-surface-warm);
+  border-top: 2px solid var(--accent-ochre);
+}
+
+@media (max-width: 820px) {
+  .egra-cohort-stats,
+  .voice-import-grid,
+  .print-grid--pairs,
+  .print-badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .egra-cohort-stats,
+  .voice-import-grid,
+  .print-grid--letters,
+  .print-grid--words,
+  .print-grid--pairs,
+  .print-badge-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

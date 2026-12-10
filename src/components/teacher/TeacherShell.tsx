@@ -9,10 +9,14 @@ import {
   type LanguageCode,
   type SkillProgress,
 } from '../../types/domain';
+import { EgraAssessor } from './EgraAssessor';
+import { PrintKitView } from './PrintKitView';
 import { QrSyncPanel } from './QrSyncPanel';
 import { RosterManager } from './RosterManager';
 import { SpotCheckQueue, filterPendingSpotChecks } from './SpotCheckQueue';
 import { TarlDashboard } from './TarlDashboard';
+import { VoicePackStudio } from './VoicePackStudio';
+import { TeaSimulator } from '../judge/TeaSimulator';
 
 export type TeacherTabId =
   | 'tarl'
@@ -64,21 +68,12 @@ const TEACHER_TABS: ReadonlyArray<{ id: TeacherTabId; label: string }> = [
   { id: 'print', label: 'Print Kit' },
 ];
 
-function PlaceholderPanel({ title, detail }: { title: string; detail: string }) {
-  return (
-    <section className="card teacher-placeholder-card">
-      <h2 className="teacher-section-title">{title}</h2>
-      <p className="teacher-section-subtitle">{detail}</p>
-    </section>
-  );
-}
-
 /**
  * PIN-gated Teacher Command Center Shell:
  * - Protects classroom controls behind `settings.teacherPin`
  * - Shows a non-blocking dismissible banner when still using default PIN `'1234'`
  * - Hosts TaRL Copilot, 15s Spot-Check Queue, Bidirectional QR Sync, Roster Manager,
- *   and clean render slots for EGRA/EGMA, Voice Studio, TEA Judge Hub, and Print Kit.
+ *   EGRA/EGMA Assessor, Teacher Voice Studio, Appendix C TEA Judge Hub, and Print Kit.
  */
 export function TeacherShell({
   childrenList,
@@ -98,6 +93,7 @@ export function TeacherShell({
   onLoadSeedClassroom,
   onClearClassroom,
   onSwitchToChildPod,
+  onSaveAssessment,
   renderEgraTab,
   renderVoiceTab,
   renderTeaTab,
@@ -111,6 +107,7 @@ export function TeacherShell({
 
   const [localChildren, setLocalChildren] = useState<ChildProfile[]>(childrenList);
   const [localProgress, setLocalProgress] = useState<SkillProgress[]>(progress);
+  const [localAssessments, setLocalAssessments] = useState<AssessmentRecord[]>(assessments);
   const [localSettings, setLocalSettings] = useState<AppSettings>(settings);
 
   useEffect(() => {
@@ -120,6 +117,10 @@ export function TeacherShell({
   useEffect(() => {
     setLocalProgress(progress);
   }, [progress]);
+
+  useEffect(() => {
+    setLocalAssessments(assessments);
+  }, [assessments]);
 
   useEffect(() => {
     setLocalSettings(settings);
@@ -166,6 +167,17 @@ export function TeacherShell({
     setLocalChildren(merged.children);
     setLocalProgress(merged.progress);
     onSyncMerged(merged);
+  };
+
+  const handleSaveAssessment = (record: AssessmentRecord) => {
+    setLocalAssessments((prev) => {
+      const idx = prev.findIndex((item) => item.id === record.id);
+      return idx >= 0
+        ? prev.map((item) => (item.id === record.id ? record : item))
+        : [...prev, record];
+    });
+    void store.saveAssessment(record).catch(() => {});
+    onSaveAssessment?.(record);
   };
 
   if (!unlocked) {
@@ -325,7 +337,7 @@ export function TeacherShell({
             <TarlDashboard
               childrenList={localChildren}
               progress={localProgress}
-              assessments={assessments}
+              assessments={localAssessments}
               activeLanguage={activeLanguage}
             />
           )}
@@ -356,9 +368,11 @@ export function TeacherShell({
             (renderEgraTab ? (
               renderEgraTab()
             ) : (
-              <PlaceholderPanel
-                title="EGRA/EGMA 1-Minute Assessor"
-                detail="Oral 1-minute literacy & numeracy assessor with baseline/midline/endline +pp tracking connects here."
+              <EgraAssessor
+                childrenList={localChildren}
+                assessments={localAssessments}
+                activeLanguage={activeLanguage}
+                onSaveAssessment={handleSaveAssessment}
               />
             ))}
 
@@ -366,10 +380,7 @@ export function TeacherShell({
             (renderVoiceTab ? (
               renderVoiceTab()
             ) : (
-              <PlaceholderPanel
-                title="Voice Studio"
-                detail="Offline Teacher Voice Pack recorder and JSON bundle exporter connects here."
-              />
+              <VoicePackStudio activeLanguage={activeLanguage} store={store} />
             ))}
 
           {activeTab === 'roster' && (
@@ -388,22 +399,15 @@ export function TeacherShell({
           )}
 
           {activeTab === 'tea' &&
-            (renderTeaTab ? (
-              renderTeaTab()
-            ) : (
-              <PlaceholderPanel
-                title="TEA Judge Hub"
-                detail="Interactive Appendix C Total Economic Cost / LCOP simulator connects here."
-              />
-            ))}
+            (renderTeaTab ? renderTeaTab() : <TeaSimulator />)}
 
           {activeTab === 'print' &&
             (renderPrintTab ? (
               renderPrintTab()
             ) : (
-              <PlaceholderPanel
-                title="Print Kit"
-                detail="1-page printable Child Stimulus Sheet and cut-out Picture-Badge sheet connects here."
+              <PrintKitView
+                childrenList={localChildren}
+                activeLanguage={activeLanguage}
               />
             ))}
         </div>
