@@ -1,0 +1,471 @@
+import 'fake-indexeddb/auto';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { TeacherShell } from '../src/components/teacher/TeacherShell';
+import { TarlDashboard } from '../src/components/teacher/TarlDashboard';
+import { SpotCheckQueue } from '../src/components/teacher/SpotCheckQueue';
+import { QrSyncPanel } from '../src/components/teacher/QrSyncPanel';
+import { RosterManager } from '../src/components/teacher/RosterManager';
+import { buildSampleNigerianClassroom } from '../src/storage/seed';
+import { createSomaLoopStore } from '../src/storage/db';
+import { encodePodToTeacherChunks, encodeTeacherToPodChunks } from '../src/engines/qrSyncEngine';
+import { getAllBadgeCombinations, type AppSettings, type AssessmentRecord, type SkillProgress } from '../src/types/domain';
+
+const DEFAULT_SETTINGS: AppSettings = {
+  teacherPin: '1234',
+  pinCustomized: false,
+  demoSpacedMode: false,
+  activeLanguage: 'en-NG',
+  activePodId: 'POD-1',
+};
+
+describe('Teacher TaRL Copilot UI', () => {
+  const originalMediaDevices = Object.getOwnPropertyDescriptor(navigator, 'mediaDevices');
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    if (originalMediaDevices) {
+      Object.defineProperty(navigator, 'mediaDevices', originalMediaDevices);
+    } else {
+      delete (navigator as unknown as { mediaDevices?: unknown }).mediaDevices;
+    }
+  });
+
+  it('enforces Teacher PIN, lets teacher verify a 15s Spot-Check, and merges pasted Pod QR sync tokens', async () => {
+    const store = await createSomaLoopStore(`teacher-ui-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onProgressChange = vi.fn();
+    const onSyncMerged = vi.fn();
+
+    render(
+      <TeacherShell
+        childrenList={seed.children}
+        progress={seed.progress}
+        assessments={seed.assessments}
+        activeLanguage="en-NG"
+        activePodId="POD-1"
+        settings={{
+          teacherPin: '1234',
+          pinCustomized: false,
+          demoSpacedMode: false,
+          activeLanguage: 'en-NG',
+          activePodId: 'POD-1',
+        }}
+        store={store}
+        onLanguageChange={vi.fn()}
+        onPodChange={vi.fn()}
+        onSettingsChange={vi.fn()}
+        onChildrenChange={vi.fn()}
+        onProgressChange={onProgressChange}
+        onSyncMerged={onSyncMerged}
+        onLoadSeedClassroom={vi.fn()}
+        onClearClassroom={vi.fn()}
+        onSwitchToChildPod={vi.fn()}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText(/Teacher PIN/i), { target: { value: '9999' } });
+    fireEvent.click(screen.getByRole('button', { name: /Unlock/i }));
+    expect(screen.getByText(/Incorrect PIN/i)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Teacher PIN/i), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: /Unlock/i }));
+    expect(screen.getByText(/Level 0/i)).toBeInTheDocument();
+
+    // Spot-check verification
+    fireEvent.click(screen.getByRole('tab', { name: /Spot-Check/i }));
+    const approveBtn = screen.getAllByRole('button', { name: /Mastered/i })[0];
+    fireEvent.click(approveBtn);
+    expect(onProgressChange).toHaveBeenCalled();
+
+    // Bidirectional QR paste fallback
+    fireEvent.click(screen.getByRole('tab', { name: /QR Sync/i }));
+    const chunks = encodePodToTeacherChunks({
+      podId: 'POD-1',
+      children: seed.children.slice(0, 2),
+      progress: seed.progress.slice(0, 2),
+    });
+    fireEvent.change(screen.getByLabelText(/Paste Sync Token/i), {
+      target: { value: chunks.join('\n') },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Import Sync Packet/i }));
+    expect(onSyncMerged).toHaveBeenCalled();
+  });
+
+  it('displays default PIN banner, exposes top bar controls, and supports Task 9 render slots', async () => {
+    const store = await createSomaLoopStore(`teacher-shell-slots-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onLanguageChange = vi.fn();
+    const onPodChange = vi.fn();
+    const onSwitchToChildPod = vi.fn();
+
+    render(
+      <TeacherShell
+        childrenList={seed.children}
+        progress={seed.progress}
+        assessments={seed.assessments}
+        activeLanguage="en-NG"
+        activePodId="POD-1"
+        settings={DEFAULT_SETTINGS}
+        store={store}
+        onLanguageChange={onLanguageChange}
+        onPodChange={onPodChange}
+        onSettingsChange={vi.fn()}
+        onChildrenChange={vi.fn()}
+        onProgressChange={vi.fn()}
+        onSyncMerged={vi.fn()}
+        onLoadSeedClassroom={vi.fn()}
+        onClearClassroom={vi.fn()}
+        onSwitchToChildPod={onSwitchToChildPod}
+        renderEgraTab={() => <div>Custom EGRA Panel</div>}
+        renderTeaTab={() => <div>Custom TEA Hub</div>}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText(/Teacher PIN/i), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: /Unlock/i }));
+
+    expect(
+      screen.getByText(/Using default PIN \(1234\)\. Customize your Teacher PIN in Roster & Settings\./i),
+    ).toBeInTheDocument();
+
+    // All 8 tabs present
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs).toHaveLength(8);
+    expect(screen.getByRole('tab', { name: /Spot-Check.*6/i })).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Select Language/i), { target: { value: 'yo-NG' } });
+    expect(onLanguageChange).toHaveBeenCalledWith('yo-NG');
+
+    fireEvent.change(screen.getByLabelText(/Select Pod/i), { target: { value: 'ALL' } });
+    expect(onPodChange).toHaveBeenCalledWith('ALL');
+
+    fireEvent.click(screen.getByRole('tab', { name: /EGRA\/EGMA/i }));
+    expect(screen.getByText('Custom EGRA Panel')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /TEA Judge Hub/i }));
+    expect(screen.getByText('Custom TEA Hub')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /Voice Studio/i }));
+    expect(screen.getByText(/Voice Studio/i, { selector: 'h2, h3' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /Print Kit/i }));
+    expect(screen.getByText(/Print Kit/i, { selector: 'h2, h3' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Child Pod/i }));
+    expect(onSwitchToChildPod).toHaveBeenCalledTimes(1);
+  });
+
+  it('groups TaRL circles with Pod vs EGRA source pills, Literacy/Numeracy switch, and expandable 5-min mini-lesson', () => {
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    // Override CL1-01 with a newer EGRA assessment so EGRA source badge renders alongside Pod badges
+    const fresherEgra: AssessmentRecord = {
+      id: 'CL1-01::en-NG::endline',
+      childId: 'CL1-01',
+      languageCode: 'en-NG',
+      snapshot: 'endline',
+      recordedAt: '2026-12-12T10:00:00.000Z',
+      literacy: {
+        letterCorrect: 18,
+        letterElapsedSec: 45,
+        clpm: 24,
+        wordCorrect: 8,
+        wordElapsedSec: 20,
+        cwpm: 24,
+        comprehensionCorrect: 2,
+        mastered: true,
+      },
+      numeracy: {
+        numberIdCorrect: 12,
+        quantityCorrect: 5,
+        operationsCorrect: 5,
+        mastered: false,
+      },
+    };
+
+    render(
+      <TarlDashboard
+        childrenList={seed.children}
+        progress={seed.progress}
+        assessments={[...seed.assessments, fresherEgra]}
+        activeLanguage="en-NG"
+      />,
+    );
+
+    expect(screen.getByText(/Level 0 — Foundations/i)).toBeInTheDocument();
+    expect(screen.getByText(/Level 1 — Builders/i)).toBeInTheDocument();
+    expect(screen.getByText(/Level 2 — Readers & Solvers/i)).toBeInTheDocument();
+
+    // Source pills present
+    expect(screen.getAllByText('Pod').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('EGRA').length).toBeGreaterThan(0);
+
+    // Expand 5-minute scripted mini-lesson for Level 0
+    const expandBtns = screen.getAllByRole('button', { name: /5-Min Script/i });
+    fireEvent.click(expandBtns[0]);
+    expect(screen.getByText(/Objective/i)).toBeInTheDocument();
+    expect(screen.getByText(/Warmup/i)).toBeInTheDocument();
+    expect(screen.getByText(/Group Practice/i)).toBeInTheDocument();
+    expect(screen.getByText(/Quick Check/i)).toBeInTheDocument();
+    expect(screen.getByText(/Physical Card Ref/i)).toBeInTheDocument();
+
+    // Toggle to Numeracy
+    fireEvent.click(screen.getByRole('button', { name: /Numeracy/i }));
+    expect(screen.getByText(/Flash-Count Fingers/i)).toBeInTheDocument();
+  });
+
+  it('supports SpotCheckQueue Practice More retry reset and language/universal filtering', async () => {
+    const store = await createSomaLoopStore(`spotcheck-ui-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onProgressChange = vi.fn();
+
+    const { rerender } = render(
+      <SpotCheckQueue
+        childrenList={seed.children}
+        progress={seed.progress}
+        activeLanguage="en-NG"
+        store={store}
+        todayIso="2026-12-10"
+        onProgressChange={onProgressChange}
+      />,
+    );
+
+    // 3 literacy (en-NG) + 3 numeracy (universal) = 6 pending checks
+    expect(screen.getAllByRole('button', { name: /Practice More/i })).toHaveLength(6);
+    // Exact spotCheckPrompt from pack appears
+    expect(
+      screen.getByText(/Ask the child to read the sounds i, n, m, d aloud without guessing/i),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: /Practice More/i })[0]);
+    expect(onProgressChange).toHaveBeenCalledTimes(1);
+    const updatedList: SkillProgress[] = onProgressChange.mock.calls[0][0];
+    const retried = updatedList.find((p) => p.teacherDecision === 'retry');
+    expect(retried).toBeDefined();
+    expect(retried?.status).toBe('practicing');
+    expect(retried?.oralAttemptRecorded).toBe(false);
+
+    await waitFor(async () => {
+      const saved = await store.getSkillProgress(retried!.key);
+      expect(saved?.teacherDecision).toBe('retry');
+      expect(saved?.status).toBe('practicing');
+    });
+
+    // Switch to yo-NG: en-NG literacy items disappear, 3 universal numeracy checks remain
+    rerender(
+      <SpotCheckQueue
+        childrenList={seed.children}
+        progress={seed.progress}
+        activeLanguage="yo-NG"
+        store={store}
+        todayIso="2026-12-10"
+        onProgressChange={onProgressChange}
+      />,
+    );
+    expect(screen.getAllByRole('button', { name: /Mastered/i })).toHaveLength(3);
+  });
+
+  it('handles bidirectional QR export, rejects corrupt tokens safely, imports JSON, and degrades camera gracefully', async () => {
+    const store = await createSomaLoopStore(`qrsync-ui-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onSyncMerged = vi.fn();
+
+    render(
+      <QrSyncPanel
+        childrenList={seed.children}
+        progress={seed.progress}
+        activePodId="POD-1"
+        store={store}
+        onSyncMerged={onSyncMerged}
+      />,
+    );
+
+    // Switch direction to Teacher -> Pod QR and verify multi-frame pagination + token direction
+    fireEvent.click(screen.getByRole('button', { name: /Teacher -> Pod QR/i }));
+    expect(screen.getByText(/t2p · POD-1/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Next Frame/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Next Frame/i }));
+    expect(screen.getByText(/^2\//)).toBeInTheDocument();
+
+    // Corrupt token should not call onSyncMerged or throw
+    fireEvent.change(screen.getByLabelText(/Paste Sync Token/i), {
+      target: { value: 'invalid-garbage-token' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Import Sync Packet/i }));
+    expect(onSyncMerged).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent(/Invalid SomaLoop QR chunk/i);
+
+    // Valid Teacher -> Pod chunk for a new/updated child merges cleanly
+    const updatedChild = {
+      ...seed.children[0],
+      dailyTechSeconds: { '2026-12-10': 1500 },
+    };
+    const t2pChunks = encodeTeacherToPodChunks({
+      podId: 'POD-1',
+      children: [updatedChild],
+      teacherDecisions: [
+        {
+          ...seed.progress[0],
+          status: 'mastered',
+          teacherDecision: 'mastered',
+          teacherVerifiedAt: '2026-12-10T15:00:00.000Z',
+          updatedAt: '2026-12-10T15:00:00.000Z',
+        },
+      ],
+    });
+    fireEvent.change(screen.getByLabelText(/Paste Sync Token/i), {
+      target: { value: t2pChunks.join('\n') },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Import Sync Packet/i }));
+    expect(onSyncMerged).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/Synced \d+ update/i)).toBeInTheDocument();
+
+    // JSON file upload fallback
+    const p2tChunks = encodePodToTeacherChunks({
+      podId: 'POD-2',
+      children: [
+        {
+          ...seed.children[6],
+          dailyTechSeconds: { '2026-12-10': 2100 },
+        },
+      ],
+      progress: [],
+    });
+    const file = new File([JSON.stringify({ chunks: p2tChunks })], 'pod2-sync.json', {
+      type: 'application/json',
+    });
+    const fileInput = screen.getByLabelText(/Import Sync JSON/i) as HTMLInputElement;
+    fireEvent.change(fileInput, { target: { files: [file] } });
+    await waitFor(() => {
+      expect(onSyncMerged).toHaveBeenCalledTimes(2);
+    });
+
+    // Camera denied / unavailable fallback
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockRejectedValue(new Error('Permission denied')),
+      },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Scan QR with Camera/i }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/Camera/i);
+    });
+
+    // Camera available: stops media tracks cleanly on unmount
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    const stopTrack = vi.fn();
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn().mockResolvedValue({
+          getTracks: () => [{ stop: stopTrack }],
+        }),
+      },
+    });
+    const { unmount } = render(
+      <QrSyncPanel
+        childrenList={seed.children}
+        progress={seed.progress}
+        activePodId="POD-1"
+        store={store}
+        onSyncMerged={onSyncMerged}
+      />,
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: /Scan QR with Camera/i })[1]);
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Stop Camera/i })).toBeInTheDocument();
+    });
+    unmount();
+    expect(stopTrack).toHaveBeenCalledTimes(1);
+  });
+
+  it('manages Roster CRUD with unused badge auto-assignment, inline delete confirmation, PIN update, and Demo Spaced Mode', async () => {
+    const store = await createSomaLoopStore(`roster-ui-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onChildrenChange = vi.fn();
+    const onSettingsChange = vi.fn();
+    const onLoadSeedClassroom = vi.fn();
+    const onClearClassroom = vi.fn();
+
+    render(
+      <RosterManager
+        childrenList={seed.children}
+        progress={seed.progress}
+        settings={DEFAULT_SETTINGS}
+        store={store}
+        todayIso="2026-12-10"
+        onChildrenChange={onChildrenChange}
+        onSettingsChange={onSettingsChange}
+        onLoadSeedClassroom={onLoadSeedClassroom}
+        onClearClassroom={onClearClassroom}
+      />,
+    );
+
+    // Add child with first unused badge combination
+    const usedKeys = new Set(seed.children.map((c) => `${c.badgeAnimal}::${c.badgeColor}`));
+    const expectedFirstUnused = getAllBadgeCombinations().find(
+      ({ animal, color }) => !usedKeys.has(`${animal.id}::${color.id}`),
+    )!;
+
+    fireEvent.change(screen.getByLabelText(/First Name/i), { target: { value: 'Nneka' } });
+    fireEvent.change(screen.getByLabelText(/Assign Pod/i), { target: { value: 'POD-3' } });
+    fireEvent.click(screen.getByRole('button', { name: /Add Child/i }));
+
+    expect(onChildrenChange).toHaveBeenCalledTimes(1);
+    const afterAdd = onChildrenChange.mock.calls[0][0];
+    const added = afterAdd.find((c: { displayName: string }) => c.displayName === 'Nneka');
+    expect(added).toBeDefined();
+    expect(added.podId).toBe('POD-3');
+    expect(added.badgeAnimal).toBe(expectedFirstUnused.animal.id);
+    expect(added.badgeColor).toBe(expectedFirstUnused.color.id);
+
+    await waitFor(async () => {
+      const saved = await store.listChildren();
+      expect(saved.some((c) => c.displayName === 'Nneka')).toBe(true);
+    });
+
+    // Reassign pod for Amina
+    fireEvent.change(screen.getByLabelText(/Pod for Amina/i), { target: { value: 'POD-4' } });
+    expect(onChildrenChange).toHaveBeenCalledTimes(2);
+    expect(onChildrenChange.mock.calls[1][0].find((c: { id: string }) => c.id === 'CL1-01').podId).toBe('POD-4');
+
+    // Delete with inline confirmation
+    const aminaRow = screen.getByTestId('roster-row-CL1-01');
+    fireEvent.click(within(aminaRow).getByRole('button', { name: /^Delete$/i }));
+    expect(within(aminaRow).getByRole('button', { name: /Confirm Delete/i })).toBeInTheDocument();
+    fireEvent.click(within(aminaRow).getByRole('button', { name: /Confirm Delete/i }));
+    expect(onChildrenChange).toHaveBeenCalledTimes(3);
+    expect(
+      onChildrenChange.mock.calls[2][0].some((c: { id: string }) => c.id === 'CL1-01'),
+    ).toBe(false);
+
+    // Rejects invalid PIN without calling onSettingsChange, then saves valid 4-8 digit PIN
+    fireEvent.change(screen.getByLabelText(/New Teacher PIN/i), { target: { value: '12' } });
+    fireEvent.click(screen.getByRole('button', { name: /Save PIN/i }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/4 to 8 digits/i);
+    expect(onSettingsChange).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText(/New Teacher PIN/i), { target: { value: '4567' } });
+    fireEvent.click(screen.getByRole('button', { name: /Save PIN/i }));
+    expect(onSettingsChange).toHaveBeenCalledWith(
+      expect.objectContaining({ teacherPin: '4567', pinCustomized: true }),
+    );
+
+    fireEvent.click(
+      screen.getByLabelText(/Demo Spaced Mode \(1-min spacing for same-day demos\)/i),
+    );
+    expect(onSettingsChange).toHaveBeenCalledWith(
+      expect.objectContaining({ demoSpacedMode: true }),
+    );
+
+    // Seed / Empty classroom callbacks
+    fireEvent.click(
+      screen.getByRole('button', { name: /Load Sample 12-Child Nigerian Classroom/i }),
+    );
+    expect(onLoadSeedClassroom).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Start Empty Class/i }));
+    expect(onClearClassroom).toHaveBeenCalledTimes(1);
+  });
+});
