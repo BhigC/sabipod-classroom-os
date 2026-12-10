@@ -3,9 +3,9 @@ import { ChildPodLogin } from './components/child/ChildPodLogin';
 import { ChildSessionView } from './components/child/ChildSessionView';
 import { HARD_LOCK_SEC } from './engines/masteryEngine';
 import {
-  SOMALOOP_DB_NAME,
-  createSomaLoopStore,
-  type SomaLoopStore,
+  KAWEPOD_DB_NAME,
+  createKawePodStore,
+  type KawePodStore,
 } from './storage/db';
 import { buildSampleNigerianClassroom } from './storage/seed';
 import {
@@ -40,13 +40,13 @@ function getTodayIso(): string {
 }
 
 /**
- * Root SomaLoop Classroom OS offline PWA shell:
- * - Boots IndexedDB (`somaloop_db_v1`) locally with zero cloud calls
+ * Root KawePod Classroom OS offline PWA shell:
+ * - Boots IndexedDB (`kawepod_db_v1`) locally with zero cloud calls
  * - Exposes a live online/offline status pill and Child Pod <-> Teacher/Judge Hub switcher
  * - Presents a 1-tap "Load Sample 12-Child Nigerian Classroom" welcome card when empty
  */
-export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
-  const [store, setStore] = useState<SomaLoopStore | null>(null);
+export function App({ dbName = KAWEPOD_DB_NAME }: AppProps) {
+  const [store, setStore] = useState<KawePodStore | null>(null);
   const [bootError, setBootError] = useState<string | null>(null);
 
   const [childrenList, setChildrenList] = useState<ChildProfile[]>([]);
@@ -108,7 +108,7 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
     setStore(null);
     setBootError(null);
 
-    createSomaLoopStore(dbName)
+    createKawePodStore(dbName)
       .then(async (openedStore) => {
         const [
           loadedChildren,
@@ -450,7 +450,7 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
               <div className="card app-welcome-card">
                 <div>
                   <h2 className="teacher-section-title">
-                    Welcome to SomaLoop Classroom OS
+                    Welcome to KawePod Classroom OS
                   </h2>
                   <p className="teacher-section-subtitle">
                     Offline-first Grade 1 literacy, CRA numeracy, TaRL Copilot, 1-min EGRA/EGMA,

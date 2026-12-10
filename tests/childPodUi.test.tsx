@@ -5,7 +5,7 @@ import { ChildPodLogin } from '../src/components/child/ChildPodLogin';
 import { ChildSessionView } from '../src/components/child/ChildSessionView';
 import { OralEchoBar } from '../src/components/child/OralEchoBar';
 import { getLanguagePack } from '../src/data/languagePacks';
-import { createSomaLoopStore } from '../src/storage/db';
+import { createKawePodStore } from '../src/storage/db';
 import type { ChildProfile, SkillProgress } from '../src/types/domain';
 
 const makeKid = (i: number, seconds = 0, podId = 'POD-1'): ChildProfile => ({
@@ -153,7 +153,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('triggers 15s SEL Calm-Breath overlay after 2 consecutive wrong answers and supports no-mic oral fallback', async () => {
-    const store = await createSomaLoopStore(`child-ui-${Date.now()}`);
+    const store = await createKawePodStore(`child-ui-${Date.now()}`);
     render(
       <ChildSessionView
         child={makeKid(0)}
@@ -177,7 +177,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('does not leak audio_to_grapheme target text, supports non-blocking skill switching, and records spaced mastery', async () => {
-    const store = await createSomaLoopStore(`child-lit-${Date.now()}`);
+    const store = await createKawePodStore(`child-lit-${Date.now()}`);
     const onProgressUpdated = vi.fn();
     const kid = makeKid(0);
 
@@ -248,7 +248,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('renders syllable_build, word_build, and micro_story when unlocked, and all 4 CRA Numeracy kinds', async () => {
-    const store = await createSomaLoopStore(`child-all-kinds-${Date.now()}`);
+    const store = await createKawePodStore(`child-all-kinds-${Date.now()}`);
     const kid = makeKid(0);
     const unlockedAllProgress: SkillProgress[] = [
       ...makeMasteredProgress(kid.id, 'literacy', 0),
@@ -323,7 +323,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('enforces 20m rotation banner, 45m soft warning, 60m hard lock, and rapid-tap cooldown', async () => {
-    const store = await createSomaLoopStore(`child-timers-${Date.now()}`);
+    const store = await createKawePodStore(`child-timers-${Date.now()}`);
     const onSecondsTick = vi.fn();
 
     const { rerender } = render(
@@ -391,7 +391,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('uses RAM-only OralEchoBar, revokes ObjectURLs on dispose, and never writes child audio to IndexedDB', async () => {
-    const store = await createSomaLoopStore(`child-oral-ram-${Date.now()}`);
+    const store = await createKawePodStore(`child-oral-ram-${Date.now()}`);
     const revokedUrls: string[] = [];
 
     Object.defineProperty(URL, 'createObjectURL', {
@@ -460,7 +460,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('promotes qualifying spaced round to needs_oral_check when oral check is recorded post-round', async () => {
-    const store = await createSomaLoopStore(`child-post-oral-${Date.now()}`);
+    const store = await createKawePodStore(`child-post-oral-${Date.now()}`);
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-12-10T10:05:00.000Z'));
 
@@ -539,7 +539,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('supports Teacher PIN unlock on hard-locked ChildSessionView and ChildPodLogin lock alert', async () => {
-    const store = await createSomaLoopStore(`child-unlock-${Date.now()}`);
+    const store = await createKawePodStore(`child-unlock-${Date.now()}`);
     const onSessionUnlock = vi.fn();
 
     render(

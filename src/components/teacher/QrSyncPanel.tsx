@@ -8,7 +8,7 @@ import {
   mergeSyncState,
   type SyncDirection,
 } from '../../engines/qrSyncEngine';
-import type { SomaLoopStore } from '../../storage/db';
+import type { KawePodStore } from '../../storage/db';
 import {
   POD_IDS,
   isValidPodId,
@@ -21,7 +21,7 @@ export interface QrSyncPanelProps {
   childrenList: ChildProfile[];
   progress: SkillProgress[];
   activePodId: string;
-  store: SomaLoopStore;
+  store: KawePodStore;
   onSyncMerged: (merged: {
     children: ChildProfile[];
     progress: SkillProgress[];
@@ -61,7 +61,7 @@ function parseTokenLines(raw: string): string[] {
 }
 
 async function persistMergedState(
-  store: SomaLoopStore,
+  store: KawePodStore,
   merged: { children: ChildProfile[]; progress: SkillProgress[] },
 ): Promise<void> {
   await Promise.all(merged.children.map((child) => store.saveChild(child)));
@@ -258,7 +258,7 @@ export function QrSyncPanel({
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           const code = jsQR(imageData.data, imageData.width, imageData.height);
           const token = code?.data?.trim();
-          if (token && token.startsWith('somaloop:v1:') && !collected.includes(token)) {
+          if (token && token.startsWith('kawepod:v1:') && !collected.includes(token)) {
             const candidate = [...collected, token];
             const decoded = decodeSyncChunks(candidate);
             if (decoded.ok) {
@@ -373,7 +373,7 @@ export function QrSyncPanel({
 
   const handleDownloadJson = () => {
     const payload = {
-      format: 'somaloop-sync-packet:v1',
+      format: 'kawepod-sync-packet:v1',
       direction,
       podId: selectedPodId,
       exportedAt: new Date().toISOString(),
@@ -382,7 +382,7 @@ export function QrSyncPanel({
     const json = JSON.stringify(payload, null, 2);
     downloadTextFile(
       json,
-      `somaloop-${selectedPodId.toLowerCase()}-${direction}.json`,
+      `kawepod-${selectedPodId.toLowerCase()}-${direction}.json`,
       'application/json',
     );
   };
@@ -419,7 +419,7 @@ export function QrSyncPanel({
           <h2 className="teacher-section-title">Zero-Wi-Fi Bidirectional QR Sync</h2>
           <p className="teacher-section-subtitle">
             Exchange pod mastery updates and teacher spot-check decisions offline using compact{' '}
-            <code>somaloop:v1</code> QR frames.
+            <code>kawepod:v1</code> QR frames.
           </p>
         </div>
       </div>
@@ -582,7 +582,7 @@ export function QrSyncPanel({
               id="paste-sync-token"
               rows={4}
               className="teacher-textarea"
-              placeholder="Paste one or more somaloop:v1:... chunk lines"
+              placeholder="Paste one or more kawepod:v1:... chunk lines"
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
             />

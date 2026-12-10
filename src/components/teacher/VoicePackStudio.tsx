@@ -10,14 +10,14 @@ import { playPromptAudio } from '../../audio/audioEngine';
 import { getLanguagePack, type LanguagePack } from '../../data/languagePacks';
 import {
   TEACHER_VOICE_LIMITS,
-  type SomaLoopStore,
+  type KawePodStore,
 } from '../../storage/db';
 import type { LanguageCode } from '../../types/domain';
 import { downloadTextFile, readFileText } from '../../utils/browserFile';
 
 export interface VoicePackStudioProps {
   activeLanguage: LanguageCode;
-  store: SomaLoopStore;
+  store: KawePodStore;
 }
 
 interface VoicePromptSlot {
@@ -406,7 +406,7 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
       const json = await store.exportTeacherVoicePack(activeLanguage);
       downloadTextFile(
         json,
-        `somaloop-voicepack-${activeLanguage}.json`,
+        `kawepod-voicepack-${activeLanguage}.json`,
         'application/json',
       );
       setNotice({
@@ -535,7 +535,7 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
               id="voice-pack-paste"
               rows={2}
               className="teacher-textarea"
-              placeholder='{"format":"somaloop-voicepack:v1",...}'
+              placeholder='{"format":"kawepod-voicepack:v1",...}'
               value={pasteJson}
               onChange={(e) => setPasteJson(e.target.value)}
             />

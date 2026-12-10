@@ -1,4 +1,4 @@
-import type { SomaLoopStore } from '../storage/db';
+import type { KawePodStore } from '../storage/db';
 import type { LanguageCode } from '../types/domain';
 
 export const ORAL_VAD_MIN_ACTIVE_MS = 350;
@@ -11,7 +11,7 @@ export interface PlayPromptAudioOptions {
   promptKey: string;
   spokenText: string;
   languageCode: LanguageCode;
-  store: SomaLoopStore;
+  store: KawePodStore;
 }
 
 export interface ChildRecorderStopResult {
@@ -115,7 +115,7 @@ function playGentleChime(): void {
 }
 
 /**
- * Plays an offline prompt using the 3-tier SomaLoop cascade:
+ * Plays an offline prompt using the 3-tier KawePod cascade:
  * 1. Teacher-recorded local voice blob in IndexedDB (`teacher_blob`)
  * 2. Local OS Web Speech synthesis (`speech_synthesis`)
  * 3. Gentle Web Audio chime (`chime_fallback`)

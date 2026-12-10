@@ -10,8 +10,8 @@ import {
   type TeacherVoiceClip,
 } from '../types/domain';
 
-export const SOMALOOP_DB_NAME = 'somaloop_db_v1';
-const SOMALOOP_DB_VERSION = 1;
+export const KAWEPOD_DB_NAME = 'kawepod_db_v1';
+const KAWEPOD_DB_VERSION = 1;
 const SETTINGS_KEY = 'app';
 
 export const TEACHER_VOICE_LIMITS = {
@@ -19,7 +19,7 @@ export const TEACHER_VOICE_LIMITS = {
   sentence: { maxBytes: 150 * 1024, maxBytesLabel: '150 KB', maxDurationMs: 5000 },
 } as const;
 
-export const VOICE_PACK_FORMAT = 'somaloop-voicepack:v1' as const;
+export const VOICE_PACK_FORMAT = 'kawepod-voicepack:v1' as const;
 
 interface StoredTeacherVoiceRecord {
   promptKey: string;
@@ -31,7 +31,7 @@ interface StoredTeacherVoiceRecord {
   updatedAt: string;
 }
 
-interface SomaLoopDBSchema extends DBSchema {
+interface KawePodDBSchema extends DBSchema {
   children: {
     key: string;
     value: ChildProfile;
@@ -72,7 +72,7 @@ export interface ExportedTeacherVoicePack {
   clips: SerializedVoiceClip[];
 }
 
-export interface SomaLoopStore {
+export interface KawePodStore {
   listChildren(): Promise<ChildProfile[]>;
   saveChild(child: ChildProfile): Promise<void>;
   deleteChild(id: string): Promise<void>;
@@ -169,7 +169,7 @@ function isSupportedLanguage(code: unknown): code is LanguageCode {
 }
 
 async function deleteByChildIndex(
-  db: IDBPDatabase<SomaLoopDBSchema>,
+  db: IDBPDatabase<KawePodDBSchema>,
   childId: string,
 ): Promise<void> {
   const tx = db.transaction(['children', 'skillProgress', 'assessments'], 'readwrite');
@@ -193,14 +193,14 @@ async function deleteByChildIndex(
 }
 
 /**
- * Opens the offline IndexedDB store (`somaloop_db_v1` by default).
+ * Opens the offline IndexedDB store (`kawepod_db_v1` by default).
  * Privacy-by-design: only learner progress, metadata, settings, and teacher clips are stored;
  * no child biometric voice audio store is ever created.
  */
-export async function createSomaLoopStore(
-  dbName: string = SOMALOOP_DB_NAME,
-): Promise<SomaLoopStore> {
-  const db = await openDB<SomaLoopDBSchema>(dbName, SOMALOOP_DB_VERSION, {
+export async function createKawePodStore(
+  dbName: string = KAWEPOD_DB_NAME,
+): Promise<KawePodStore> {
+  const db = await openDB<KawePodDBSchema>(dbName, KAWEPOD_DB_VERSION, {
     upgrade(database) {
       if (!database.objectStoreNames.contains('children')) {
         database.createObjectStore('children', { keyPath: 'id' });

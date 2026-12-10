@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- Transparent background; 1024x1024 high-resolution KawePod emblem -->
+  <!-- Outer warm sun-ochre ring representing the closed classroom loop -->
+  <circle cx="512" cy="512" r="420" stroke="#D97706" stroke-width="56" stroke-linecap="round" stroke-dasharray="2280 360" transform="rotate(-35 512 512)"/>
+  <!-- Loop arrow tip at top-right -->
+  <path d="M778 212 L846 276 L752 296 Z" fill="#D97706"/>
+
+  <!-- Inner deep cobalt rounded pod shield -->
+  <rect x="242" y="256" width="540" height="512" rx="140" fill="#1D4ED8"/>
+
+  <!-- Open book / phonics & numeracy learning pages inside the pod -->
+  <path d="M512 404 C446 372 362 372 316 392 L316 616 C366 598 446 600 512 632 C578 600 658 598 708 616 L708 392 C662 372 578 372 512 404 Z" fill="#FFFDF8"/>
+  <line x1="512" y1="404" x2="512" y2="632" stroke="#1D4ED8" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Left page: clean oral soundwave bars (literacy / voice check) -->
+  <rect x="364" y="476" width="22" height="58" rx="11" fill="#D97706"/>
+  <rect x="404" y="446" width="22" height="118" rx="11" fill="#D97706"/>
+  <rect x="444" y="468" width="22" height="74" rx="11" fill="#D97706"/>
+
+  <!-- Right page: 4-dot subitizing / ten-frame counters (numeracy) -->
+  <circle cx="578" cy="472" r="24" fill="#059669"/>
+  <circle cx="644" cy="472" r="24" fill="#059669"/>
+  <circle cx="578" cy="538" r="24" fill="#059669"/>
+  <circle cx="644" cy="538" r="24" fill="#D97706"/>
+
+  <!-- Rising sun spark above book (early-grade breakthrough) -->
+  <circle cx="512" cy="322" r="26" fill="#F59E0B"/>
+</svg>

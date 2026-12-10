@@ -1,11 +1,11 @@
-# SomaLoop Classroom OS
+# KawePod Classroom OS
 
-**Team SomaLoop** (Headquarters: Nigeria, Sub-Saharan Africa)  
+**Team KawePod** (Headquarters: Nigeria, Sub-Saharan Africa)  
 **Target Competition:** XPRIZE Accelerate Learning — Last Mile Moonshot (Sub-Saharan Africa)  
 **Unit Cost (Verified TEA/LCOP):** **\$18.43 / child / year** (Moonshot Default, `< $40` ceiling with \$21.57 buffer) · **\$6.91 / child / year** (Core Hardware-Light preset, `< $10` ceiling)  
-**Runtime:** 100% Offline-First React 19 + TypeScript + Vite 6 + IndexedDB (`somaloop_db_v1`) + Workbox PWA (`dist/sw.js`)
+**Runtime:** 100% Offline-First React 19 + TypeScript + Vite 6 + IndexedDB (`kawepod_db_v1`) + Workbox PWA (`dist/sw.js`)
 
-SomaLoop Classroom OS turns overcrowded (50–80 learner), zero-internet Grade 1 classrooms into high-velocity Teaching at the Right Level (TaRL) learning ecosystems inside the XPRIZE Moonshot ceiling of **$\le$1 hour/day** of child technology use. It links **20-minute offline anti-guessing Child Pods**, **2-second zero-Wi-Fi bidirectional QR sync (`somaloop:v1`)**, a **PIN-locked Teacher TaRL Copilot**, a **1-Minute Oral EGRA/EGMA Assessor**, a **Teacher Voice Pack Studio**, and an interactive **Appendix C TEA/LCOP Simulator**.
+KawePod Classroom OS turns overcrowded (50–80 learner), zero-internet Grade 1 classrooms into high-velocity Teaching at the Right Level (TaRL) learning ecosystems inside the XPRIZE Moonshot ceiling of **$\le$1 hour/day** of child technology use. It links **20-minute offline anti-guessing Child Pods**, **2-second zero-Wi-Fi bidirectional QR sync (`kawepod:v1`)**, a **PIN-locked Teacher TaRL Copilot**, a **1-Minute Oral EGRA/EGMA Assessor**, a **Teacher Voice Pack Studio**, and an interactive **Appendix C TEA/LCOP Simulator**.
 
 ---
 
@@ -41,8 +41,8 @@ For Phase 1 classroom pilots (Dec 24, 2026 – Jan 20, 2027) and XPRIZE judge ev
 
 1. Serve `dist/` over HTTPS (e.g., static hosting or `vite preview` over local tunnel) and open the URL in **Android Chrome**.
 2. Wait 3–5 seconds until the top utility strip shows `● Offline Ready` (Workbox has precached JS, CSS, HTML, SVG icons, and all 5 JSON language packs).
-3. Tap **Chrome Menu (`⋮`) -> Add to Home Screen -> Install** (`SomaLoop`).
-4. Turn on **Airplane Mode** on the tablet and launch **SomaLoop** from the Android Home Screen:
+3. Tap **Chrome Menu (`⋮`) -> Add to Home Screen -> Install** (`KawePod`).
+4. Turn on **Airplane Mode** on the tablet and launch **KawePod** from the Android Home Screen:
    - The top pill switches cleanly to `● Offline Mode` (`100% On-Device IndexedDB · Zero Cloud Tracking`).
    - Grant **Microphone** (for oral echo practice & Voice Studio) and **Camera** (for QR sync) when prompted; **No-Mic Mode** and **Paste/JSON sync fallbacks** remain available if hardware permissions are declined.
 5. For Semifinals multi-school fleet sideloading via `.apk`, see [docs/capacitor-android-packaging.md](docs/capacitor-android-packaging.md).
@@ -68,13 +68,13 @@ Everything below works offline in any desktop or mobile browser using the built-
 2. On the **`TaRL`** tab, inspect the auto-grouped 3-level circles (`Level 0 — Foundations`, `Level 1 — Builders`, `Level 2 — Readers & Solvers`) showing **`Pod`** vs **`EGRA`** placement badges; toggle **`📖 Literacy`** / **`🔢 Numeracy`** and expand any **`📋 5-Min Script`**.
 3. Open the **`Spot-Check`** tab and tap **`✓ Mastered`** or **`↺ Practice More`** on a child's `needs_oral_check` card (persists immediately to IndexedDB).
 
-### 1:35–2:05 — Bidirectional Zero-Wi-Fi QR Sync (`somaloop:v1`)
+### 1:35–2:05 — Bidirectional Zero-Wi-Fi QR Sync (`kawepod:v1`)
 1. Open the **`QR Sync`** tab.
-2. Toggle **`Pod -> Teacher QR`** (`p2t`) and **`Teacher -> Pod QR`** (`t2p`): an entire 6-child pod fits in a **single compact `< 900`-byte `somaloop:v1` QR frame** rendered with `qrcode`.
+2. Toggle **`Pod -> Teacher QR`** (`p2t`) and **`Teacher -> Pod QR`** (`t2p`): an entire 6-child pod fits in a **single compact `< 900`-byte `kawepod:v1` QR frame** rendered with `qrcode`.
 3. Inspect **`📷 Scan QR with Camera`** (`jsqr`), **`📋 Copy Token`**, **`⬇ Download .json`**, and **`Paste Sync Token`** / **`Import Sync JSON File`** fallbacks.
 
 ### 2:05–2:35 — 1-Minute EGRA/EGMA Assessor & Printable Classroom Kit
-1. Open **`EGRA/EGMA`** to view the Cohort Progress card comparing `% Baseline Mastered` vs `% Latest Mastered` (`+pp` gain toward the `+50pp` Moonshot target) and **`⬇ Export Anonymized CSV`** (`somaloop-assessments-anonymized.csv`).
+1. Open **`EGRA/EGMA`** to view the Cohort Progress card comparing `% Baseline Mastered` vs `% Latest Mastered` (`+pp` gain toward the `+50pp` Moonshot target) and **`⬇ Export Anonymized CSV`** (`kawepod-assessments-anonymized.csv`).
 2. Inspect the 60-second Letter Sounds (`CLPM`) and Familiar Words (`CWPM`) timers, 5-consecutive-miss early-stop detection, and **`👁️ Child Stimulus View`**.
 3. Open **`Print Kit`** to preview the 1-page offline EGRA/EGMA Child Stimulus Sheet and cut-out Picture-Badge cards ready for `window.print()`.
 
@@ -84,7 +84,7 @@ Everything below works offline in any desktop or mobile browser using the built-
    - **`Moonshot Default (60 Kids)`**: **\$18.43 / child / year** (`$4.78` amortized CapEx + `$2.15` 15% breakage + `$6.00` fixed teacher support + `$5.50` fixed field ops; **\$21.57 buffer** under \$40 cap).
    - **`Small Rural (35 Kids)`**: **\$29.52 / child / year** (fixed classroom OpEx honestly scaled up per learner; still passes `< $40`).
    - **`Core Hardware-Light`**: **\$6.91 / child / year** (passes `< $10` Core ceiling).
-   - Click **`⬇ Export Appendix C CSV`** (`somaloop-tea-appendix-c.csv`).
+   - Click **`⬇ Export Appendix C CSV`** (`kawepod-tea-appendix-c.csv`).
 
 ---
 
@@ -96,7 +96,7 @@ Everything below works offline in any desktop or mobile browser using the built-
   - `ha-NG` (`Hausa (Nigeria)` — `starter_community_review`)
   - `rw-RW` (`Kinyarwanda (Rwanda)` — `starter_community_review`)
   - `sw-KE` (`Kiswahili (Kenya)` — `starter_community_review`)
-- **Offline Storage (`src/storage/db.ts`):** `somaloop_db_v1` (`children`, `skillProgress`, `assessments`, `teacherVoiceBlobs`, `settings`) with zero child audio saved to disk.
+- **Offline Storage (`src/storage/db.ts`):** `kawepod_db_v1` (`children`, `skillProgress`, `assessments`, `teacherVoiceBlobs`, `settings`) with zero child audio saved to disk.
 
 ---
 
@@ -105,6 +105,6 @@ Everything below works offline in any desktop or mobile browser using the built-
 - [Product & Deployment Specifications (Framework 2)](docs/submission/product-and-deployment-spec.md) — Point-by-point alignment with all 7 XPRIZE judging criteria, Foundational Skills Framework, anti-guessing mastery, QR sync, and 5-language architecture.
 - [TEA Cost Model & Scaling Plan (Framework 1)](docs/submission/tea-cost-model-and-scaling.md) — Appendix C assumptions, `$18.43/child/yr` breakdown, sensitivity table (`$29.52` 35-kid rural, 30% breakage, 2-yr life, `$6.91` Core Hardware-Light), and 10 -> 1,000 school rollout.
 - [Child Safeguarding & Physical Equipment Safety Policy](docs/submission/child-safeguarding-policy.md) — Nigeria Child's Rights Act + Rwanda/Kenya governance, Designated Safeguarding Officer duties, 5V USB / LiFePO4 solar lockbox safety, background checks, 24h escalation, and POP pre-upload checklist.
-- [Data Protection, Child Privacy & Consent Policy](docs/submission/data-protection-policy.md) — Offline zero-cloud architecture, RAM-only child voice self-echo, verified `somaloop_db_v1` schema, Nigeria NDPA Section 31 consent workflow, and anonymized IDinsight CSV exports.
+- [Data Protection, Child Privacy & Consent Policy](docs/submission/data-protection-policy.md) — Offline zero-cloud architecture, RAM-only child voice self-echo, verified `kawepod_db_v1` schema, Nigeria NDPA Section 31 consent workflow, and anonymized IDinsight CSV exports.
 - [January 2027 Nigerian Pilot & Co-Design Protocol](docs/submission/january-pilot-protocol.md) — Dec 24 first-visit check through Jan 20 kill/continue gate, Voice Studio 10-minute recording checklist, 1-Min EGRA/EGMA SOP, and silent observation friction log.
 - [Capacitor Android `.apk` Packaging Guide (Semifinals)](docs/capacitor-android-packaging.md) — Native WebView bridge (`@capacitor/filesystem`, `@capacitor/share`), `RECORD_AUDIO`/`CAMERA` manifest setup, and zero-internet USB/SD tablet provisioning.

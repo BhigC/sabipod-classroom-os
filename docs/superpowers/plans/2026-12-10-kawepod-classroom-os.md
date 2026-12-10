@@ -1,14 +1,14 @@
-# SomaLoop Classroom OS Implementation Plan
+# KawePod Classroom OS Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build SomaLoop Classroom OS — a 100% offline-first Android Chrome PWA (Child Learning Pod, Teacher TaRL Copilot + 1-Min EGRA/EGMA Assessor, 5-Language Pack & Teacher Voice Studio, and Interactive Appendix C TEA/LCOP Simulator) plus the complete zero-placeholder XPRIZE Accelerate Learning Moonshot submission pack.
+**Goal:** Build KawePod Classroom OS — a 100% offline-first Android Chrome PWA (Child Learning Pod, Teacher TaRL Copilot + 1-Min EGRA/EGMA Assessor, 5-Language Pack & Teacher Voice Studio, and Interactive Appendix C TEA/LCOP Simulator) plus the complete zero-placeholder XPRIZE Accelerate Learning Moonshot submission pack.
 
-**Architecture:** Modular React 19 + TypeScript 5 + Vite 6 PWA backed by a single typed IndexedDB store (`somaloop_db_v1`) and Workbox offline precaching. All pedagogical logic (anti-guessing mastery, 60-min daily tech cap, 3-group TaRL classification, EGRA/EGMA scoring, bidirectional `somaloop:v1` QR sync, TEA/LCOP unit-cost math) lives in pure deterministic TypeScript engines under `src/engines/`, cleanly decoupled from UI components under `src/components/`. Child voice recordings remain strictly in transient RAM (never written to IndexedDB), while `teacherVoiceBlobs` stores adult teacher instructional recordings only.
+**Architecture:** Modular React 19 + TypeScript 5 + Vite 6 PWA backed by a single typed IndexedDB store (`kawepod_db_v1`) and Workbox offline precaching. All pedagogical logic (anti-guessing mastery, 60-min daily tech cap, 3-group TaRL classification, EGRA/EGMA scoring, bidirectional `kawepod:v1` QR sync, TEA/LCOP unit-cost math) lives in pure deterministic TypeScript engines under `src/engines/`, cleanly decoupled from UI components under `src/components/`. Child voice recordings remain strictly in transient RAM (never written to IndexedDB), while `teacherVoiceBlobs` stores adult teacher instructional recordings only.
 
 **Tech Stack:** React 19, TypeScript 5 (strict), Vite 6, `vite-plugin-pwa`, `idb`, `qrcode`, `jsqr`, Vitest, React Testing Library, `fake-indexeddb`, jsdom.
 
-**Spec:** `docs/superpowers/specs/2026-12-10-somaloop-classroom-os-design.md`
+**Spec:** `docs/superpowers/specs/2026-12-10-kawepod-classroom-os-design.md`
 
 ## Global Constraints
 
@@ -22,7 +22,7 @@
 - **Audio Anti-Cheating Rule:** Target answer text is NEVER printed verbatim as a giveaway on letter/syllable identification prompts when audio is missing.
 - **Language Scope & Packs:** 5 bundled packs (`en-NG`, `yo-NG`, `ha-NG`, `rw-RW`, `sw-KE`), each with 16 Literacy skills (4×4 tiers) + 16 Numeracy skills (4×4 tiers) + 6 daily 5-min TaRL scripts + full EGRA/EGMA stimulus grids. `SkillProgress` PK is `${childId}::${languageScope}::${skillId}` (`languageCode` for literacy, `'universal'` for numeracy).
 - **TEA/LCOP Default Exact Values:** 60 students, 8 tablets @ \$65, 1 teacher phone @ \$80, solar lockbox @ \$120, 8 headsets @ \$10, printed kit @ \$60 (\$860 CapEx / 3 yrs = \$4.78/child/yr) + 15% breakage (\$2.15/child/yr) + fixed classroom Teacher Support \$360/yr (\$6.00/child) + fixed classroom Ops/QA \$330/yr (\$5.50/child) = **\$18.43/child/year** (`PASS` under \$40 Moonshot cap).
-- **Submission Docs Identity:** **Team SomaLoop** (Nigeria HQ), zero `TODO` / `<fill in>` / `TBD` placeholders.
+- **Submission Docs Identity:** **Team KawePod** (Nigeria HQ), zero `TODO` / `<fill in>` / `TBD` placeholders.
 
 ## Review Focus
 
@@ -133,7 +133,7 @@ xprize-accelerate-learning/
   - Pure helpers: `makeSkillProgressKey(childId: string, languageScope: LanguageScope, skillId: string): string`, `resolveLanguageScope(domain: Domain, languageCode: LanguageCode): LanguageScope`, `getAllBadgeCombinations(): Array<{ animal: BadgeAnimal; color: BadgeColor }>`, `isValidPodId(podId: string): boolean`
 
 - [ ] **Step 1: Scaffold Vite + React 19 + TS 5 + PWA + Vitest config and install dependencies**
-  Create `package.json` with dependencies `react`, `react-dom`, `idb`, `qrcode`, `jsqr` and devDependencies `vite`, `@vitejs/plugin-react`, `vite-plugin-pwa`, `typescript`, `@types/react`, `@types/react-dom`, `@types/qrcode`, `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`, `fake-indexeddb`. Configure `vite.config.ts` with `VitePWA` (`registerType: 'autoUpdate'`, Workbox `globPatterns: ['**/*.{js,css,html,svg,json}']`, manifest name `"SomaLoop Classroom OS"`, standalone display, local SVG icons). Configure `vitest.config.ts` (`environment: 'jsdom'`, `setupFiles: ['./tests/setup.ts']`) and `src/styles/tokens.css` / `global.css` (warm daylight-readable palette, zero external fonts, `>=56px` child touch targets, `@media print` rules). Add `.gitignore` (`node_modules`, `dist`, `.superpowers`).
+  Create `package.json` with dependencies `react`, `react-dom`, `idb`, `qrcode`, `jsqr` and devDependencies `vite`, `@vitejs/plugin-react`, `vite-plugin-pwa`, `typescript`, `@types/react`, `@types/react-dom`, `@types/qrcode`, `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`, `fake-indexeddb`. Configure `vite.config.ts` with `VitePWA` (`registerType: 'autoUpdate'`, Workbox `globPatterns: ['**/*.{js,css,html,svg,json}']`, manifest name `"KawePod Classroom OS"`, standalone display, local SVG icons). Configure `vitest.config.ts` (`environment: 'jsdom'`, `setupFiles: ['./tests/setup.ts']`) and `src/styles/tokens.css` / `global.css` (warm daylight-readable palette, zero external fonts, `>=56px` child touch targets, `@media print` rules). Add `.gitignore` (`node_modules`, `dist`, `.superpowers`).
   Run: `npm install`
   Expected: exits 0 with lockfile created.
 
@@ -299,21 +299,21 @@ git commit -m "feat: add 5 modular African Grade 1 language packs and schema val
 **Interfaces:**
 - Consumes: `src/types/domain.ts`, `src/data/languagePacks/index.ts`
 - Produces:
-  - `src/storage/db.ts`: `createSomaLoopStore(dbName?: string): Promise<SomaLoopStore>`, `SomaLoopStore` methods: `listChildren()`, `saveChild(child)`, `deleteChild(id)`, `listSkillProgress()`, `getSkillProgress(key)`, `putSkillProgress(record)`, `bulkPutSkillProgress(records)`, `listAssessments()`, `saveAssessment(record)`, `saveTeacherVoiceBlob(clip: TeacherVoiceClip): Promise<void>` (rejects >120KB for `'single'` and >150KB for `'sentence'`), `getTeacherVoiceBlob(promptKey: string)`, `listTeacherVoiceKeys(languageCode: LanguageCode)`, `exportTeacherVoicePack(languageCode: LanguageCode)`, `importTeacherVoicePack(json: string)`, `getSettings()`, `saveSettings(settings)`, `clearAllData()`
+  - `src/storage/db.ts`: `createKawePodStore(dbName?: string): Promise<KawePodStore>`, `KawePodStore` methods: `listChildren()`, `saveChild(child)`, `deleteChild(id)`, `listSkillProgress()`, `getSkillProgress(key)`, `putSkillProgress(record)`, `bulkPutSkillProgress(records)`, `listAssessments()`, `saveAssessment(record)`, `saveTeacherVoiceBlob(clip: TeacherVoiceClip): Promise<void>` (rejects >120KB for `'single'` and >150KB for `'sentence'`), `getTeacherVoiceBlob(promptKey: string)`, `listTeacherVoiceKeys(languageCode: LanguageCode)`, `exportTeacherVoicePack(languageCode: LanguageCode)`, `importTeacherVoicePack(json: string)`, `getSettings()`, `saveSettings(settings)`, `clearAllData()`
   - `src/storage/seed.ts`: `buildSampleNigerianClassroom(todayIso?: string): { children: ChildProfile[]; progress: SkillProgress[]; assessments: AssessmentRecord[] }` (12 children across POD-1 & POD-2 spanning Level 0/1/2, pending oral spot-checks, baseline & midline EGRA/EGMA records)
-  - `src/audio/audioEngine.ts`: `analyzeVoiceActivityMs(samples: Float32Array, sampleRate: number, rmsThreshold?: number): number`, `meetsOralVadThreshold(activeMs: number): boolean` (`>= 350`), `playPromptAudio(opts: { promptKey: string; spokenText: string; languageCode: LanguageCode; store: SomaLoopStore }): Promise<'teacher_blob' | 'speech_synthesis' | 'chime_fallback'>`, `createRamOnlyChildRecorder()` (returns `{ start, stop, playLastEcho, dispose, isSupported }` — strictly RAM `ObjectURL`, revokes on next record or `dispose()`, never calls `store.saveTeacherVoiceBlob`)
+  - `src/audio/audioEngine.ts`: `analyzeVoiceActivityMs(samples: Float32Array, sampleRate: number, rmsThreshold?: number): number`, `meetsOralVadThreshold(activeMs: number): boolean` (`>= 350`), `playPromptAudio(opts: { promptKey: string; spokenText: string; languageCode: LanguageCode; store: KawePodStore }): Promise<'teacher_blob' | 'speech_synthesis' | 'chime_fallback'>`, `createRamOnlyChildRecorder()` (returns `{ start, stop, playLastEcho, dispose, isSupported }` — strictly RAM `ObjectURL`, revokes on next record or `dispose()`, never calls `store.saveTeacherVoiceBlob`)
 
 - [ ] **Step 1: Write the failing test `tests/storageAndAudio.test.ts`**
 ```ts
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { createSomaLoopStore } from '../src/storage/db';
+import { createKawePodStore } from '../src/storage/db';
 import { buildSampleNigerianClassroom } from '../src/storage/seed';
 import { analyzeVoiceActivityMs, meetsOralVadThreshold, playPromptAudio } from '../src/audio/audioEngine';
 
 describe('offline IndexedDB store and RAM-only audio engine', () => {
   it('persists children, skillProgress, assessments, and enforces teacher voice size caps', async () => {
-    const store = await createSomaLoopStore(`test-db-${Date.now()}`);
+    const store = await createKawePodStore(`test-db-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     expect(seed.children).toHaveLength(12);
     for (const c of seed.children) await store.saveChild(c);
@@ -343,7 +343,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
     for (let i = 0; i < 4000; i++) speech[i] = Math.sin(i * 0.2) * 0.25; // 500ms active speech
     expect(meetsOralVadThreshold(analyzeVoiceActivityMs(speech, sampleRate))).toBe(true);
 
-    const store = await createSomaLoopStore(`test-audio-${Date.now()}`);
+    const store = await createKawePodStore(`test-audio-${Date.now()}`);
     const source = await playPromptAudio({ promptKey: 'sw-KE::missing', spokenText: 'ba', languageCode: 'sw-KE', store });
     expect(['speech_synthesis', 'chime_fallback']).toContain(source);
   });
@@ -355,7 +355,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
   Expected: FAIL (`Cannot find module '../src/storage/db'`).
 
 - [ ] **Step 3: Implement `src/storage/db.ts`, `src/storage/seed.ts`, and `src/audio/audioEngine.ts`**
-  - `db.ts`: opens `somaloop_db_v1` with stores `children`, `skillProgress`, `assessments`, `teacherVoiceBlobs`, `settings`. Never create a child audio object store. Enforce `120 * 1024` bytes (`single`) and `150 * 1024` bytes (`sentence`) caps on `saveTeacherVoiceBlob`. Implement base64 JSON voice-pack export/import (`somaloop-voicepack:v1`).
+  - `db.ts`: opens `kawepod_db_v1` with stores `children`, `skillProgress`, `assessments`, `teacherVoiceBlobs`, `settings`. Never create a child audio object store. Enforce `120 * 1024` bytes (`single`) and `150 * 1024` bytes (`sentence`) caps on `saveTeacherVoiceBlob`. Implement base64 JSON voice-pack export/import (`kawepod-voicepack:v1`).
   - `seed.ts`: creates 12 authentic Nigerian Grade 1 learners (`CL1-01`..`CL1-12`, POD-1 & POD-2) covering Level 0, Level 1, Level 2, 3+ skills in `needs_oral_check`, plus baseline & midline EGRA/EGMA records.
   - `audioEngine.ts`: deterministic 20ms-frame RMS VAD (`>=350ms`), 3-tier audio cascade (teacher blob -> Web Speech -> Web Audio gentle chime), RAM-only recorder using `MediaRecorder` + `AudioContext` RMS metering with guaranteed `URL.revokeObjectURL` cleanup and safe fallback when `navigator.mediaDevices` is unavailable.
 
@@ -508,8 +508,8 @@ git commit -m "feat: add anti-guessing mastery engine, daily tech cap, and 3-gro
 - Consumes: `src/types/domain.ts` (`EPOCH_DATE_ISO`, `ChildProfile`, `SkillProgress`, `AssessmentRecord`)
 - Produces:
   - `src/engines/qrSyncEngine.ts`:
-    - `encodePodToTeacherChunks(opts: { podId: string; children: ChildProfile[]; progress: SkillProgress[]; maxChunkBytes?: number }): string[]` (compact `somaloop:v1:p2t:<part>/<total>:<base64url>` using integer day-offsets from `2026-12-01`, default `maxChunkBytes = 900`)
-    - `encodeTeacherToPodChunks(opts: { podId: string; children: ChildProfile[]; teacherDecisions: SkillProgress[]; maxChunkBytes?: number }): string[]` (`somaloop:v1:t2p:<part>/<total>:<base64url>`)
+    - `encodePodToTeacherChunks(opts: { podId: string; children: ChildProfile[]; progress: SkillProgress[]; maxChunkBytes?: number }): string[]` (compact `kawepod:v1:p2t:<part>/<total>:<base64url>` using integer day-offsets from `2026-12-01`, default `maxChunkBytes = 900`)
+    - `encodeTeacherToPodChunks(opts: { podId: string; children: ChildProfile[]; teacherDecisions: SkillProgress[]; maxChunkBytes?: number }): string[]` (`kawepod:v1:t2p:<part>/<total>:<base64url>`)
     - `decodeSyncChunks(chunks: string[]): { ok: true; direction: 'p2t' | 't2p'; podId: string; children: ChildProfile[]; progress: SkillProgress[] } | { ok: false; error: string; missingParts?: number[] }`
     - `mergeSyncState(local: { children: ChildProfile[]; progress: SkillProgress[] }, incoming: { children: ChildProfile[]; progress: SkillProgress[] }): { children: ChildProfile[]; progress: SkillProgress[]; mergedCount: number }`
 
@@ -524,7 +524,7 @@ import {
 } from '../src/engines/qrSyncEngine';
 import type { ChildProfile, SkillProgress } from '../src/types/domain';
 
-describe('bidirectional somaloop:v1 QR sync engine', () => {
+describe('bidirectional kawepod:v1 QR sync engine', () => {
   const makeChild = (i: number): ChildProfile => ({
     id: `CL1-${String(i).padStart(2, '0')}`, displayName: `Kid${i}`, podId: 'POD-1',
     badgeAnimal: 'lion', badgeColor: 'crimson', preferredLanguage: 'en-NG',
@@ -552,7 +552,7 @@ describe('bidirectional somaloop:v1 QR sync engine', () => {
 
   it('rejects corrupt, truncated, or missing-chunk QR tokens safely without throwing', () => {
     expect(decodeSyncChunks(['garbage-qr-text']).ok).toBe(false);
-    expect(decodeSyncChunks(['somaloop:v1:p2t:1/2:e30=']).ok).toBe(false);
+    expect(decodeSyncChunks(['kawepod:v1:p2t:1/2:e30=']).ok).toBe(false);
   });
 
   it('merges dates via union, tech seconds via max, and honors fresher teacher retry reset', () => {
@@ -583,7 +583,7 @@ describe('bidirectional somaloop:v1 QR sync engine', () => {
   Expected: FAIL (`Cannot find module '../src/engines/qrSyncEngine'`).
 
 - [ ] **Step 3: Implement `src/engines/qrSyncEngine.ts`**
-  Use compact tuple arrays, integer day offsets from `2026-12-01`, base64url encoding, automatic slicing at `<=900` bytes with `somaloop:v1:<dir>:<part>/<total>:<slice>` framing, strict validation on decode, and monotonic merge honoring fresher `teacherVerifiedAt` (`'mastered'` or `'retry'`).
+  Use compact tuple arrays, integer day offsets from `2026-12-01`, base64url encoding, automatic slicing at `<=900` bytes with `kawepod:v1:<dir>:<part>/<total>:<slice>` framing, strict validation on decode, and monotonic merge honoring fresher `teacherVerifiedAt` (`'mastered'` or `'retry'`).
 
 - [ ] **Step 4: Run test to verify it passes**
   Run: `npx vitest run tests/qrSync.test.ts`
@@ -705,7 +705,7 @@ git commit -m "feat: add EGRA/EGMA scoring engine and Appendix C TEA/LCOP calcul
 - Consumes: `src/types/domain.ts`, `src/data/languagePacks/index.ts`, `src/storage/db.ts`, `src/audio/audioEngine.ts`, `src/engines/masteryEngine.ts`
 - Produces:
   - `ChildPodLogin`: props `{ childrenList: ChildProfile[]; activePodId: string; activeLanguage: LanguageCode; todayIso: string; onSelectChild: (child: ChildProfile) => void; onChangePod: (podId: string) => void; onChangeLanguage: (lang: LanguageCode) => void; onRequestTeacherMode: () => void }` (1-tap grid for $\le$12 kids, 2-step Color -> Animal picker for >12 kids; shows locked pill at 60 min)
-  - `ChildSessionView`: props `{ child: ChildProfile; languageCode: LanguageCode; progress: SkillProgress[]; demoSpacedMode: boolean; store: SomaLoopStore; todayIso: string; onProgressUpdated: (updated: SkillProgress) => void; onSecondsTick: (childId: string, addSeconds: number) => void; onExitChild: () => void }`
+  - `ChildSessionView`: props `{ child: ChildProfile; languageCode: LanguageCode; progress: SkillProgress[]; demoSpacedMode: boolean; store: KawePodStore; todayIso: string; onProgressUpdated: (updated: SkillProgress) => void; onSecondsTick: (childId: string, addSeconds: number) => void; onExitChild: () => void }`
 
 - [ ] **Step 1: Write the failing test `tests/childPodUi.test.tsx`**
 ```tsx
@@ -714,7 +714,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ChildPodLogin } from '../src/components/child/ChildPodLogin';
 import { ChildSessionView } from '../src/components/child/ChildSessionView';
-import { createSomaLoopStore } from '../src/storage/db';
+import { createKawePodStore } from '../src/storage/db';
 import type { ChildProfile } from '../src/types/domain';
 
 const makeKid = (i: number, seconds = 0): ChildProfile => ({
@@ -744,7 +744,7 @@ describe('Child Learning Pod UI', () => {
   });
 
   it('triggers 15s SEL Calm-Breath overlay after 2 consecutive wrong answers and supports no-mic oral fallback', async () => {
-    const store = await createSomaLoopStore(`child-ui-${Date.now()}`);
+    const store = await createKawePodStore(`child-ui-${Date.now()}`);
     render(
       <ChildSessionView child={makeKid(0)} languageCode="en-NG" progress={[]} demoSpacedMode={true} store={store} todayIso="2026-12-10" onProgressUpdated={vi.fn()} onSecondsTick={vi.fn()} onExitChild={vi.fn()} />
     );
@@ -801,12 +801,12 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { TeacherShell } from '../src/components/teacher/TeacherShell';
 import { buildSampleNigerianClassroom } from '../src/storage/seed';
-import { createSomaLoopStore } from '../src/storage/db';
+import { createKawePodStore } from '../src/storage/db';
 import { encodePodToTeacherChunks } from '../src/engines/qrSyncEngine';
 
 describe('Teacher TaRL Copilot UI', () => {
   it('enforces Teacher PIN, lets teacher verify a 15s Spot-Check, and merges pasted Pod QR sync tokens', async () => {
-    const store = await createSomaLoopStore(`teacher-ui-${Date.now()}`);
+    const store = await createKawePodStore(`teacher-ui-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const onProgressChange = vi.fn();
     const onSyncMerged = vi.fn();
@@ -899,7 +899,7 @@ import { EgraAssessor } from '../src/components/teacher/EgraAssessor';
 import { TeaSimulator } from '../src/components/judge/TeaSimulator';
 import { VoicePackStudio } from '../src/components/teacher/VoicePackStudio';
 import { buildSampleNigerianClassroom } from '../src/storage/seed';
-import { createSomaLoopStore } from '../src/storage/db';
+import { createKawePodStore } from '../src/storage/db';
 
 describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
   it('shows 5-consecutive-miss early-stop warning in EGRA Assessor and displays cohort +pp gain', () => {
@@ -920,7 +920,7 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
   });
 
   it('renders unrecorded Teacher Voice badges and supports offline Voice Pack JSON import', async () => {
-    const store = await createSomaLoopStore(`voice-ui-${Date.now()}`);
+    const store = await createKawePodStore(`voice-ui-${Date.now()}`);
     render(<VoicePackStudio activeLanguage="yo-NG" store={store} />);
     expect(screen.getAllByText(/Record Teacher Voice/i).length).toBeGreaterThan(0);
   });
@@ -957,8 +957,8 @@ git commit -m "feat: add EGRA/EGMA Assessor, Print Kit, Voice Pack Studio, TEA S
 - Test: `tests/submissionDocs.test.ts`
 
 **Interfaces:**
-- Consumes: `docs/xprize-research-dossier.md`, `docs/superpowers/specs/2026-12-10-somaloop-classroom-os-design.md`, `src/engines/teaEngine.ts`
-- Produces: 6 zero-placeholder submission/packaging documents for **Team SomaLoop (Nigeria HQ)** + root `README.md` + automated doc-integrity test.
+- Consumes: `docs/xprize-research-dossier.md`, `docs/superpowers/specs/2026-12-10-kawepod-classroom-os-design.md`, `src/engines/teaEngine.ts`
+- Produces: 6 zero-placeholder submission/packaging documents for **Team KawePod (Nigeria HQ)** + root `README.md` + automated doc-integrity test.
 
 - [ ] **Step 1: Write the failing test `tests/submissionDocs.test.ts`**
 ```ts
@@ -977,7 +977,7 @@ const REQUIRED_DOCS = [
 ];
 
 describe('XPRIZE submission pack integrity', () => {
-  it('ships all 6 submission/packaging docs + README with zero placeholders and consistent Team SomaLoop facts', () => {
+  it('ships all 6 submission/packaging docs + README with zero placeholders and consistent Team KawePod facts', () => {
     for (const rel of REQUIRED_DOCS) {
       const abs = resolve(process.cwd(), rel);
       expect(existsSync(abs), `missing ${rel}`).toBe(true);
@@ -989,7 +989,7 @@ describe('XPRIZE submission pack integrity', () => {
     expect(teaDoc).toContain('$18.43');
     const privacyDoc = readFileSync(resolve(process.cwd(), 'docs/submission/data-protection-policy.md'), 'utf8');
     expect(privacyDoc).toMatch(/RAM-only|transient RAM/i);
-    expect(privacyDoc).toContain('Team SomaLoop');
+    expect(privacyDoc).toContain('Team KawePod');
   });
 });
 ```
@@ -1001,7 +1001,7 @@ describe('XPRIZE submission pack integrity', () => {
 - [ ] **Step 3: Write all 6 zero-placeholder documents + `README.md`**
   - `product-and-deployment-spec.md`: Framework 2 deliverable mapped point-by-point to all 7 XPRIZE judging pillars, Foundational Skills Framework (Literacy, Numeracy, SEL, EF), anti-guessing mastery, bidirectional QR sync, and 5-language modular architecture.
   - `tea-cost-model-and-scaling.md`: Framework 1 deliverable with exact Appendix C table (`$18.43/child/yr`), fixed-vs-variable sensitivity analysis (60 kids vs 35 kids vs 30% breakage vs 2-yr amortization), and 10-school -> 1,000-school scaling plan.
-  - `child-safeguarding-policy.md`: Team SomaLoop Safeguarding Policy (Nigeria HQ, Child Rights Act + Rwanda/Kenya governance, Designated Safeguarding Officer role, solar lockbox electrical/physical safety, background checks, incident escalation, pre-upload POP confirmation checklist).
+  - `child-safeguarding-policy.md`: Team KawePod Safeguarding Policy (Nigeria HQ, Child Rights Act + Rwanda/Kenya governance, Designated Safeguarding Officer role, solar lockbox electrical/physical safety, background checks, incident escalation, pre-upload POP confirmation checklist).
   - `data-protection-policy.md`: Offline-only zero-cloud architecture, pseudonymous IDs (`CL1-04`), RAM-only child voice self-echo (zero child audio written to IndexedDB), PIN-locked Teacher Copilot, Nigeria NDPA + guardian consent workflow.
   - `january-pilot-protocol.md`: 2-week Nigerian Grade 1 classroom co-design playbook (Dec 24 first-visit assignment, Voice Studio recording checklist, 10-child pre/post EGRA/EGMA administration, silent observation friction log template).
   - `docs/capacitor-android-packaging.md`: Semifinals Capacitor Android `.apk` packaging guide (`@capacitor/filesystem`, `@capacitor/share`, Android `RECORD_AUDIO`/`CAMERA` permissions, USB/SD sideloading).

@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeManifestIcons: false,
       manifest: {
-        name: 'SomaLoop Classroom OS',
-        short_name: 'SomaLoop',
+        name: 'KawePod Classroom OS',
+        short_name: 'KawePod',
         description:
           'Offline-first Grade 1 literacy and numeracy Classroom OS with bidirectional QR sync and Teacher TaRL Copilot.',
         theme_color: '#B45309',

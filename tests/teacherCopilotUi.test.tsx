@@ -8,7 +8,7 @@ import { SpotCheckQueue } from '../src/components/teacher/SpotCheckQueue';
 import { QrSyncPanel } from '../src/components/teacher/QrSyncPanel';
 import { RosterManager } from '../src/components/teacher/RosterManager';
 import { buildSampleNigerianClassroom } from '../src/storage/seed';
-import { createSomaLoopStore } from '../src/storage/db';
+import { createKawePodStore } from '../src/storage/db';
 import { encodePodToTeacherChunks, encodeTeacherToPodChunks } from '../src/engines/qrSyncEngine';
 import { getAllBadgeCombinations, type AppSettings, type AssessmentRecord, type SkillProgress } from '../src/types/domain';
 
@@ -39,7 +39,7 @@ describe('Teacher TaRL Copilot UI', () => {
   });
 
   it('enforces Teacher PIN, lets teacher verify a 15s Spot-Check, and merges pasted Pod QR sync tokens', async () => {
-    const store = await createSomaLoopStore(`teacher-ui-${Date.now()}`);
+    const store = await createKawePodStore(`teacher-ui-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const onProgressChange = vi.fn();
     const onSyncMerged = vi.fn();
@@ -100,7 +100,7 @@ describe('Teacher TaRL Copilot UI', () => {
   });
 
   it('displays default PIN banner, exposes top bar controls, and supports Task 9 render slots', async () => {
-    const store = await createSomaLoopStore(`teacher-shell-slots-${Date.now()}`);
+    const store = await createKawePodStore(`teacher-shell-slots-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const onLanguageChange = vi.fn();
     const onPodChange = vi.fn();
@@ -222,7 +222,7 @@ describe('Teacher TaRL Copilot UI', () => {
   });
 
   it('supports SpotCheckQueue Practice More retry reset and language/universal filtering', async () => {
-    const store = await createSomaLoopStore(`spotcheck-ui-${Date.now()}`);
+    const store = await createKawePodStore(`spotcheck-ui-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const onProgressChange = vi.fn();
 
@@ -273,7 +273,7 @@ describe('Teacher TaRL Copilot UI', () => {
   });
 
   it('handles bidirectional QR export, rejects corrupt tokens safely, imports JSON, and degrades camera gracefully', async () => {
-    const store = await createSomaLoopStore(`qrsync-ui-${Date.now()}`);
+    const store = await createKawePodStore(`qrsync-ui-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const onSyncMerged = vi.fn();
 
@@ -300,7 +300,7 @@ describe('Teacher TaRL Copilot UI', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: /Import Sync Packet/i }));
     expect(onSyncMerged).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent(/Invalid SomaLoop QR chunk/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(/Invalid KawePod QR chunk/i);
 
     // Valid Teacher -> Pod chunk for a new/updated child merges cleanly
     const updatedChild = {
@@ -388,7 +388,7 @@ describe('Teacher TaRL Copilot UI', () => {
   });
 
   it('surfaces corrupt/conflicting camera QR frames as alerts without poisoning recovery, and guards double-tap getUserMedia', async () => {
-    const store = await createSomaLoopStore(`qrsync-cam-guard-${Date.now()}`);
+    const store = await createKawePodStore(`qrsync-cam-guard-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const onSyncMerged = vi.fn();
 
@@ -473,9 +473,9 @@ describe('Teacher TaRL Copilot UI', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/Captured 1 QR chunk/i);
     expect(onSyncMerged).not.toHaveBeenCalled();
 
-    // Frame 2: Corrupt somaloop:v1 frame shows alert and does NOT poison collected
-    runNextFrame('somaloop:v1:p2t:1/1:!!!invalid');
-    expect(screen.getByRole('alert')).toHaveTextContent(/Invalid SomaLoop QR chunk/i);
+    // Frame 2: Corrupt kawepod:v1 frame shows alert and does NOT poison collected
+    runNextFrame('kawepod:v1:p2t:1/1:!!!invalid');
+    expect(screen.getByRole('alert')).toHaveTextContent(/Invalid KawePod QR chunk/i);
     expect(onSyncMerged).not.toHaveBeenCalled();
 
     // Frame 3: Conflicting direction frame shows alert and does NOT poison collected
@@ -530,7 +530,7 @@ describe('Teacher TaRL Copilot UI', () => {
   });
 
   it('manages Roster CRUD with unused badge auto-assignment, inline delete confirmation, PIN update, and Demo Spaced Mode', async () => {
-    const store = await createSomaLoopStore(`roster-ui-${Date.now()}`);
+    const store = await createKawePodStore(`roster-ui-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const onChildrenChange = vi.fn();
     const onSettingsChange = vi.fn();
@@ -619,7 +619,7 @@ describe('Teacher TaRL Copilot UI', () => {
   });
 
   it('shows Reset Today Timer in RosterManager for active/locked learners and routes QrSyncPanel download through deferred revoke', async () => {
-    const store = await createSomaLoopStore(`roster-reset-qrsync-${Date.now()}`);
+    const store = await createKawePodStore(`roster-reset-qrsync-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     const lockedChild = {
       ...seed.children[0],

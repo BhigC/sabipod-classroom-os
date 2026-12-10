@@ -8,7 +8,7 @@ import { VoicePackStudio } from '../src/components/teacher/VoicePackStudio';
 import { TeaSimulator } from '../src/components/judge/TeaSimulator';
 import { App } from '../src/App';
 import { buildSampleNigerianClassroom } from '../src/storage/seed';
-import { createSomaLoopStore } from '../src/storage/db';
+import { createKawePodStore } from '../src/storage/db';
 import { getLanguagePack } from '../src/data/languagePacks';
 
 describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
@@ -72,12 +72,12 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
   });
 
   it('renders unrecorded Teacher Voice badges and supports offline Voice Pack JSON import', async () => {
-    const store = await createSomaLoopStore(`voice-ui-${Date.now()}`);
+    const store = await createKawePodStore(`voice-ui-${Date.now()}`);
     render(<VoicePackStudio activeLanguage="yo-NG" store={store} />);
     expect(screen.getAllByText(/Record Teacher Voice/i).length).toBeGreaterThan(0);
 
     // Export from a donor store with 1 clip and import into this studio
-    const donor = await createSomaLoopStore(`voice-donor-${Date.now()}`);
+    const donor = await createKawePodStore(`voice-donor-${Date.now()}`);
     const yoPack = getLanguagePack('yo-NG');
     const firstAudioId = yoPack.literacySkills[0].items[0].audioPromptId;
     await donor.saveTeacherVoiceBlob({
@@ -214,7 +214,7 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
   });
 
   it('handles live teacher voice recording, track cleanup, mic-error fallback, and JSON export in VoicePackStudio', async () => {
-    const store = await createSomaLoopStore(`voice-rec-${Date.now()}`);
+    const store = await createKawePodStore(`voice-rec-${Date.now()}`);
     const stopTrack = vi.fn();
 
     Object.defineProperty(navigator, 'mediaDevices', {
@@ -300,7 +300,7 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
   });
 
   it('guards VoicePackStudio against pending getUserMedia and delayed onstop races across language switches', async () => {
-    const store = await createSomaLoopStore(`voice-race-${Date.now()}`);
+    const store = await createKawePodStore(`voice-race-${Date.now()}`);
     const recorderInstances: Array<{
       state: RecordingState;
       triggerStop: () => void;
@@ -454,7 +454,7 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
   });
 
   it('boots root App, loads 12-child sample classroom in 1 tap, tracks offline badge, and wires Teacher tabs', async () => {
-    const dbName = `somaloop-app-test-${Date.now()}`;
+    const dbName = `kawepod-app-test-${Date.now()}`;
     Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
 
     render(<App dbName={dbName} />);
@@ -555,8 +555,8 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
     vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
     vi.setSystemTime(new Date('2026-12-10T23:59:30.000Z'));
 
-    const dbName = `somaloop-prune-midnight-${Date.now()}`;
-    const store = await createSomaLoopStore(dbName);
+    const dbName = `kawepod-prune-midnight-${Date.now()}`;
+    const store = await createKawePodStore(dbName);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     // Hard-lock Amina on 2026-12-10
     const lockedAmina = {

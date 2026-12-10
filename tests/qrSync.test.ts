@@ -7,7 +7,7 @@ import {
 } from '../src/engines/qrSyncEngine';
 import type { ChildProfile, SkillProgress } from '../src/types/domain';
 
-describe('bidirectional somaloop:v1 QR sync engine', () => {
+describe('bidirectional kawepod:v1 QR sync engine', () => {
   const makeChild = (i: number): ChildProfile => ({
     id: `CL1-${String(i).padStart(2, '0')}`,
     displayName: `Kid${i}`,
@@ -51,7 +51,7 @@ describe('bidirectional somaloop:v1 QR sync engine', () => {
 
   it('rejects corrupt, truncated, or missing-chunk QR tokens safely without throwing', () => {
     expect(decodeSyncChunks(['garbage-qr-text']).ok).toBe(false);
-    expect(decodeSyncChunks(['somaloop:v1:p2t:1/2:e30=']).ok).toBe(false);
+    expect(decodeSyncChunks(['kawepod:v1:p2t:1/2:e30=']).ok).toBe(false);
   });
 
   it('merges dates via union, tech seconds via max, and honors fresher teacher retry reset', () => {
@@ -200,7 +200,7 @@ describe('bidirectional somaloop:v1 QR sync engine', () => {
   it('validates all malformed chunk inputs without throwing and reports missingParts', () => {
     expect(decodeSyncChunks([]).ok).toBe(false);
     expect(decodeSyncChunks(['   ']).ok).toBe(false);
-    expect(decodeSyncChunks(['somaloop:v2:p2t:1/1:abc']).ok).toBe(false);
+    expect(decodeSyncChunks(['kawepod:v2:p2t:1/1:abc']).ok).toBe(false);
 
     const valid2Parts = encodePodToTeacherChunks({
       podId: 'POD-1',
@@ -230,10 +230,10 @@ describe('bidirectional somaloop:v1 QR sync engine', () => {
     expect(decodeSyncChunks([valid2Parts[0], conflict]).ok).toBe(false);
 
     // Invalid base64url / invalid JSON / invalid payload shape / absurd total
-    expect(decodeSyncChunks(['somaloop:v1:p2t:1/1:%%%']).ok).toBe(false);
-    expect(decodeSyncChunks(['somaloop:v1:p2t:1/1:bm90LWpzb24']).ok).toBe(false);
-    expect(decodeSyncChunks(['somaloop:v1:p2t:1/1:e30']).ok).toBe(false); // "{}"
-    expect(decodeSyncChunks(['somaloop:v1:p2t:1/999999999:e30']).ok).toBe(false);
+    expect(decodeSyncChunks(['kawepod:v1:p2t:1/1:%%%']).ok).toBe(false);
+    expect(decodeSyncChunks(['kawepod:v1:p2t:1/1:bm90LWpzb24']).ok).toBe(false);
+    expect(decodeSyncChunks(['kawepod:v1:p2t:1/1:e30']).ok).toBe(false); // "{}"
+    expect(decodeSyncChunks(['kawepod:v1:p2t:1/999999999:e30']).ok).toBe(false);
   });
 
   it('enforces monotonic status, fresher teacher mastered override, stale retry protection, and attempt resolution', () => {

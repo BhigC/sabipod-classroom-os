@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { listLanguagePacks } from '../../data/languagePacks';
-import type { SomaLoopStore } from '../../storage/db';
+import type { KawePodStore } from '../../storage/db';
 import {
   POD_IDS,
   type AppSettings,
@@ -35,7 +35,7 @@ export interface TeacherShellProps {
   activeLanguage: LanguageCode;
   activePodId: string;
   settings: AppSettings;
-  store: SomaLoopStore;
+  store: KawePodStore;
   todayIso?: string;
   onLanguageChange: (language: LanguageCode) => void;
   onPodChange: (podId: string) => void;
@@ -188,7 +188,7 @@ export function TeacherShell({
       <div className="app-shell">
         <header className="app-topbar">
           <div className="child-topbar__brand">
-            <span className="child-brand-title">☀️ SOMALOOP</span>
+            <span className="child-brand-title">☀️ KAWEPOD</span>
             <span className="status-pill status-pill--warning">Teacher Gate</span>
           </div>
           <button type="button" className="btn-ochre" onClick={onSwitchToChildPod}>
@@ -244,7 +244,7 @@ export function TeacherShell({
     <div className="app-shell">
       <header className="app-topbar teacher-topbar">
         <div className="child-topbar__brand">
-          <span className="child-brand-title">☀️ SOMALOOP</span>
+          <span className="child-brand-title">☀️ KAWEPOD</span>
           <span className="status-pill status-pill--success">Teacher Copilot</span>
         </div>
 
