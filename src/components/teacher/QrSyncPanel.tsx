@@ -114,6 +114,8 @@ export function QrSyncPanel({
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
   const unmountedRef = useRef(false);
+  const cameraStartingRef = useRef(false);
+  const cameraSessionIdRef = useRef(0);
   const childrenRef = useRef(childrenList);
   const progressRef = useRef(progress);
 
@@ -181,6 +183,8 @@ export function QrSyncPanel({
   }, [activeChunk]);
 
   const stopCamera = () => {
+    cameraSessionIdRef.current += 1;
+    cameraStartingRef.current = false;
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
@@ -192,7 +196,10 @@ export function QrSyncPanel({
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
-    setCameraOpen(false);
+    if (!unmountedRef.current) {
+      setScannedChunks([]);
+      setCameraOpen(false);
+    }
   };
 
   useEffect(() => {
@@ -261,24 +268,30 @@ export function QrSyncPanel({
           ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
           const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
           const code = jsQR(imageData.data, imageData.width, imageData.height);
-          if (code?.data && code.data.startsWith('somaloop:v1:')) {
-            const token = code.data.trim();
-            if (!collected.includes(token)) {
-              collected = [...collected, token];
+          const token = code?.data?.trim();
+          if (token && token.startsWith('somaloop:v1:') && !collected.includes(token)) {
+            const candidate = [...collected, token];
+            const decoded = decodeSyncChunks(candidate);
+            if (decoded.ok) {
+              applyDecodedChunks(candidate);
+              collected = [];
+              setScannedChunks([]);
+              stopCamera();
+              return;
+            }
+            if (decoded.missingParts && decoded.missingParts.length > 0) {
+              collected = candidate;
               setScannedChunks(collected);
-              const decoded = decodeSyncChunks(collected);
-              if (decoded.ok) {
-                applyDecodedChunks(collected);
-                setScannedChunks([]);
-                stopCamera();
-                return;
-              }
-              if (decoded.missingParts && decoded.missingParts.length > 0) {
-                setImportBanner({
-                  kind: 'info',
-                  text: `Captured ${collected.length} QR chunk(s). Waiting for part(s): ${decoded.missingParts.join(', ')}.`,
-                });
-              }
+              setImportBanner({
+                kind: 'info',
+                text: `Captured ${collected.length} QR chunk(s). Waiting for part(s): ${decoded.missingParts.join(', ')}.`,
+              });
+            } else {
+              setImportBanner((prev) =>
+                prev?.kind === 'error' && prev.text === decoded.error
+                  ? prev
+                  : { kind: 'error', text: decoded.error },
+              );
             }
           }
         }
@@ -301,6 +314,9 @@ export function QrSyncPanel({
       stopCamera();
       return;
     }
+    if (cameraStartingRef.current) {
+      return;
+    }
 
     if (
       typeof navigator === 'undefined' ||
@@ -314,23 +330,35 @@ export function QrSyncPanel({
       return;
     }
 
+    const sessionId = ++cameraSessionIdRef.current;
+    cameraStartingRef.current = true;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'environment' },
       });
-      if (unmountedRef.current) {
+      if (unmountedRef.current || cameraSessionIdRef.current !== sessionId) {
         stream.getTracks().forEach((track) => track.stop());
         return;
+      }
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
       }
       streamRef.current = stream;
       setScannedChunks([]);
       setImportBanner(null);
       setCameraOpen(true);
     } catch {
-      setImportBanner({
-        kind: 'error',
-        text: 'Camera access denied or unavailable. Use Paste Sync Token or Import JSON file.',
-      });
+      if (!unmountedRef.current && cameraSessionIdRef.current === sessionId) {
+        setImportBanner({
+          kind: 'error',
+          text: 'Camera access denied or unavailable. Use Paste Sync Token or Import JSON file.',
+        });
+      }
+    } finally {
+      if (cameraSessionIdRef.current === sessionId) {
+        cameraStartingRef.current = false;
+      }
     }
   };
 

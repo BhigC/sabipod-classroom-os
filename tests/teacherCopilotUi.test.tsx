@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import jsQR from 'jsqr';
 import { TeacherShell } from '../src/components/teacher/TeacherShell';
 import { TarlDashboard } from '../src/components/teacher/TarlDashboard';
 import { SpotCheckQueue } from '../src/components/teacher/SpotCheckQueue';
@@ -10,6 +11,10 @@ import { buildSampleNigerianClassroom } from '../src/storage/seed';
 import { createSomaLoopStore } from '../src/storage/db';
 import { encodePodToTeacherChunks, encodeTeacherToPodChunks } from '../src/engines/qrSyncEngine';
 import { getAllBadgeCombinations, type AppSettings, type AssessmentRecord, type SkillProgress } from '../src/types/domain';
+
+vi.mock('jsqr', () => ({
+  default: vi.fn(() => null),
+}));
 
 const DEFAULT_SETTINGS: AppSettings = {
   teacherPin: '1234',
@@ -24,6 +29,8 @@ describe('Teacher TaRL Copilot UI', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.mocked(jsQR).mockReset();
+    vi.mocked(jsQR).mockReturnValue(null);
     if (originalMediaDevices) {
       Object.defineProperty(navigator, 'mediaDevices', originalMediaDevices);
     } else {
@@ -378,6 +385,148 @@ describe('Teacher TaRL Copilot UI', () => {
     });
     unmount();
     expect(stopTrack).toHaveBeenCalledTimes(1);
+  });
+
+  it('surfaces corrupt/conflicting camera QR frames as alerts without poisoning recovery, and guards double-tap getUserMedia', async () => {
+    const store = await createSomaLoopStore(`qrsync-cam-guard-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onSyncMerged = vi.fn();
+
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      drawImage: vi.fn(),
+      getImageData: vi.fn(() => ({
+        data: new Uint8ClampedArray(4),
+        width: 100,
+        height: 100,
+        colorSpace: 'srgb',
+      })),
+    } as unknown as CanvasRenderingContext2D);
+
+    const rafQueue: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafQueue.push(cb);
+      return rafQueue.length;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+    const updatedChild = {
+      ...seed.children[0],
+      dailyTechSeconds: { '2026-12-10': 1950 },
+    };
+    const p2tChunks = encodePodToTeacherChunks({
+      podId: 'POD-1',
+      children: [updatedChild, seed.children[1]],
+      progress: [seed.progress[0], seed.progress[1]],
+      maxChunkBytes: 120,
+    });
+    expect(p2tChunks.length).toBeGreaterThanOrEqual(2);
+
+    const conflictingT2p = encodeTeacherToPodChunks({
+      podId: 'POD-1',
+      children: [updatedChild],
+      teacherDecisions: [],
+    })[0];
+
+    const stopTrack = vi.fn();
+    const getUserMedia = vi.fn().mockResolvedValue({
+      getTracks: () => [{ stop: stopTrack }],
+    });
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia },
+    });
+
+    const { container, unmount } = render(
+      <QrSyncPanel
+        childrenList={seed.children}
+        progress={seed.progress}
+        activePodId="POD-1"
+        store={store}
+        onSyncMerged={onSyncMerged}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Scan QR with Camera/i }));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Stop Camera/i })).toBeInTheDocument();
+    });
+
+    const videoEl = container.querySelector('video')!;
+    Object.defineProperty(videoEl, 'readyState', { configurable: true, value: 4 });
+    Object.defineProperty(videoEl, 'videoWidth', { configurable: true, value: 100 });
+    Object.defineProperty(videoEl, 'videoHeight', { configurable: true, value: 100 });
+
+    const runNextFrame = (qrData: string | null) => {
+      vi.mocked(jsQR).mockReturnValueOnce(
+        qrData ? ({ data: qrData } as ReturnType<typeof jsQR>) : null,
+      );
+      const cb = rafQueue.shift();
+      expect(cb).toBeDefined();
+      act(() => {
+        cb!(performance.now());
+      });
+    };
+
+    // Frame 1: Part 1 of multi-chunk packet
+    runNextFrame(p2tChunks[0]);
+    expect(screen.getByRole('status')).toHaveTextContent(/Captured 1 QR chunk/i);
+    expect(onSyncMerged).not.toHaveBeenCalled();
+
+    // Frame 2: Corrupt somaloop:v1 frame shows alert and does NOT poison collected
+    runNextFrame('somaloop:v1:p2t:1/1:!!!invalid');
+    expect(screen.getByRole('alert')).toHaveTextContent(/Invalid SomaLoop QR chunk/i);
+    expect(onSyncMerged).not.toHaveBeenCalled();
+
+    // Frame 3: Conflicting direction frame shows alert and does NOT poison collected
+    runNextFrame(conflictingT2p);
+    expect(screen.getByRole('alert')).toHaveTextContent(/Mixed sync directions/i);
+    expect(onSyncMerged).not.toHaveBeenCalled();
+
+    // Frame 4..N: Remaining valid chunks recover and complete the sync cleanly
+    for (let i = 1; i < p2tChunks.length; i += 1) {
+      runNextFrame(p2tChunks[i]);
+    }
+    expect(onSyncMerged).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('status')).toHaveTextContent(/Synced \d+ update/i);
+    expect(stopTrack).toHaveBeenCalledTimes(1);
+    unmount();
+
+    // Double-tap guard while getUserMedia is still pending + unmount cleanup of late stream
+    let resolvePendingStream!: (stream: MediaStream) => void;
+    const pendingGetUserMedia = vi.fn(
+      () =>
+        new Promise<MediaStream>((resolve) => {
+          resolvePendingStream = resolve;
+        }),
+    );
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia: pendingGetUserMedia },
+    });
+
+    const secondMount = render(
+      <QrSyncPanel
+        childrenList={seed.children}
+        progress={seed.progress}
+        activePodId="POD-1"
+        store={store}
+        onSyncMerged={onSyncMerged}
+      />,
+    );
+    const scanBtn = screen.getByRole('button', { name: /Scan QR with Camera/i });
+    fireEvent.click(scanBtn);
+    fireEvent.click(scanBtn);
+    expect(pendingGetUserMedia).toHaveBeenCalledTimes(1);
+
+    const lateStopTrack = vi.fn();
+    secondMount.unmount();
+    await act(async () => {
+      resolvePendingStream({
+        getTracks: () => [{ stop: lateStopTrack }],
+      } as unknown as MediaStream);
+    });
+    expect(lateStopTrack).toHaveBeenCalledTimes(1);
   });
 
   it('manages Roster CRUD with unused badge auto-assignment, inline delete confirmation, PIN update, and Demo Spaced Mode', async () => {
