@@ -296,6 +296,127 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
     expect(revokeSpy).toHaveBeenCalledWith('blob:voice-pack-json');
   });
 
+  it('guards VoicePackStudio against pending getUserMedia and delayed onstop races across language switches', async () => {
+    const store = await createSomaLoopStore(`voice-race-${Date.now()}`);
+    const recorderInstances: Array<{
+      state: RecordingState;
+      triggerStop: () => void;
+    }> = [];
+
+    class DelayedStopMediaRecorder {
+      state: RecordingState = 'inactive';
+      mimeType = 'audio/webm';
+      ondataavailable: ((ev: BlobEvent) => void) | null = null;
+      onstop: ((ev: Event) => void) | null = null;
+      static isTypeSupported = () => true;
+      constructor() {
+        recorderInstances.push(this);
+      }
+      start() {
+        this.state = 'recording';
+      }
+      stop() {
+        // Deliberately defer onstop until test triggers it explicitly
+        this.state = 'inactive';
+      }
+      triggerStop() {
+        this.ondataavailable?.({
+          data: new Blob([new Uint8Array(48)], { type: 'audio/webm' }),
+        } as BlobEvent);
+        this.onstop?.(new Event('stop'));
+      }
+    }
+    Object.defineProperty(globalThis, 'MediaRecorder', {
+      configurable: true,
+      value: DelayedStopMediaRecorder,
+    });
+
+    // (a) Language switches while getUserMedia is still pending -> late stream stops immediately and does not record
+    let resolveLateStream!: (stream: MediaStream) => void;
+    const lateStopTrack = vi.fn();
+    const activeOldStopTrack = vi.fn();
+    const activeNewStopTrack = vi.fn();
+
+    const getUserMedia = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise<MediaStream>((resolve) => {
+            resolveLateStream = resolve;
+          }),
+      )
+      .mockResolvedValueOnce({
+        getTracks: () => [{ stop: activeOldStopTrack }],
+      } as unknown as MediaStream)
+      .mockResolvedValueOnce({
+        getTracks: () => [{ stop: activeNewStopTrack }],
+      } as unknown as MediaStream);
+
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia },
+    });
+
+    const { rerender } = render(<VoicePackStudio activeLanguage="en-NG" store={store} />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Record/i })[0]);
+
+    // Switch language BEFORE first getUserMedia resolves
+    rerender(<VoicePackStudio activeLanguage="yo-NG" store={store} />);
+
+    await act(async () => {
+      resolveLateStream({
+        getTracks: () => [{ stop: lateStopTrack }],
+      } as unknown as MediaStream);
+      await Promise.resolve();
+    });
+
+    expect(lateStopTrack).toHaveBeenCalledTimes(1);
+    expect(recorderInstances).toHaveLength(0);
+    expect(screen.queryByRole('button', { name: /Stop Recording/i })).not.toBeInTheDocument();
+
+    // (b) Delayed onstop from aborted yo-NG session does NOT save or tear down newly started ha-NG session
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('button', { name: /Record/i })[0]);
+    });
+    expect(recorderInstances).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /Stop Recording/i })).toBeInTheDocument();
+    const abortedOldRecorder = recorderInstances[0];
+
+    // Switch to ha-NG while yo-NG was actively recording (stop() called, onstop delayed)
+    rerender(<VoicePackStudio activeLanguage="ha-NG" store={store} />);
+    expect(activeOldStopTrack).toHaveBeenCalledTimes(1);
+
+    // Start new ha-NG recording BEFORE aborted yo-NG recorder fires onstop
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('button', { name: /Record/i })[0]);
+    });
+    expect(recorderInstances).toHaveLength(2);
+    const activeNewRecorder = recorderInstances[1];
+    expect(screen.getByRole('button', { name: /Stop Recording/i })).toBeInTheDocument();
+
+    // Now delayed onstop fires on the aborted yo-NG recorder
+    await act(async () => {
+      abortedOldRecorder.triggerStop();
+      await Promise.resolve();
+    });
+
+    // New ha-NG session must still be live (Stop Recording visible, its track NOT stopped, nothing saved to yo-NG)
+    expect(screen.getByRole('button', { name: /Stop Recording/i })).toBeInTheDocument();
+    expect(activeNewStopTrack).not.toHaveBeenCalled();
+    expect(await store.listTeacherVoiceKeys('yo-NG')).toEqual([]);
+
+    // Finish the active ha-NG recording cleanly and confirm only ha-NG clip saves
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Stop Recording/i }));
+      activeNewRecorder.triggerStop();
+    });
+    await waitFor(async () => {
+      expect(await store.listTeacherVoiceKeys('ha-NG')).toEqual(['ha-NG::pod-welcome']);
+    });
+    expect(activeNewStopTrack).toHaveBeenCalledTimes(1);
+    expect(await store.listTeacherVoiceKeys('yo-NG')).toEqual([]);
+  });
+
   it('updates TeaSimulator sliders, presets, and exports Appendix C CSV', () => {
     Object.defineProperty(URL, 'createObjectURL', {
       configurable: true,

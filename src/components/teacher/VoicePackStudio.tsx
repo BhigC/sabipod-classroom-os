@@ -125,12 +125,15 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
   const finalizeRef = useRef<(() => Promise<void>) | null>(null);
   const startingRef = useRef(false);
   const unmountedRef = useRef(false);
-  const abortSaveRef = useRef(false);
+  const recordingSessionIdRef = useRef(0);
+  const activeLanguageRef = useRef<LanguageCode>(activeLanguage);
+  activeLanguageRef.current = activeLanguage;
 
   const refreshRecordedKeys = useCallback(async () => {
+    const targetLanguage = activeLanguage;
     try {
-      const keys = await store.listTeacherVoiceKeys(activeLanguage);
-      if (!unmountedRef.current) {
+      const keys = await store.listTeacherVoiceKeys(targetLanguage);
+      if (!unmountedRef.current && activeLanguageRef.current === targetLanguage) {
         setRecordedKeys(new Set(keys));
       }
     } catch {
@@ -138,7 +141,13 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
     }
   }, [store, activeLanguage]);
 
-  const cleanupMediaResources = useCallback(() => {
+  const cleanupMediaResources = useCallback((expectedSessionId?: number) => {
+    if (
+      expectedSessionId !== undefined &&
+      expectedSessionId !== recordingSessionIdRef.current
+    ) {
+      return;
+    }
     if (autoStopTimerRef.current !== null) {
       clearTimeout(autoStopTimerRef.current);
       autoStopTimerRef.current = null;
@@ -159,7 +168,8 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
     unmountedRef.current = false;
     return () => {
       unmountedRef.current = true;
-      abortSaveRef.current = true;
+      recordingSessionIdRef.current += 1;
+      startingRef.current = false;
       const activeRecorder = mediaRecorderRef.current;
       if (activeRecorder && activeRecorder.state !== 'inactive') {
         try {
@@ -173,26 +183,28 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
   }, [cleanupMediaResources]);
 
   useEffect(() => {
+    recordingSessionIdRef.current += 1;
+    startingRef.current = false;
     const activeRecorder = mediaRecorderRef.current;
     if (activeRecorder && activeRecorder.state !== 'inactive') {
-      abortSaveRef.current = true;
       try {
         activeRecorder.stop();
       } catch {
         // Ignore stop errors on language change
       }
-      cleanupMediaResources();
-      setRecordingKey(null);
     }
+    cleanupMediaResources();
+    setRecordingKey(null);
     setRecordedKeys(new Set());
     setNotice(null);
     void refreshRecordedKeys();
   }, [activeLanguage, refreshRecordedKeys, cleanupMediaResources]);
 
   const stopActiveRecording = useCallback(() => {
+    const sessionId = recordingSessionIdRef.current;
     const recorder = mediaRecorderRef.current;
     if (!recorder || recorder.state === 'inactive') {
-      cleanupMediaResources();
+      cleanupMediaResources(sessionId);
       if (!unmountedRef.current) {
         setRecordingKey(null);
       }
@@ -210,7 +222,7 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
       if (finalizeRef.current) {
         void finalizeRef.current();
       } else {
-        cleanupMediaResources();
+        cleanupMediaResources(sessionId);
         if (!unmountedRef.current) {
           setRecordingKey(null);
           setNotice({
@@ -238,13 +250,18 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
       return;
     }
 
+    const sessionId = ++recordingSessionIdRef.current;
+    const sessionLanguage = activeLanguage;
     startingRef.current = true;
-    abortSaveRef.current = false;
     setNotice(null);
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (unmountedRef.current) {
+      if (
+        unmountedRef.current ||
+        sessionId !== recordingSessionIdRef.current ||
+        activeLanguageRef.current !== sessionLanguage
+      ) {
         stream.getTracks().forEach((track) => track.stop());
         return;
       }
@@ -274,12 +291,18 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
       const finalizeRecording = async () => {
         if (settled) return;
         settled = true;
-        cleanupMediaResources();
 
-        if (abortSaveRef.current || unmountedRef.current) {
+        if (
+          unmountedRef.current ||
+          sessionId !== recordingSessionIdRef.current ||
+          activeLanguageRef.current !== sessionLanguage
+        ) {
+          // Ensure this aborted session's own stream tracks are stopped without touching shared refs.
+          stream.getTracks().forEach((track) => track.stop());
           return;
         }
 
+        cleanupMediaResources(sessionId);
         setRecordingKey(null);
 
         const mimeType = recorder.mimeType || supportedMime || 'audio/webm';
@@ -308,21 +331,27 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
         try {
           await store.saveTeacherVoiceBlob({
             promptKey: slot.promptKey,
-            languageCode: activeLanguage,
+            languageCode: sessionLanguage,
             kind: slot.kind,
             durationMs,
             blob,
             updatedAt: new Date().toISOString(),
           });
           await refreshRecordedKeys();
-          if (!unmountedRef.current) {
+          if (
+            !unmountedRef.current &&
+            activeLanguageRef.current === sessionLanguage
+          ) {
             setNotice({
               kind: 'success',
               text: `✓ Saved teacher voice for "${slot.spokenText}".`,
             });
           }
         } catch (err) {
-          if (!unmountedRef.current) {
+          if (
+            !unmountedRef.current &&
+            activeLanguageRef.current === sessionLanguage
+          ) {
             setNotice({
               kind: 'error',
               text: err instanceof Error ? err.message : 'Failed saving voice clip.',
@@ -341,19 +370,25 @@ export function VoicePackStudio({ activeLanguage, store }: VoicePackStudioProps)
       recorder.start();
 
       autoStopTimerRef.current = setTimeout(() => {
-        stopActiveRecording();
+        if (recordingSessionIdRef.current === sessionId) {
+          stopActiveRecording();
+        }
       }, limits.maxDurationMs - 100);
     } catch {
-      cleanupMediaResources();
-      if (!unmountedRef.current) {
-        setRecordingKey(null);
-        setNotice({
-          kind: 'error',
-          text: 'Microphone access denied or unavailable. Check browser permissions or import a Voice Pack JSON.',
-        });
+      if (recordingSessionIdRef.current === sessionId) {
+        cleanupMediaResources(sessionId);
+        if (!unmountedRef.current) {
+          setRecordingKey(null);
+          setNotice({
+            kind: 'error',
+            text: 'Microphone access denied or unavailable. Check browser permissions or import a Voice Pack JSON.',
+          });
+        }
       }
     } finally {
-      startingRef.current = false;
+      if (recordingSessionIdRef.current === sessionId) {
+        startingRef.current = false;
+      }
     }
   };
 
