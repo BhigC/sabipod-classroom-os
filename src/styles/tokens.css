@@ -1,0 +1,78 @@
+/* SomaLoop Classroom OS — Warm Daylight-Readable High-Contrast Design Tokens
+ * Zero external fonts or CDNs. Colorblind-safe hues paired with text & patterns.
+ */
+
+:root {
+  /* Typography (offline system stack only) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm daylight surfaces */
+  --bg-canvas: #FFFBF4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-warm: #FEF3C7;
+  --bg-surface-muted: #F5EFE6;
+  --bg-header: #14284B;
+
+  /* High-contrast inks (outdoor/daylight legible) */
+  --ink-primary: #141B24;
+  --ink-secondary: #374151;
+  --ink-muted: #4B5563;
+  --ink-on-dark: #FFFBF4;
+
+  /* Borders & focus */
+  --border-subtle: #E5DDD0;
+  --border-strong: #9CA3AF;
+  --border-focus: #1D4ED8;
+
+  /* Brand & semantic accents */
+  --accent-primary: #1D4ED8;
+  --accent-primary-hover: #1E40AF;
+  --accent-ochre: #B45309;
+  --accent-ochre-soft: #FDE68A;
+  --accent-sun: #F59E0B;
+
+  --status-success: #047857;
+  --status-success-bg: #ECFDF5;
+  --status-warning: #B45309;
+  --status-warning-bg: #FFFBEB;
+  --status-danger: #B91C1C;
+  --status-danger-bg: #FEF2F2;
+  --status-info: #1D4ED8;
+  --status-info-bg: #EFF6FF;
+
+  /* Calm micro-SEL breathing tokens */
+  --sel-calm-bg: #FFFBEB;
+  --sel-sun-core: #F59E0B;
+  --sel-sun-glow: #FDE68A;
+
+  /* Colorblind-safe badge palette (5 hues) */
+  --badge-crimson: #B91C1C;
+  --badge-cobalt: #1D4ED8;
+  --badge-ochre: #B45309;
+  --badge-emerald: #047857;
+  --badge-plum: #6D28D9;
+
+  /* Spacing & radii */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Touch target floors */
+  --touch-child-min: 56px;
+  --touch-teacher-min: 44px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 6px rgba(20, 27, 36, 0.08);
+  --shadow-elevated: 0 8px 24px rgba(20, 27, 36, 0.14);
+}

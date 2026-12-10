@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="SomaLoop Classroom OS">
+  <rect width="512" height="512" rx="96" fill="#14284B" />
+  <circle cx="256" cy="256" r="170" fill="none" stroke="#F59E0B" stroke-width="36" stroke-dasharray="746 150" stroke-linecap="round" />
+  <circle cx="256" cy="256" r="102" fill="#FFFBF4" />
+  <path d="M196 224c22-16 48-16 60 0 12-16 38-16 60 0v70c-22-13-44-13-60 0-16-13-38-13-60 0v-70z" fill="#B45309" />
+  <circle cx="384" cy="138" r="26" fill="#10B981" />
+</svg>
