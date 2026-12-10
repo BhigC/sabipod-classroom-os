@@ -1,0 +1,2140 @@
+{
+  "code": "rw-RW",
+  "name": "Kinyarwanda (Rwanda)",
+  "regionLabel": "Rwanda — Starter Community Review",
+  "reviewStatus": "starter_community_review",
+  "literacySkills": [
+    {
+      "id": "lit.L0.01",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Inyajwi za Mbere: a, e, i, o",
+      "spotCheckPrompt": "Ereka umwana buri nyajwi (a, e, i, o) maze avuge ijwi ryayo mu ruhame.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "a",
+          "choices": ["a", "e", "i", "o"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "aa",
+          "audioPromptId": "rw-RW::lit.L0.01::i1",
+          "phonemeCue": "Open mouth wide when yawning softly"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "e",
+          "choices": ["a", "e", "i", "u"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "ee",
+          "audioPromptId": "rw-RW::lit.L0.01::i2",
+          "phonemeCue": "Mid front vowel with gentle smile"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "i",
+          "choices": ["i", "e", "o", "u"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "ii",
+          "audioPromptId": "rw-RW::lit.L0.01::i3",
+          "phonemeCue": "Bright high front vowel with wide smile"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "o",
+          "choices": ["o", "a", "u", "e"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "oo",
+          "audioPromptId": "rw-RW::lit.L0.01::i4",
+          "phonemeCue": "Round lip circle surprise sound"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.02",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Inyajwi n'Ingombajwi: u, b, m, k",
+      "spotCheckPrompt": "Saba umwana gusoma amajwi u, b, m, k ku ikarita.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "u",
+          "choices": ["u", "o", "b", "m"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "uu",
+          "audioPromptId": "rw-RW::lit.L0.02::i1",
+          "phonemeCue": "Small rounded whistle-shape lip vowel"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "b",
+          "choices": ["b", "m", "k", "t"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "buh",
+          "audioPromptId": "rw-RW::lit.L0.02::i2",
+          "phonemeCue": "Voiced bounce from both closed lips"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "m",
+          "choices": ["m", "n", "b", "u"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "mmm",
+          "audioPromptId": "rw-RW::lit.L0.02::i3",
+          "phonemeCue": "Warm closed-lip hum like sweet banana"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "k",
+          "choices": ["k", "g", "t", "m"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "kuh",
+          "audioPromptId": "rw-RW::lit.L0.02::i4",
+          "phonemeCue": "Crisp click from back of tongue"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.03",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Ingombajwi: t, n, r, g",
+      "spotCheckPrompt": "Ereka t, n, r, g maze umwana avuge amajwi yazo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "t",
+          "choices": ["t", "n", "r", "g"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "tuh",
+          "audioPromptId": "rw-RW::lit.L0.03::i1",
+          "phonemeCue": "Crisp tongue tap behind upper teeth"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "n",
+          "choices": ["n", "m", "t", "r"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "nnn",
+          "audioPromptId": "rw-RW::lit.L0.03::i2",
+          "phonemeCue": "Gentle nose hum with tongue behind top teeth"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "r",
+          "choices": ["r", "n", "g", "k"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "rrr",
+          "audioPromptId": "rw-RW::lit.L0.03::i3",
+          "phonemeCue": "Light rolling tongue tap"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "g",
+          "choices": ["g", "k", "b", "t"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "guh",
+          "audioPromptId": "rw-RW::lit.L0.03::i4",
+          "phonemeCue": "Deep voiced throat bounce"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.04",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Ingombajwi: s, y, z, w",
+      "spotCheckPrompt": "Saba umwana kuvuga amajwi s, y, z, w neza.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "s",
+          "choices": ["s", "z", "y", "w"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "ssss",
+          "audioPromptId": "rw-RW::lit.L0.04::i1",
+          "phonemeCue": "Quiet hiss like wind through grass"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "y",
+          "choices": ["y", "w", "i", "s"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "yuh",
+          "audioPromptId": "rw-RW::lit.L0.04::i2",
+          "phonemeCue": "Smiling tongue glide upward"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "z",
+          "choices": ["z", "s", "r", "w"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "zzzz",
+          "audioPromptId": "rw-RW::lit.L0.04::i3",
+          "phonemeCue": "Buzzing bee sound behind closed teeth"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "w",
+          "choices": ["w", "y", "m", "z"],
+          "visualPromptLabel": "Umva neza, hitamo inyuguti ihuje",
+          "spokenText": "wuh",
+          "audioPromptId": "rw-RW::lit.L0.04::i4",
+          "phonemeCue": "Rounded lips gliding smoothly outward"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.01",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Imigemo CV: ba, be, bi, bo",
+      "spotCheckPrompt": "Saba umwana guhuza no gusoma: ba, be, bi, bo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ba",
+          "tiles": ["b", "a", "e", "m", "k"],
+          "targetTiles": ["b", "a"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ba",
+          "audioPromptId": "rw-RW::lit.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "be",
+          "tiles": ["b", "e", "a", "i", "t"],
+          "targetTiles": ["b", "e"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "be",
+          "audioPromptId": "rw-RW::lit.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "bi",
+          "tiles": ["b", "i", "o", "r", "k"],
+          "targetTiles": ["b", "i"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "bi",
+          "audioPromptId": "rw-RW::lit.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "bo",
+          "tiles": ["b", "o", "u", "m", "a"],
+          "targetTiles": ["b", "o"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "bo",
+          "audioPromptId": "rw-RW::lit.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.02",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Imigemo CV: ma, me, mi, mo",
+      "spotCheckPrompt": "Saba umwana gusoma: ma, me, mi, mo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ma",
+          "tiles": ["m", "a", "e", "b", "i"],
+          "targetTiles": ["m", "a"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ma",
+          "audioPromptId": "rw-RW::lit.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "me",
+          "tiles": ["m", "e", "a", "k", "o"],
+          "targetTiles": ["m", "e"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "me",
+          "audioPromptId": "rw-RW::lit.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "mi",
+          "tiles": ["m", "i", "u", "t", "a"],
+          "targetTiles": ["m", "i"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "mi",
+          "audioPromptId": "rw-RW::lit.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "mo",
+          "tiles": ["m", "o", "a", "r", "i"],
+          "targetTiles": ["m", "o"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "mo",
+          "audioPromptId": "rw-RW::lit.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.03",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Imigemo CV: ka, ke, ki, ko",
+      "spotCheckPrompt": "Saba umwana gusoma: ka, ke, ki, ko.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ka",
+          "tiles": ["k", "a", "i", "m", "u"],
+          "targetTiles": ["k", "a"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ka",
+          "audioPromptId": "rw-RW::lit.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "ke",
+          "tiles": ["k", "e", "a", "b", "o"],
+          "targetTiles": ["k", "e"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ke",
+          "audioPromptId": "rw-RW::lit.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ki",
+          "tiles": ["k", "i", "u", "t", "e"],
+          "targetTiles": ["k", "i"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ki",
+          "audioPromptId": "rw-RW::lit.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "ko",
+          "tiles": ["k", "o", "a", "z", "i"],
+          "targetTiles": ["k", "o"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ko",
+          "audioPromptId": "rw-RW::lit.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.04",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Imigemo CV: ta, te, ti, za",
+      "spotCheckPrompt": "Saba umwana gusoma: ta, te, ti, za.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ta",
+          "tiles": ["t", "a", "k", "i", "o"],
+          "targetTiles": ["t", "a"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ta",
+          "audioPromptId": "rw-RW::lit.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "te",
+          "tiles": ["t", "e", "m", "a", "u"],
+          "targetTiles": ["t", "e"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "te",
+          "audioPromptId": "rw-RW::lit.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ti",
+          "tiles": ["t", "i", "a", "z", "e"],
+          "targetTiles": ["t", "i"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "ti",
+          "audioPromptId": "rw-RW::lit.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "za",
+          "tiles": ["z", "a", "t", "i", "o"],
+          "targetTiles": ["z", "a"],
+          "visualPromptLabel": "Umva ijwi, huza inyuguti ebyiri",
+          "spokenText": "za",
+          "audioPromptId": "rw-RW::lit.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.01",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Amagambo y'Ibanze: amazi, inzu, umwana, isoko",
+      "spotCheckPrompt": "Saba umwana gusoma mu ijwi riranguruye: amazi, inzu, umwana, isoko.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "amazi",
+          "tiles": ["a", "ma", "zi", "in", "ko"],
+          "targetTiles": ["a", "ma", "zi"],
+          "pictureEmoji": "💧",
+          "visualPromptLabel": "Kora ijambo ry'icyo tunywa",
+          "spokenText": "amazi",
+          "audioPromptId": "rw-RW::lit.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "inzu",
+          "tiles": ["in", "zu", "ma", "ta", "ka"],
+          "targetTiles": ["in", "zu"],
+          "pictureEmoji": "🏠",
+          "visualPromptLabel": "Kora ijambo ry'aho dutuye",
+          "spokenText": "inzu",
+          "audioPromptId": "rw-RW::lit.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "umwana",
+          "tiles": ["u", "mwa", "na", "zi", "so"],
+          "targetTiles": ["u", "mwa", "na"],
+          "pictureEmoji": "🧒",
+          "visualPromptLabel": "Kora ijambo ry'akana gato",
+          "spokenText": "umwana",
+          "audioPromptId": "rw-RW::lit.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "isoko",
+          "tiles": ["i", "so", "ko", "ma", "zu"],
+          "targetTiles": ["i", "so", "ko"],
+          "pictureEmoji": "🧺",
+          "visualPromptLabel": "Kora ijambo ry'aho bagurira ibintu",
+          "spokenText": "isoko",
+          "audioPromptId": "rw-RW::lit.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.02",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Umuryango n'Ikirere: mama, papa, izuba, imvura",
+      "spotCheckPrompt": "Saba umwana gusoma: mama, papa, izuba, imvura.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "mama",
+          "tiles": ["ma", "ma", "pa", "ko", "zi"],
+          "targetTiles": ["ma", "ma"],
+          "pictureEmoji": "👩",
+          "visualPromptLabel": "Kora ijambo ry'umubyeyi w'umugore",
+          "spokenText": "mama",
+          "audioPromptId": "rw-RW::lit.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "papa",
+          "tiles": ["pa", "pa", "ma", "zu", "ba"],
+          "targetTiles": ["pa", "pa"],
+          "pictureEmoji": "👨",
+          "visualPromptLabel": "Kora ijambo ry'umubyeyi w'umugabo",
+          "spokenText": "papa",
+          "audioPromptId": "rw-RW::lit.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "izuba",
+          "tiles": ["i", "zu", "ba", "ma", "ra"],
+          "targetTiles": ["i", "zu", "ba"],
+          "pictureEmoji": "☀️",
+          "visualPromptLabel": "Kora ijambo ry'icyaka ku manywa",
+          "spokenText": "izuba",
+          "audioPromptId": "rw-RW::lit.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "imvura",
+          "tiles": ["im", "vu", "ra", "zu", "ko"],
+          "targetTiles": ["im", "vu", "ra"],
+          "pictureEmoji": "🌧️",
+          "visualPromptLabel": "Kora ijambo ry'amazi ava mu kirere",
+          "spokenText": "imvura",
+          "audioPromptId": "rw-RW::lit.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.03",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Ishuri: igitabo, ikaramu, ishuri, intebe",
+      "spotCheckPrompt": "Saba umwana gusoma: igitabo, ikaramu, ishuri, intebe.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "igitabo",
+          "tiles": ["i", "gi", "ta", "bo", "ma"],
+          "targetTiles": ["i", "gi", "ta", "bo"],
+          "pictureEmoji": "📖",
+          "visualPromptLabel": "Kora ijambo ry'icyo dusoma",
+          "spokenText": "igitabo",
+          "audioPromptId": "rw-RW::lit.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "ikaramu",
+          "tiles": ["i", "ka", "ra", "mu", "be"],
+          "targetTiles": ["i", "ka", "ra", "mu"],
+          "pictureEmoji": "🖊️",
+          "visualPromptLabel": "Kora ijambo ry'icyo twandikisha",
+          "spokenText": "ikaramu",
+          "audioPromptId": "rw-RW::lit.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "ishuri",
+          "tiles": ["i", "shu", "ri", "ta", "ko"],
+          "targetTiles": ["i", "shu", "ri"],
+          "pictureEmoji": "🏫",
+          "visualPromptLabel": "Kora ijambo ry'aho twigira",
+          "spokenText": "ishuri",
+          "audioPromptId": "rw-RW::lit.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "intebe",
+          "tiles": ["in", "te", "be", "gi", "ma"],
+          "targetTiles": ["in", "te", "be"],
+          "pictureEmoji": "🪑",
+          "visualPromptLabel": "Kora ijambo ry'icyo twicaraho",
+          "spokenText": "intebe",
+          "audioPromptId": "rw-RW::lit.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.04",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Imbuto n'Amatungo: umuneke, imbwa, ifi, inka",
+      "spotCheckPrompt": "Saba umwana gusoma: umuneke, imbwa, ifi, inka.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "umuneke",
+          "tiles": ["u", "mu", "ne", "ke", "ba"],
+          "targetTiles": ["u", "mu", "ne", "ke"],
+          "pictureEmoji": "🍌",
+          "visualPromptLabel": "Kora ijambo ry'urubuto rw'umuhondo",
+          "spokenText": "umuneke",
+          "audioPromptId": "rw-RW::lit.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "imbwa",
+          "tiles": ["im", "bwa", "ka", "fi", "ma"],
+          "targetTiles": ["im", "bwa"],
+          "pictureEmoji": "🐕",
+          "visualPromptLabel": "Kora ijambo ry'itungo ririnda urugo",
+          "spokenText": "imbwa",
+          "audioPromptId": "rw-RW::lit.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "ifi",
+          "tiles": ["i", "fi", "ka", "bwa", "ma"],
+          "targetTiles": ["i", "fi"],
+          "pictureEmoji": "🐟",
+          "visualPromptLabel": "Kora ijambo ry'ikinyabuzima cyo mu mazi",
+          "spokenText": "ifi",
+          "audioPromptId": "rw-RW::lit.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "inka",
+          "tiles": ["in", "ka", "zu", "fi", "ta"],
+          "targetTiles": ["in", "ka"],
+          "pictureEmoji": "🐄",
+          "visualPromptLabel": "Kora ijambo ry'itungo riduha amata",
+          "spokenText": "inka",
+          "audioPromptId": "rw-RW::lit.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.01",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Inkuru z'Urugo mu Gitondo",
+      "spotCheckPrompt": "Saba umwana gusoma inkuru ngufi maze asubize ikibazo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Keza afite igitabo gishya mu nzu.",
+            "Yicaye ku musambi asoma neza.",
+            "Mama we yamusekeye arishima."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.01::i1::s1",
+            "rw-RW::lit.L3.01::i1::s2",
+            "rw-RW::lit.L3.01::i1::s3"
+          ],
+          "question": "Keza afite iki mu nzu?",
+          "choices": [
+            { "label": "Igitabo", "emoji": "📖" },
+            { "label": "Intebe", "emoji": "🪑" },
+            { "label": "Imodoka", "emoji": "🚌" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Keza afite iki mu nzu?",
+          "audioPromptId": "rw-RW::lit.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Mugisha yanyoye amazi meza mu gitondo.",
+            "Yariye umuneke w'umuhondo wose.",
+            "Hanyuma yagiye ku ishuri yishimye."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.01::i2::s1",
+            "rw-RW::lit.L3.01::i2::s2",
+            "rw-RW::lit.L3.01::i2::s3"
+          ],
+          "question": "Ni uruhe rubuto Mugisha yariye?",
+          "choices": [
+            { "label": "Umwembe", "emoji": "🥭" },
+            { "label": "Umuneke", "emoji": "🍌" },
+            { "label": "Icunga", "emoji": "🍊" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Ni uruhe rubuto Mugisha yariye?",
+          "audioPromptId": "rw-RW::lit.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Uwase afite imbwa nto mu rugo.",
+            "Imbwa iriruka imbere y'inzu.",
+            "Uwase ayiha amazi mu gikombe."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.01::i3::s1",
+            "rw-RW::lit.L3.01::i3::s2",
+            "rw-RW::lit.L3.01::i3::s3"
+          ],
+          "question": "Uwase afite irihe tungo mu rugo?",
+          "choices": [
+            { "label": "Imbwa", "emoji": "🐕" },
+            { "label": "Ihene", "emoji": "🐐" },
+            { "label": "Inka", "emoji": "🐄" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Uwase afite irihe tungo mu rugo?",
+          "audioPromptId": "rw-RW::lit.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Izuba rirashe hejuru y'inzu yacu.",
+            "Kalisa akubura imbuga n'umukubuzo.",
+            "Urugo rwose rusukuye neza."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.01::i4::s1",
+            "rw-RW::lit.L3.01::i4::s2",
+            "rw-RW::lit.L3.01::i4::s3"
+          ],
+          "question": "Kalisa akubura imbuga akoresheje iki?",
+          "choices": [
+            { "label": "Umukubuzo", "emoji": "🧹" },
+            { "label": "Ikaramu", "emoji": "🖊️" },
+            { "label": "Ikiyiko", "emoji": "🥄" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kalisa akubura imbuga akoresheje iki?",
+          "audioPromptId": "rw-RW::lit.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.02",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Inkuru z'Isoko n'Umurima",
+      "spotCheckPrompt": "Saba umwana gusoma inkuru y'isoko avuge ibyabaye.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Mama yagiye ku isoko afite igitebo.",
+            "Yagurishije ibirayi bitatu byiza.",
+            "Yaguriye abana amacunga atatu."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.02::i1::s1",
+            "rw-RW::lit.L3.02::i1::s2",
+            "rw-RW::lit.L3.02::i1::s3"
+          ],
+          "question": "Mama yaguriye abana iki?",
+          "choices": [
+            { "label": "Imineke", "emoji": "🍌" },
+            { "label": "Amacunga", "emoji": "🍊" },
+            { "label": "Inyanya", "emoji": "🍅" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Mama yaguriye abana iki?",
+          "audioPromptId": "rw-RW::lit.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Papa afite inka mu rwuri.",
+            "Inka irya ubwatsi bubisi cyane.",
+            "Nimugoroba itanga amata menshi."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.02::i2::s1",
+            "rw-RW::lit.L3.02::i2::s2",
+            "rw-RW::lit.L3.02::i2::s3"
+          ],
+          "question": "Ni irihe tungo Papa afite mu rwuri?",
+          "choices": [
+            { "label": "Inka", "emoji": "🐄" },
+            { "label": "Intare", "emoji": "🦁" },
+            { "label": "Ingagi", "emoji": "🐒" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Ni irihe tungo Papa afite mu rwuri?",
+          "audioPromptId": "rw-RW::lit.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Keza yatoraguye imyembe ine myiza.",
+            "Yayishyize mu gatebo keza.",
+            "Yasangiranye na mugenzi we ibiri."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.02::i3::s1",
+            "rw-RW::lit.L3.02::i3::s2",
+            "rw-RW::lit.L3.02::i3::s3"
+          ],
+          "question": "Keza yasangiyeho iki na mugenzi we?",
+          "choices": [
+            { "label": "Karoti", "emoji": "🥕" },
+            { "label": "Inyanya", "emoji": "🍅" },
+            { "label": "Imyembe", "emoji": "🥭" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Keza yasangiyeho iki na mugenzi we?",
+          "audioPromptId": "rw-RW::lit.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Kalisa yagiye ku ruzi na marume.",
+            "Babonye ifi nini zoga mu mazi.",
+            "Barazitahana mu rugo nimugoroba."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.02::i4::s1",
+            "rw-RW::lit.L3.02::i4::s2",
+            "rw-RW::lit.L3.02::i4::s3"
+          ],
+          "question": "Babonye iki mu mazi?",
+          "choices": [
+            { "label": "Ifi", "emoji": "🐟" },
+            { "label": "Igikeri", "emoji": "🐸" },
+            { "label": "Akanyamasyo", "emoji": "🐢" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Babonye iki mu mazi?",
+          "audioPromptId": "rw-RW::lit.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.03",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Inkuru z'Ishuri n'Inshuti",
+      "spotCheckPrompt": "Saba umwana gusoma inkuru y'ishuri neza.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Uwase yataye ikaramu munsi y'intebe.",
+            "Inshuti ye Mugisha yamufashije gushaka.",
+            "Bayibonye imbere mu gitabo."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.03::i1::s1",
+            "rw-RW::lit.L3.03::i1::s2",
+            "rw-RW::lit.L3.03::i1::s3"
+          ],
+          "question": "Babonye he ikaramu ya Uwase?",
+          "choices": [
+            { "label": "Mu gitabo", "emoji": "📖" },
+            { "label": "Mu modoka", "emoji": "🚌" },
+            { "label": "Mu nkono", "emoji": "🍲" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Babonye he ikaramu ya Uwase?",
+          "audioPromptId": "rw-RW::lit.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Mwarimu yakubise inzogera y'ishuri.",
+            "Abana bose bakoze umurongo hanze.",
+            "Hanyuma baririmbye indirimbo nziza."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.03::i2::s1",
+            "rw-RW::lit.L3.03::i2::s2",
+            "rw-RW::lit.L3.03::i2::s3"
+          ],
+          "question": "Mwarimu yakubise iki?",
+          "choices": [
+            { "label": "Ingoma", "emoji": "🥁" },
+            { "label": "Inzogera", "emoji": "🔔" },
+            { "label": "Ikondera", "emoji": "📯" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Mwarimu yakubise iki?",
+          "audioPromptId": "rw-RW::lit.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Mugisha yakubise ingoma mu kiruhuko.",
+            "Inshuti ze enye zakomye amashyi.",
+            "Abana bose barishimye cyane."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.03::i3::s1",
+            "rw-RW::lit.L3.03::i3::s2",
+            "rw-RW::lit.L3.03::i3::s3"
+          ],
+          "question": "Mugisha yakubise iki mu kiruhuko?",
+          "choices": [
+            { "label": "Ingoma", "emoji": "🥁" },
+            { "label": "Igitabo", "emoji": "📖" },
+            { "label": "Igitebo", "emoji": "🧺" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Mugisha yakubise iki mu kiruhuko?",
+          "audioPromptId": "rw-RW::lit.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Mwarimu yashushanyije inyenyeri icumi ku kibaho.",
+            "Abana barazibaze hamwe mu majwi.",
+            "Banditse imibare mu makayi yabo."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.03::i4::s1",
+            "rw-RW::lit.L3.03::i4::s2",
+            "rw-RW::lit.L3.03::i4::s3"
+          ],
+          "question": "Mwarimu yashushanyije iki ku kibaho?",
+          "choices": [
+            { "label": "Amazu", "emoji": "🏠" },
+            { "label": "Ibiti", "emoji": "🌳" },
+            { "label": "Inyenyeri", "emoji": "⭐" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Mwarimu yashushanyije iki ku kibaho?",
+          "audioPromptId": "rw-RW::lit.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.04",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Inkuru z'Imvura n'Ibyaremwe",
+      "spotCheckPrompt": "Saba umwana gusoma inkuru y'imvura n'inyamaswa.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Imvura yaguye ku gisenge cy'inzu.",
+            "Amababi y'ibiti yabyinnye mu muyaga.",
+            "Nyuma umukororombya wagaragaye mu kirere."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.04::i1::s1",
+            "rw-RW::lit.L3.04::i1::s2",
+            "rw-RW::lit.L3.04::i1::s3"
+          ],
+          "question": "Ni iki cyagaragaye mu kirere nyuma y'imvura?",
+          "choices": [
+            { "label": "Umukororombya", "emoji": "🌈" },
+            { "label": "Ukwezi", "emoji": "🌙" },
+            { "label": "Inyenyeri", "emoji": "⭐" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Ni iki cyagaragaye mu kirere nyuma y'imvura?",
+          "audioPromptId": "rw-RW::lit.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Igikeri cy'icyatsi cyicaye iruhande rw'amazi.",
+            "Uruyuki rwagurutse rwerekeza ku rurabo.",
+            "Igikeri cyasimbukiye mu mazi."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.04::i2::s1",
+            "rw-RW::lit.L3.04::i2::s2",
+            "rw-RW::lit.L3.04::i2::s3"
+          ],
+          "question": "Ni iyihe nyamaswa yasimbukiye mu mazi?",
+          "choices": [
+            { "label": "Intare", "emoji": "🦁" },
+            { "label": "Igikeri", "emoji": "🐸" },
+            { "label": "Inkubito", "emoji": "🐒" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Ni iyihe nyamaswa yasimbukiye mu mazi?",
+          "audioPromptId": "rw-RW::lit.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Inyoni nto yubatse icyari hejuru mu giti.",
+            "Yakoresheje ibyatsi byumye n'uduti.",
+            "Amagi atatu yari mu cyari imbere."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.04::i3::s1",
+            "rw-RW::lit.L3.04::i3::s2",
+            "rw-RW::lit.L3.04::i3::s3"
+          ],
+          "question": "Ni iki cyari mu cyari cy'inyoni?",
+          "choices": [
+            { "label": "Amagi atatu", "emoji": "🥚" },
+            { "label": "Amabuye", "emoji": "🪨" },
+            { "label": "Amafaranga", "emoji": "🪙" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Ni iki cyari mu cyari cy'inyoni?",
+          "audioPromptId": "rw-RW::lit.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Akanyamasyo kagenda buhoro mu nzira.",
+            "Kabonye ikinyugunyugu ku ibabi.",
+            "Byombi biruhukira mu gicucu cy'igiti."
+          ],
+          "audioSentenceIds": [
+            "rw-RW::lit.L3.04::i4::s1",
+            "rw-RW::lit.L3.04::i4::s2",
+            "rw-RW::lit.L3.04::i4::s3"
+          ],
+          "question": "Akanyamasyo kabonye iki ku ibabi?",
+          "choices": [
+            { "label": "Ikinyamushongo", "emoji": "🐌" },
+            { "label": "Igitagangurirwa", "emoji": "🕷️" },
+            { "label": "Ikinyugunyugu", "emoji": "🦋" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Akanyamasyo kabonye iki ku ibabi?",
+          "audioPromptId": "rw-RW::lit.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "numeracySkills": [
+    {
+      "id": "num.L0.01",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Menya Utudomo 1–4 Ako Kanya",
+      "spotCheckPrompt": "Ereka umwana intoki 2, 3, na 4 akanya gato maze avuge umubare wazo adasubiyemo kubara.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Reba vuba! Ubona utudomo tungahe?",
+          "spokenText": "Ubona utudomo tungahe?",
+          "audioPromptId": "rw-RW::num.L0.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Reba vuba! Ubona utudomo tungahe?",
+          "spokenText": "Ubona utudomo tungahe?",
+          "audioPromptId": "rw-RW::num.L0.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 1,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Reba vuba! Ubona utudomo tungahe?",
+          "spokenText": "Ubona utudomo tungahe?",
+          "audioPromptId": "rw-RW::num.L0.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Reba vuba! Ubona utudomo tungahe?",
+          "spokenText": "Ubona utudomo tungahe?",
+          "audioPromptId": "rw-RW::num.L0.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.02",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Menya Utudomo 2–5 Ako Kanya",
+      "spotCheckPrompt": "Ereka utudomo 5 umwana ahite atahura ko ari 5.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 5,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Hari utudomo tungahe ku ikarita?",
+          "spokenText": "Hari utudomo tungahe ku ikarita?",
+          "audioPromptId": "rw-RW::num.L0.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [1, 3, 4, 5],
+          "visualPromptLabel": "Hari utudomo tungahe ku ikarita?",
+          "spokenText": "Hari utudomo tungahe ku ikarita?",
+          "audioPromptId": "rw-RW::num.L0.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Hari utudomo tungahe ku ikarita?",
+          "spokenText": "Hari utudomo tungahe ku ikarita?",
+          "audioPromptId": "rw-RW::num.L0.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 4, 5],
+          "visualPromptLabel": "Hari utudomo tungahe ku ikarita?",
+          "spokenText": "Hari utudomo tungahe ku ikarita?",
+          "audioPromptId": "rw-RW::num.L0.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.03",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Bara Ibishyimbo mu Gatebo 1–6",
+      "spotCheckPrompt": "Saba umwana kubara utubuye 6 kamwe ku kandi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Bara ibishyimbo biri mu gatebo",
+          "spokenText": "Hari ibishyimbo bingahe mu gatebo?",
+          "audioPromptId": "rw-RW::num.L0.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 5,
+          "choices": [3, 4, 5, 6],
+          "visualPromptLabel": "Bara ibishyimbo biri mu gatebo",
+          "spokenText": "Hari ibishyimbo bingahe mu gatebo?",
+          "audioPromptId": "rw-RW::num.L0.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Bara ibishyimbo biri mu gatebo",
+          "spokenText": "Hari ibishyimbo bingahe mu gatebo?",
+          "audioPromptId": "rw-RW::num.L0.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 6,
+          "choices": [4, 5, 6, 7],
+          "visualPromptLabel": "Bara ibishyimbo biri mu gatebo",
+          "spokenText": "Hari ibishyimbo bingahe mu gatebo?",
+          "audioPromptId": "rw-RW::num.L0.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.04",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Bara Imyembe 6–10",
+      "spotCheckPrompt": "Saba umwana kubara imyembe 8 na 10 neza.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 7,
+          "choices": [5, 6, 7, 8],
+          "visualPromptLabel": "Bara imyembe iri mu gatebo",
+          "spokenText": "Hari imyembe ingahe?",
+          "audioPromptId": "rw-RW::num.L0.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 9,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Bara imyembe iri mu gatebo",
+          "spokenText": "Hari imyembe ingahe?",
+          "audioPromptId": "rw-RW::num.L0.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 8,
+          "choices": [6, 7, 8, 9],
+          "visualPromptLabel": "Bara imyembe iri mu gatebo",
+          "spokenText": "Hari imyembe ingahe?",
+          "audioPromptId": "rw-RW::num.L0.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 10,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Bara imyembe iri mu gatebo",
+          "spokenText": "Hari imyembe ingahe?",
+          "audioPromptId": "rw-RW::num.L0.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.01",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Gereranya Amabakure 1–5",
+      "spotCheckPrompt": "Ereka amabuye 3 n'amabuye 5; baza aho ari menshi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 4,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni iyihe bakure irimo BYINSHI (cyangwa Bingana)?",
+          "spokenText": "Ni iyihe bakure irimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 1,
+          "rightCount": 5,
+          "targetSide": "right",
+          "visualPromptLabel": "Ni iyihe bakure irimo BYINSHI (cyangwa Bingana)?",
+          "spokenText": "Ni iyihe bakure irimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 3,
+          "rightCount": 3,
+          "targetSide": "equal",
+          "visualPromptLabel": "Ni iyihe bakure irimo BYINSHI (cyangwa Bingana)?",
+          "spokenText": "Birangana cyangwa harimo ibyinshi?",
+          "audioPromptId": "rw-RW::num.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni iyihe bakure irimo BYINSHI (cyangwa Bingana)?",
+          "spokenText": "Ni iyihe bakure irimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.02",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Gereranya Amabakure 5–10",
+      "spotCheckPrompt": "Baza umwana ikirenze hagati ya 9 na 6, na 7 na 10.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 9,
+          "rightCount": 6,
+          "targetSide": "left",
+          "visualPromptLabel": "Hitamo ahari BYINSHI (cyangwa Bingana)",
+          "spokenText": "Ni hehe hari byinshi?",
+          "audioPromptId": "rw-RW::num.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 7,
+          "rightCount": 10,
+          "targetSide": "right",
+          "visualPromptLabel": "Hitamo ahari BYINSHI (cyangwa Bingana)",
+          "spokenText": "Ni hehe hari byinshi?",
+          "audioPromptId": "rw-RW::num.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 8,
+          "rightCount": 8,
+          "targetSide": "equal",
+          "visualPromptLabel": "Hitamo ahari BYINSHI (cyangwa Bingana)",
+          "spokenText": "Birangana?",
+          "audioPromptId": "rw-RW::num.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 9,
+          "targetSide": "right",
+          "visualPromptLabel": "Hitamo ahari BYINSHI (cyangwa Bingana)",
+          "spokenText": "Ni hehe hari byinshi?",
+          "audioPromptId": "rw-RW::num.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.03",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Gereranya Ibitebo 8–15",
+      "spotCheckPrompt": "Saba umwana kugereranya 12 na 15 asobanure impamvu.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 11,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni ikihe gitebo kirimo BYINSHI?",
+          "spokenText": "Ni ikihe gitebo kirimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 10,
+          "rightCount": 15,
+          "targetSide": "right",
+          "visualPromptLabel": "Ni ikihe gitebo kirimo BYINSHI?",
+          "spokenText": "Ni ikihe gitebo kirimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 12,
+          "rightCount": 12,
+          "targetSide": "equal",
+          "visualPromptLabel": "Ni ikihe gitebo kirimo BYINSHI?",
+          "spokenText": "Birangana?",
+          "audioPromptId": "rw-RW::num.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 13,
+          "rightCount": 9,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni ikihe gitebo kirimo BYINSHI?",
+          "spokenText": "Ni ikihe gitebo kirimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.04",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Gereranya Imibare 11–20",
+      "spotCheckPrompt": "Saba umwana kugereranya 17 na 19, na 20 na 16.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 19,
+          "rightCount": 15,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni uruhe ruhande rurimo BYINSHI?",
+          "spokenText": "Ni uruhe ruhande rurimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 18,
+          "targetSide": "right",
+          "visualPromptLabel": "Ni uruhe ruhande rurimo BYINSHI?",
+          "spokenText": "Ni uruhe ruhande rurimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 16,
+          "rightCount": 16,
+          "targetSide": "equal",
+          "visualPromptLabel": "Ni uruhe ruhande rurimo BYINSHI?",
+          "spokenText": "Birangana?",
+          "audioPromptId": "rw-RW::num.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 20,
+          "rightCount": 17,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni uruhe ruhande rurimo BYINSHI?",
+          "spokenText": "Ni uruhe ruhande rurimo byinshi?",
+          "audioPromptId": "rw-RW::num.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.01",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Urugo rwa Gatanu (Make 5)",
+      "spotCheckPrompt": "Ereka intoki 2, ubaze izisigaye ngo zibe 5.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Uzuza utuzu twose tube 5!",
+          "spokenText": "Ufite 2. Bura bingahe ngo bibe 5?",
+          "audioPromptId": "rw-RW::num.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Uzuza utuzu twose tube 5!",
+          "spokenText": "Ufite 4. Bura bingahe ngo bibe 5?",
+          "audioPromptId": "rw-RW::num.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Uzuza utuzu twose tube 5!",
+          "spokenText": "Ufite 1. Bura bingahe ngo bibe 5?",
+          "audioPromptId": "rw-RW::num.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Uzuza utuzu twose tube 5!",
+          "spokenText": "Ufite 3. Bura bingahe ngo bibe 5?",
+          "audioPromptId": "rw-RW::num.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.02",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Utubuye Dutatu n'Utundi (5)",
+      "spotCheckPrompt": "Hisha amabuye mu gikombe, werekane 3 hanze ubaze ayihishe.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Ongeraho utuzu twuzuze 5",
+          "spokenText": "3 na kangahe biba 5?",
+          "audioPromptId": "rw-RW::num.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Ongeraho utuzu twuzuze 5",
+          "spokenText": "1 na kangahe biba 5?",
+          "audioPromptId": "rw-RW::num.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Ongeraho utuzu twuzuze 5",
+          "spokenText": "4 na kangahe biba 5?",
+          "audioPromptId": "rw-RW::num.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Ongeraho utuzu twuzuze 5",
+          "spokenText": "2 na kangahe biba 5?",
+          "audioPromptId": "rw-RW::num.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.03",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Urugo rw'Icumi (5, 6, 8, 9 -> 10)",
+      "spotCheckPrompt": "Baza umwana: 8 n'ingahe biba 10? 6 n'ingahe biba 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 5,
+          "missingCount": 5,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 5. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 8,
+          "missingCount": 2,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 8. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 6,
+          "missingCount": 4,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 6. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 9,
+          "missingCount": 1,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 9. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.04",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Urugo rw'Icumi (7, 4, 3, 2 -> 10)",
+      "spotCheckPrompt": "Baza umwana: 7 n'ingahe biba 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 7,
+          "missingCount": 3,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 7. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 4,
+          "missingCount": 6,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 4. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 3,
+          "missingCount": 7,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 3. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 2,
+          "missingCount": 8,
+          "visualPromptLabel": "Uzuza urugo rw'icumi rugere ku 10!",
+          "spokenText": "Ufite 2. Bura bingahe ngo bibe 10?",
+          "audioPromptId": "rw-RW::num.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.01",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Guteranya Muri 10 (Imbuto z'Isoko)",
+      "spotCheckPrompt": "Baza umwana 4 + 3 mu magambo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 4,
+          "b": 3,
+          "answer": 7,
+          "choices": [5, 6, 7, 8],
+          "storySentences": [
+            "Keza yaguze imyembe 4 ku isoko.",
+            "Mama we yamuhaye indi myembe 3.",
+            "Keza afite imyembe ingahe yose?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.01::i1::s1",
+            "rw-RW::num.L3.01::i1::s2",
+            "rw-RW::num.L3.01::i1::s3"
+          ],
+          "visualPromptLabel": "Koresha imbuto ubare 4 + 3",
+          "spokenText": "4 wongeyeho 3 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 5,
+          "b": 4,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Mugisha yashyize amacunga 5 mu gikombe.",
+            "Yongeyemo andi macunga 4.",
+            "Mu gikombe harimo amacunga angahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.01::i2::s1",
+            "rw-RW::num.L3.01::i2::s2",
+            "rw-RW::num.L3.01::i2::s3"
+          ],
+          "visualPromptLabel": "Koresha imbuto ubare 5 + 4",
+          "spokenText": "5 wongeyeho 4 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 2,
+          "b": 6,
+          "answer": 8,
+          "choices": [6, 7, 8, 9],
+          "storySentences": [
+            "Uwase afite imineke 2.",
+            "Papa yazanye indi mineke 6 ava mu murima.",
+            "Bose bafite imineke ingahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.01::i3::s1",
+            "rw-RW::num.L3.01::i3::s2",
+            "rw-RW::num.L3.01::i3::s3"
+          ],
+          "visualPromptLabel": "Koresha imbuto ubare 2 + 6",
+          "spokenText": "2 wongeyeho 6 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 6,
+          "b": 4,
+          "answer": 10,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Kalisa yabaze ubunyobwa 6 ku isahani.",
+            "Mushiki we yongeyeho ubundi 4.",
+            "Ku isahani hari ubunyobwa bungahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.01::i4::s1",
+            "rw-RW::num.L3.01::i4::s2",
+            "rw-RW::num.L3.01::i4::s3"
+          ],
+          "visualPromptLabel": "Koresha ubunyobwa ubare 6 + 4",
+          "spokenText": "6 wongeyeho 4 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.02",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Gukuramo Muri 10",
+      "spotCheckPrompt": "Baza umwana 9 - 4 mu magambo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 8,
+          "b": 3,
+          "answer": 5,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Mama yatetse amandazi 8 ashyushye.",
+            "Abana bariye amandazi 3.",
+            "Hasigaye amandazi angahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.02::i1::s1",
+            "rw-RW::num.L3.02::i1::s2",
+            "rw-RW::num.L3.02::i1::s3"
+          ],
+          "visualPromptLabel": "Kuramo 3 muri 8",
+          "spokenText": "8 ukuyemo 3 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 9,
+          "b": 4,
+          "answer": 5,
+          "choices": [4, 5, 6, 7],
+          "storySentences": [
+            "Keza yari afite ibigori 9.",
+            "Yasangiye 4 na bagenzi be.",
+            "Keza asigaranye ibigori bingahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.02::i2::s1",
+            "rw-RW::num.L3.02::i2::s2",
+            "rw-RW::num.L3.02::i2::s3"
+          ],
+          "visualPromptLabel": "Kuramo 4 muri 9",
+          "spokenText": "9 ukuyemo 4 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 7,
+          "b": 5,
+          "answer": 2,
+          "choices": [1, 2, 3, 4],
+          "storySentences": [
+            "Mugisha yari afite amakaramu 7.",
+            "Yahaye itsinda rye amakaramu 5.",
+            "Hasigaye amakaramu angahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.02::i3::s1",
+            "rw-RW::num.L3.02::i3::s2",
+            "rw-RW::num.L3.02::i3::s3"
+          ],
+          "visualPromptLabel": "Kuramo 5 muri 7",
+          "spokenText": "7 ukuyemo 5 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 10,
+          "b": 6,
+          "answer": 4,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Uwase yari afite ibisuguti 10.",
+            "Yariye ibisuguti 6 mu kiruhuko.",
+            "Hasigaye ibisuguti bingahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.02::i4::s1",
+            "rw-RW::num.L3.02::i4::s2",
+            "rw-RW::num.L3.02::i4::s3"
+          ],
+          "visualPromptLabel": "Kuramo 6 muri 10",
+          "spokenText": "10 ukuyemo 6 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.03",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Guteranya Kugeza kuri 20",
+      "spotCheckPrompt": "Baza umwana 8 + 5 na 9 + 6.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 8,
+          "b": 5,
+          "answer": 13,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Kalisa yabikaga ibiceri 8.",
+            "Se yamuhaye ibindi biceri 5.",
+            "Kalisa afite ibiceri bingahe ubu?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.03::i1::s1",
+            "rw-RW::num.L3.03::i1::s2",
+            "rw-RW::num.L3.03::i1::s3"
+          ],
+          "visualPromptLabel": "Uzuza 10 mbere, ubone gukora 8 + 5",
+          "spokenText": "8 wongeyeho 5 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 9,
+          "b": 6,
+          "answer": 15,
+          "choices": [13, 14, 15, 16],
+          "storySentences": [
+            "Keza yatoraguye utubuye 9.",
+            "Mugisha yamuhaye utundi tubuye 6.",
+            "Bafite utubuye tungahe twose?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.03::i2::s1",
+            "rw-RW::num.L3.03::i2::s2",
+            "rw-RW::num.L3.03::i2::s3"
+          ],
+          "visualPromptLabel": "Uzuza 10 mbere, ubone gukora 9 + 6",
+          "spokenText": "9 wongeyeho 6 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 11,
+          "b": 7,
+          "answer": 18,
+          "choices": [16, 17, 18, 19],
+          "storySentences": [
+            "Abana 11 bari mu modoka y'ishuri.",
+            "Abandi bana 7 binjiye mu modoka.",
+            "Mu modoka harimo abana bangahe ubu?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.03::i3::s1",
+            "rw-RW::num.L3.03::i3::s2",
+            "rw-RW::num.L3.03::i3::s3"
+          ],
+          "visualPromptLabel": "Teranya 11 na 7",
+          "spokenText": "11 wongeyeho 7 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 12,
+          "b": 8,
+          "answer": 20,
+          "choices": [17, 18, 19, 20],
+          "storySentences": [
+            "Uwase yatondekanyije intebe 12.",
+            "Kalisa yazanye izindi ntebe 8.",
+            "Hari intebe zingahe zose?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.03::i4::s1",
+            "rw-RW::num.L3.03::i4::s2",
+            "rw-RW::num.L3.03::i4::s3"
+          ],
+          "visualPromptLabel": "Teranya 12 na 8",
+          "spokenText": "12 wongeyeho 8 ni kangahe?",
+          "audioPromptId": "rw-RW::num.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.04",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Gukuramo Muri 20",
+      "spotCheckPrompt": "Baza umwana 14 - 5 na 18 - 6.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 14,
+          "b": 5,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Mama yazanye amacunga 14 ku isoko.",
+            "Abaguzi baguze amacunga 5.",
+            "Hasigaye amacunga angahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.04::i1::s1",
+            "rw-RW::num.L3.04::i1::s2",
+            "rw-RW::num.L3.04::i1::s3"
+          ],
+          "visualPromptLabel": "Kuramo 5 muri 14",
+          "spokenText": "14 ukuyemo 5 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 16,
+          "b": 7,
+          "answer": 9,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Mu gikarito harimo ingwa 16.",
+            "Mwarimu yakoresheje ingwa 7 mu gitondo.",
+            "Hasigaye ingwa zingahe mu gikarito?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.04::i2::s1",
+            "rw-RW::num.L3.04::i2::s2",
+            "rw-RW::num.L3.04::i2::s3"
+          ],
+          "visualPromptLabel": "Kuramo 7 muri 16",
+          "spokenText": "16 ukuyemo 7 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 18,
+          "b": 6,
+          "answer": 12,
+          "choices": [10, 11, 12, 13],
+          "storySentences": [
+            "Keza yabaze amacupa 18 ku meza.",
+            "Yashyize amacupa 6 mu gatebo.",
+            "Hasigaye amacupa angahe ku meza?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.04::i3::s1",
+            "rw-RW::num.L3.04::i3::s2",
+            "rw-RW::num.L3.04::i3::s3"
+          ],
+          "visualPromptLabel": "Kuramo 6 muri 18",
+          "spokenText": "18 ukuyemo 6 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 20,
+          "b": 8,
+          "answer": 12,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Umuhinzi yasaruye ibigori 20.",
+            "Yokeje ibigori 8 byo kurya.",
+            "Hasigaye ibigori bingahe?"
+          ],
+          "audioSentenceIds": [
+            "rw-RW::num.L3.04::i4::s1",
+            "rw-RW::num.L3.04::i4::s2",
+            "rw-RW::num.L3.04::i4::s3"
+          ],
+          "visualPromptLabel": "Kuramo 8 muri 20",
+          "spokenText": "20 ukuyemo 8 hasigara kangahe?",
+          "audioPromptId": "rw-RW::num.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "tarlLessons": [
+    {
+      "id": "tarl.lit.L0",
+      "domain": "literacy",
+      "group": "level_0_foundations",
+      "title": "Umunsi 1: Inyajwi a, e, i, o, u n'Ingombajwi b, m, k",
+      "durationMinutes": 5,
+      "objective": "Abana bumva, bavuga, kandi bakamenya amajwi y'inyajwi eshanu n'ingombajwi za mbere.",
+      "materials": ["Amakarita y'inyuguti (a, e, i, o, u, b, m, k)", "Ikibaho n'ingwa"],
+      "scriptSteps": [
+        "1 min (Njye): Vuga inyajwi 'a, e, i, o, u' werekana ikarita ya buri imwe.",
+        "2 min (Twe): Erekana inyuguti zitaringaniye; itsinda ryose rivuge ijwi hamwe.",
+        "2 min (Mwe): Buri babiri bakorane: umwe akore ku nyuguti ebyiri, mugenzi we avuge amajwi yazo."
+      ],
+      "checkQuestion": "Erekana amakarita 2 bucece maze uhamagare abana 3 bavuge amajwi yayo."
+    },
+    {
+      "id": "tarl.lit.L1",
+      "domain": "literacy",
+      "group": "level_1_builders",
+      "title": "Guhuza Imigemo CV: ba, ma, ka, ta & amazi, inzu",
+      "durationMinutes": 5,
+      "objective": "Abana bahuza ingombajwi n'inyajwi bagasoma imigemo n'amagambo y'ikinyarwanda.",
+      "materials": ["Amakarita y'imigemo (ba, ma, ka, ta, zi)"],
+      "scriptSteps": [
+        "1 min (Njye): Nyura urutoki munsi ya 'm' na 'a' -> 'ma', na 'z' + 'i' -> 'zi' ugaragaze 'amazi'.",
+        "2 min (Twe): Hinduranya ingombajwi imbere ya 'a' na 'i' ('ba, ma, ka, ta'); abana basome hamwe.",
+        "2 min (Mwe): Buri mwana yandike 'amazi' cyangwa 'inzu' asomere mugenzi we."
+      ],
+      "checkQuestion": "Andika 'isoko' na 'mama' ku kibaho; saba abana 3 kubisoma badatezuka."
+    },
+    {
+      "id": "tarl.lit.L2",
+      "domain": "literacy",
+      "group": "level_2_readers_solvers",
+      "title": "Gusoma Inkuru Ngufi y'Interuro 3 (Keza n'Igitabo)",
+      "durationMinutes": 5,
+      "objective": "Abana basoma inkuru y'interuro eshatu neza bagasubiza ikibazo cyo kumva.",
+      "materials": ["Ikarita y'inkuru ngufi"],
+      "scriptSteps": [
+        "1 min (Urugero): Soma inkuru ya Keza mu ijwi riranguruye ugaragaza aho bahagarara.",
+        "2 min (Gusomera hamwe): Abana babiri basimburane gusoma buri nteruro bagendana n'urutoki.",
+        "2 min (Ikibazo): Baza 'Keza afite iki mu nzu?' berekane aho byanditse."
+      ],
+      "checkQuestion": "Saba umwana umwe kuvuga mu magambo ye icyabaye mu nkuru."
+    },
+    {
+      "id": "tarl.num.L0",
+      "domain": "numeracy",
+      "group": "level_0_foundations",
+      "title": "Kubara Intoki n'Utubuye (1–10)",
+      "durationMinutes": 5,
+      "objective": "Abana bamenya 1–5 ako kanya bakabara n'utubuye 1–10 badatirimuka.",
+      "materials": ["Utubuye 10 kuri buri babiri"],
+      "scriptSteps": [
+        "1 min: Erekana intoki 3 amasegonda 2; abana berekane umubare umwe ku ntoki zabo.",
+        "2 min: Tondeka utubuye 6 na 10 ku murongo, abana bakore kuri buri kabuye babara.",
+        "2 min: Vuga umubare 1–10; abana bashyire hamwe umubare uhuye."
+      ],
+      "checkQuestion": "Nyanyagiza utubuye 7 ku meza maze abana babiri badutondeke babara neza."
+    },
+    {
+      "id": "tarl.num.L1",
+      "domain": "numeracy",
+      "group": "level_1_builders",
+      "title": "Urugo rw'Icumi (Make 10) no Kugereranya",
+      "durationMinutes": 5,
+      "objective": "Abana bagereranya imibare ibiri bagatahura umubare wuzuza 10.",
+      "materials": ["Ishusho y'urugo rw'icumi ku kibaho", "Utubuye 10"],
+      "scriptSteps": [
+        "1 min: Erekana utubuye 9 na 6; baza aho ari twinshi.",
+        "2 min: Shyira utubuye 7 mu rugo rw'icumi; abana bavuge utuzu dusigaye (3).",
+        "2 min: Babiri-babiri bagerageze 4, 6, na 8."
+      ],
+      "checkQuestion": "Zamura intoki 6 maze ubaze itsinda umubare wuzuza 10."
+    },
+    {
+      "id": "tarl.num.L2",
+      "domain": "numeracy",
+      "group": "level_2_readers_solvers",
+      "title": "Imibare yo ku Isoko Muri 20",
+      "durationMinutes": 5,
+      "objective": "Abana bakora guteranya no gukuramo muri 20 bakoresheje kuzuza 10.",
+      "materials": ["Utubuye 20", "Umurongo w'imibare 0–20"],
+      "scriptSteps": [
+        "1 min: Inkuru: 'Kalisa afite ibiceri 8, abona ibindi 5.' Erekana 8 + 2 = 10, + 3 = 13.",
+        "2 min: Babiri-babiri bakore 9 + 6 na 14 - 5 bakoresheje utubuye.",
+        "2 min: Buri mwana ahimbe inkuru ngufi y'isoko ya 7 + 4."
+      ],
+      "checkQuestion": "Saba abana 3 gukora 16 - 7 mu ijwi riranguruye basobanure inzira banyuzemo."
+    }
+  ],
+  "egraGrid": {
+    "letterSounds": [
+      "a", "e", "i", "o", "u",
+      "b", "c", "d", "f", "g",
+      "h", "j", "k", "m", "n",
+      "p", "r", "s", "t", "z"
+    ],
+    "familiarWords": [
+      "amazi", "inzu", "umwana", "isoko", "mama",
+      "izuba", "igitabo", "ishuri", "umuneke", "inka"
+    ],
+    "storySentences": [
+      "Keza afite igitabo gishya mu rugo.",
+      "Mama yazanye imyembe itandatu avuye ku isoko.",
+      "Keza na Mugisha basangiye imyembe mu nzu."
+    ],
+    "comprehensionQuestions": [
+      {
+        "question": "Keza afite iki mu rugo?",
+        "expectedAnswer": "Igitabo gishya (igitabo)"
+      },
+      {
+        "question": "Mama yazanye iki avuye ku isoko?",
+        "expectedAnswer": "Imyembe itandatu (imyembe)"
+      },
+      {
+        "question": "Keza na Mugisha basangiye imyembe hehe?",
+        "expectedAnswer": "Mu nzu"
+      }
+    ]
+  },
+  "egmaGrid": {
+    "numbers": [2, 5, 1, 8, 4, 10, 7, 12, 9, 15, 11, 14, 18, 16, 20],
+    "quantityPairs": [
+      { "left": 4, "right": 7, "answer": "right" },
+      { "left": 9, "right": 5, "answer": "left" },
+      { "left": 6, "right": 6, "answer": "equal" },
+      { "left": 13, "right": 10, "answer": "left" },
+      { "left": 11, "right": 16, "answer": "right" },
+      { "left": 19, "right": 14, "answer": "left" }
+    ],
+    "operations": [
+      { "a": 2, "operator": "+", "b": 3, "answer": 5, "prompt": "2 + 3 = ?" },
+      { "a": 4, "operator": "+", "b": 5, "answer": 9, "prompt": "4 + 5 = ?" },
+      { "a": 6, "operator": "-", "b": 2, "answer": 4, "prompt": "6 - 2 = ?" },
+      { "a": 8, "operator": "-", "b": 3, "answer": 5, "prompt": "8 - 3 = ?" },
+      { "a": 5, "operator": "+", "b": 5, "answer": 10, "prompt": "5 + 5 = ?" },
+      { "a": 7, "operator": "+", "b": 4, "answer": 11, "prompt": "7 + 4 = ?" },
+      { "a": 10, "operator": "-", "b": 6, "answer": 4, "prompt": "10 - 6 = ?" },
+      { "a": 9, "operator": "+", "b": 6, "answer": 15, "prompt": "9 + 6 = ?" },
+      { "a": 14, "operator": "-", "b": 5, "answer": 9, "prompt": "14 - 5 = ?" },
+      { "a": 12, "operator": "+", "b": 8, "answer": 20, "prompt": "12 + 8 = ?" }
+    ]
+  }
+}

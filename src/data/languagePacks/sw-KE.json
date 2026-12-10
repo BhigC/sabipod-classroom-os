@@ -1,0 +1,2140 @@
+{
+  "code": "sw-KE",
+  "name": "Kiswahili (Kenya)",
+  "regionLabel": "Kenya — Starter Community Review",
+  "reviewStatus": "starter_community_review",
+  "literacySkills": [
+    {
+      "id": "lit.L0.01",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Irabu za Kwanza: a, e, i, o",
+      "spotCheckPrompt": "Onyesha kila irabu (a, e, i, o) ili mtoto atamke sauti yake kwa sauti.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "a",
+          "choices": ["a", "e", "i", "o"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "aa",
+          "audioPromptId": "sw-KE::lit.L0.01::i1",
+          "phonemeCue": "Open mouth wide when yawning softly"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "e",
+          "choices": ["a", "e", "i", "u"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "ee",
+          "audioPromptId": "sw-KE::lit.L0.01::i2",
+          "phonemeCue": "Mid front vowel with gentle smile"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "i",
+          "choices": ["i", "e", "o", "u"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "ii",
+          "audioPromptId": "sw-KE::lit.L0.01::i3",
+          "phonemeCue": "Bright high front vowel with wide smile"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "o",
+          "choices": ["o", "a", "u", "e"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "oo",
+          "audioPromptId": "sw-KE::lit.L0.01::i4",
+          "phonemeCue": "Round lip circle surprise sound"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.02",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Irabu na Konsonanti: u, b, m, k",
+      "spotCheckPrompt": "Mwombe mtoto atamke sauti za u, b, m, k kwenye kadi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "u",
+          "choices": ["u", "o", "b", "m"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "uu",
+          "audioPromptId": "sw-KE::lit.L0.02::i1",
+          "phonemeCue": "Small rounded whistle-shape lip vowel"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "b",
+          "choices": ["b", "m", "k", "d"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "buh",
+          "audioPromptId": "sw-KE::lit.L0.02::i2",
+          "phonemeCue": "Voiced bounce from both closed lips"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "m",
+          "choices": ["m", "n", "b", "u"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "mmm",
+          "audioPromptId": "sw-KE::lit.L0.02::i3",
+          "phonemeCue": "Warm closed-lip hum like sweet mango"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "k",
+          "choices": ["k", "d", "t", "m"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "kuh",
+          "audioPromptId": "sw-KE::lit.L0.02::i4",
+          "phonemeCue": "Quick click from back of tongue"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.03",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Konsonanti: d, j, l, n",
+      "spotCheckPrompt": "Onyesha d, j, l, n na umwombe mtoto atamke sauti zake.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "d",
+          "choices": ["d", "j", "l", "n"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "duh",
+          "audioPromptId": "sw-KE::lit.L0.03::i1",
+          "phonemeCue": "Voiced tongue tap right behind upper teeth"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "j",
+          "choices": ["j", "d", "k", "p"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "juh",
+          "audioPromptId": "sw-KE::lit.L0.03::i2",
+          "phonemeCue": "Soft voiced bounce from mid palate"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "l",
+          "choices": ["l", "n", "d", "s"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "lll",
+          "audioPromptId": "sw-KE::lit.L0.03::i3",
+          "phonemeCue": "Smooth singing sound with tongue tip raised"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "n",
+          "choices": ["n", "m", "l", "j"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "nnn",
+          "audioPromptId": "sw-KE::lit.L0.03::i4",
+          "phonemeCue": "Gentle nose hum with tongue behind top teeth"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.04",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Konsonanti: p, s, t, w",
+      "spotCheckPrompt": "Mwombe mtoto atamke sauti p, s, t, w kwa ufasaha.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "p",
+          "choices": ["p", "s", "t", "w"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "puh",
+          "audioPromptId": "sw-KE::lit.L0.04::i1",
+          "phonemeCue": "Soft puff of air from closed lips"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "s",
+          "choices": ["s", "p", "t", "l"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "ssss",
+          "audioPromptId": "sw-KE::lit.L0.04::i2",
+          "phonemeCue": "Long quiet hiss like breeze in tall grass"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "t",
+          "choices": ["t", "d", "p", "n"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "tuh",
+          "audioPromptId": "sw-KE::lit.L0.04::i3",
+          "phonemeCue": "Crisp tongue tap behind top teeth"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "w",
+          "choices": ["w", "m", "p", "s"],
+          "visualPromptLabel": "Sikiliza kwa makini, chagua herufi sahihi",
+          "spokenText": "wuh",
+          "audioPromptId": "sw-KE::lit.L0.04::i4",
+          "phonemeCue": "Rounded lips gliding smoothly outward"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.01",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Silabi za b: ba, be, bi, bo",
+      "spotCheckPrompt": "Mwombe mtoto aunganishe na kusoma: ba, be, bi, bo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ba",
+          "tiles": ["b", "a", "e", "m", "k"],
+          "targetTiles": ["b", "a"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ba",
+          "audioPromptId": "sw-KE::lit.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "be",
+          "tiles": ["b", "e", "a", "i", "t"],
+          "targetTiles": ["b", "e"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "be",
+          "audioPromptId": "sw-KE::lit.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "bi",
+          "tiles": ["b", "i", "o", "l", "k"],
+          "targetTiles": ["b", "i"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "bi",
+          "audioPromptId": "sw-KE::lit.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "bo",
+          "tiles": ["b", "o", "u", "m", "a"],
+          "targetTiles": ["b", "o"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "bo",
+          "audioPromptId": "sw-KE::lit.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.02",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Silabi za b na m: bu, ma, me, mi",
+      "spotCheckPrompt": "Mwombe mtoto asome silabi: bu, ma, me, mi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "bu",
+          "tiles": ["b", "u", "a", "m", "i"],
+          "targetTiles": ["b", "u"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "bu",
+          "audioPromptId": "sw-KE::lit.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "ma",
+          "tiles": ["m", "a", "e", "b", "o"],
+          "targetTiles": ["m", "a"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ma",
+          "audioPromptId": "sw-KE::lit.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "me",
+          "tiles": ["m", "e", "i", "k", "a"],
+          "targetTiles": ["m", "e"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "me",
+          "audioPromptId": "sw-KE::lit.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "mi",
+          "tiles": ["m", "i", "u", "d", "a"],
+          "targetTiles": ["m", "i"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "mi",
+          "audioPromptId": "sw-KE::lit.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.03",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Silabi za k: ka, ke, ki, ko",
+      "spotCheckPrompt": "Mwombe mtoto asome: ka, ke, ki, ko.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ka",
+          "tiles": ["k", "a", "i", "m", "u"],
+          "targetTiles": ["k", "a"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ka",
+          "audioPromptId": "sw-KE::lit.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "ke",
+          "tiles": ["k", "e", "a", "b", "o"],
+          "targetTiles": ["k", "e"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ke",
+          "audioPromptId": "sw-KE::lit.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ki",
+          "tiles": ["k", "i", "u", "t", "e"],
+          "targetTiles": ["k", "i"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ki",
+          "audioPromptId": "sw-KE::lit.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "ko",
+          "tiles": ["k", "o", "a", "j", "i"],
+          "targetTiles": ["k", "o"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ko",
+          "audioPromptId": "sw-KE::lit.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.04",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Silabi za t, d, j, s: ta, da, ji, sa",
+      "spotCheckPrompt": "Mwombe mtoto asome: ta, da, ji, sa.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ta",
+          "tiles": ["t", "a", "d", "i", "o"],
+          "targetTiles": ["t", "a"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ta",
+          "audioPromptId": "sw-KE::lit.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "da",
+          "tiles": ["d", "a", "t", "e", "u"],
+          "targetTiles": ["d", "a"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "da",
+          "audioPromptId": "sw-KE::lit.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ji",
+          "tiles": ["j", "i", "a", "s", "o"],
+          "targetTiles": ["j", "i"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "ji",
+          "audioPromptId": "sw-KE::lit.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "sa",
+          "tiles": ["s", "a", "j", "i", "u"],
+          "targetTiles": ["s", "a"],
+          "visualPromptLabel": "Sikiliza silabi, unganisha herufi mbili",
+          "spokenText": "sa",
+          "audioPromptId": "sw-KE::lit.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.01",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Maneno ya Familia: baba, mama, kaka, dada",
+      "spotCheckPrompt": "Mwombe mtoto asome kwa sauti: baba, mama, kaka, dada.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "baba",
+          "tiles": ["ba", "ba", "ma", "ka", "ji"],
+          "targetTiles": ["ba", "ba"],
+          "pictureEmoji": "👨",
+          "visualPromptLabel": "Unda neno la mzazi wa kiume",
+          "spokenText": "baba",
+          "audioPromptId": "sw-KE::lit.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "mama",
+          "tiles": ["ma", "ma", "ba", "da", "ku"],
+          "targetTiles": ["ma", "ma"],
+          "pictureEmoji": "👩",
+          "visualPromptLabel": "Unda neno la mzazi wa kike",
+          "spokenText": "mama",
+          "audioPromptId": "sw-KE::lit.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "kaka",
+          "tiles": ["ka", "ka", "ba", "ji", "sa"],
+          "targetTiles": ["ka", "ka"],
+          "pictureEmoji": "👦",
+          "visualPromptLabel": "Unda neno la ndugu wa kiume",
+          "spokenText": "kaka",
+          "audioPromptId": "sw-KE::lit.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "dada",
+          "tiles": ["da", "da", "ma", "ka", "la"],
+          "targetTiles": ["da", "da"],
+          "pictureEmoji": "👧",
+          "visualPromptLabel": "Unda neno la ndugu wa kike",
+          "spokenText": "dada",
+          "audioPromptId": "sw-KE::lit.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.02",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Nyumbani na Mazingira: maji, nyumba, jua, mvua",
+      "spotCheckPrompt": "Mwombe mtoto asome: maji, nyumba, jua, mvua.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "maji",
+          "tiles": ["ma", "ji", "ba", "ju", "nyu"],
+          "targetTiles": ["ma", "ji"],
+          "pictureEmoji": "💧",
+          "visualPromptLabel": "Unda neno la kinywaji safi",
+          "spokenText": "maji",
+          "audioPromptId": "sw-KE::lit.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "nyumba",
+          "tiles": ["nyu", "mba", "ma", "ka", "ji"],
+          "targetTiles": ["nyu", "mba"],
+          "pictureEmoji": "🏠",
+          "visualPromptLabel": "Unda neno la mahali tunapoishi",
+          "spokenText": "nyumba",
+          "audioPromptId": "sw-KE::lit.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "jua",
+          "tiles": ["ju", "a", "mvu", "ma", "ba"],
+          "targetTiles": ["ju", "a"],
+          "pictureEmoji": "☀️",
+          "visualPromptLabel": "Unda neno la mwanga wa mchana",
+          "spokenText": "jua",
+          "audioPromptId": "sw-KE::lit.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "mvua",
+          "tiles": ["mvu", "a", "ju", "ki", "ta"],
+          "targetTiles": ["mvu", "a"],
+          "pictureEmoji": "🌧️",
+          "visualPromptLabel": "Unda neno la maji kutoka mawinguni",
+          "spokenText": "mvua",
+          "audioPromptId": "sw-KE::lit.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.03",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Darasa: kitabu, kalamu, meza, shule",
+      "spotCheckPrompt": "Mwombe mtoto asome: kitabu, kalamu, meza, shule.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "kitabu",
+          "tiles": ["ki", "ta", "bu", "me", "za"],
+          "targetTiles": ["ki", "ta", "bu"],
+          "pictureEmoji": "📖",
+          "visualPromptLabel": "Unda neno la kitu tunachosoma",
+          "spokenText": "kitabu",
+          "audioPromptId": "sw-KE::lit.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "kalamu",
+          "tiles": ["ka", "la", "mu", "ki", "le"],
+          "targetTiles": ["ka", "la", "mu"],
+          "pictureEmoji": "🖊️",
+          "visualPromptLabel": "Unda neno la kitu cha kuandikia",
+          "spokenText": "kalamu",
+          "audioPromptId": "sw-KE::lit.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "meza",
+          "tiles": ["me", "za", "shu", "le", "ba"],
+          "targetTiles": ["me", "za"],
+          "pictureEmoji": "🪑",
+          "visualPromptLabel": "Unda neno la samani ya darasani",
+          "spokenText": "meza",
+          "audioPromptId": "sw-KE::lit.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "shule",
+          "tiles": ["shu", "le", "me", "ka", "ji"],
+          "targetTiles": ["shu", "le"],
+          "pictureEmoji": "🏫",
+          "visualPromptLabel": "Unda neno la mahali tunapojifunza",
+          "spokenText": "shule",
+          "audioPromptId": "sw-KE::lit.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.04",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Matunda na Wanyama: embe, ndizi, samaki, mbuzi",
+      "spotCheckPrompt": "Mwombe mtoto asome: embe, ndizi, samaki, mbuzi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "embe",
+          "tiles": ["e", "mbe", "ndi", "zi", "ma"],
+          "targetTiles": ["e", "mbe"],
+          "pictureEmoji": "🥭",
+          "visualPromptLabel": "Unda neno la tunda tamu",
+          "spokenText": "embe",
+          "audioPromptId": "sw-KE::lit.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "ndizi",
+          "tiles": ["ndi", "zi", "e", "mbe", "sa"],
+          "targetTiles": ["ndi", "zi"],
+          "pictureEmoji": "🍌",
+          "visualPromptLabel": "Unda neno la tunda la njano",
+          "spokenText": "ndizi",
+          "audioPromptId": "sw-KE::lit.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "samaki",
+          "tiles": ["sa", "ma", "ki", "mbu", "zi"],
+          "targetTiles": ["sa", "ma", "ki"],
+          "pictureEmoji": "🐟",
+          "visualPromptLabel": "Unda neno la mnyama wa majini",
+          "spokenText": "samaki",
+          "audioPromptId": "sw-KE::lit.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "mbuzi",
+          "tiles": ["mbu", "zi", "sa", "ma", "ki"],
+          "targetTiles": ["mbu", "zi"],
+          "pictureEmoji": "🐐",
+          "visualPromptLabel": "Unda neno la mnyama wa nyumbani",
+          "spokenText": "mbuzi",
+          "audioPromptId": "sw-KE::lit.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.01",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Hadithi za Nyumbani Asubuhi",
+      "spotCheckPrompt": "Mwombe mtoto asome hadithi fupi na ajibu swali moja.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Asha ana kitabu kipya nyumbani.",
+            "Aliketi juu ya mkeka kusoma.",
+            "Mama yake alitabasamu kwa furaha."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.01::i1::s1",
+            "sw-KE::lit.L3.01::i1::s2",
+            "sw-KE::lit.L3.01::i1::s3"
+          ],
+          "question": "Asha ana nini nyumbani?",
+          "choices": [
+            { "label": "Kitabu kipya", "emoji": "📖" },
+            { "label": "Baiskeli", "emoji": "🚲" },
+            { "label": "Sufuria", "emoji": "🍲" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Asha ana nini nyumbani?",
+          "audioPromptId": "sw-KE::lit.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Juma alikunywa maji safi asubuhi.",
+            "Alikula ndizi mbivu ya njano.",
+            "Kisha alikwenda shuleni kwa furaha."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.01::i2::s1",
+            "sw-KE::lit.L3.01::i2::s2",
+            "sw-KE::lit.L3.01::i2::s3"
+          ],
+          "question": "Juma alikula tunda gani?",
+          "choices": [
+            { "label": "Embe", "emoji": "🥭" },
+            { "label": "Ndizi", "emoji": "🍌" },
+            { "label": "Chungwa", "emoji": "🍊" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Juma alikula tunda gani?",
+          "audioPromptId": "sw-KE::lit.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Wanjiku ana mbwa mdogo nyumbani.",
+            "Mbwa anakimbia mbele ya nyumba.",
+            "Wanjiku anampa mbwa maji kwenye bakuli."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.01::i3::s1",
+            "sw-KE::lit.L3.01::i3::s2",
+            "sw-KE::lit.L3.01::i3::s3"
+          ],
+          "question": "Wanjiku ana mnyama gani?",
+          "choices": [
+            { "label": "Mbwa", "emoji": "🐕" },
+            { "label": "Mbuzi", "emoji": "🐐" },
+            { "label": "Ng'ombe", "emoji": "🐄" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Wanjiku ana mnyama gani?",
+          "audioPromptId": "sw-KE::lit.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Jua linaangaza juu ya nyumba yetu.",
+            "Otieno alifagia uwanja kwa ufagio.",
+            "Nyumba yote ikawa safi sana."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.01::i4::s1",
+            "sw-KE::lit.L3.01::i4::s2",
+            "sw-KE::lit.L3.01::i4::s3"
+          ],
+          "question": "Otieno alitumia nini kufagia uwanja?",
+          "choices": [
+            { "label": "Ufagio", "emoji": "🧹" },
+            { "label": "Kalamu", "emoji": "🖊️" },
+            { "label": "Kijiko", "emoji": "🥄" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Otieno alitumia nini kufagia uwanja?",
+          "audioPromptId": "sw-KE::lit.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.02",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Hadithi za Soko na Shamba",
+      "spotCheckPrompt": "Mwombe mtoto asome hadithi ya soko na aeleze kilichotokea.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Mama alikwenda sokoni na kikapu kikubwa.",
+            "Aliuza nyanya tatu nyekundu mezani.",
+            "Aliwanunulia watoto machungwa matamu."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.02::i1::s1",
+            "sw-KE::lit.L3.02::i1::s2",
+            "sw-KE::lit.L3.02::i1::s3"
+          ],
+          "question": "Mama aliwanunulia watoto nini?",
+          "choices": [
+            { "label": "Ndizi", "emoji": "🍌" },
+            { "label": "Machungwa", "emoji": "🍊" },
+            { "label": "Nazi", "emoji": "🥥" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Mama aliwanunulia watoto nini?",
+          "audioPromptId": "sw-KE::lit.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Baba ana mbuzi shambani kwake.",
+            "Mbuzi hupenda kula majani mabichi.",
+            "Jioni baba humpa mbuzi maji safi."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.02::i2::s1",
+            "sw-KE::lit.L3.02::i2::s2",
+            "sw-KE::lit.L3.02::i2::s3"
+          ],
+          "question": "Baba ana mnyama gani shambani?",
+          "choices": [
+            { "label": "Mbuzi", "emoji": "🐐" },
+            { "label": "Simba", "emoji": "🦁" },
+            { "label": "Tembo", "emoji": "🐘" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Baba ana mnyama gani shambani?",
+          "audioPromptId": "sw-KE::lit.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Asha alichuma maembe manne mabivu.",
+            "Aliyaweka ndani ya kikapu safi.",
+            "Aligawana maembe mawili na rafiki yake."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.02::i3::s1",
+            "sw-KE::lit.L3.02::i3::s2",
+            "sw-KE::lit.L3.02::i3::s3"
+          ],
+          "question": "Asha aligawana nini na rafiki yake?",
+          "choices": [
+            { "label": "Nyanya", "emoji": "🍅" },
+            { "label": "Karoti", "emoji": "🥕" },
+            { "label": "Maembe", "emoji": "🥭" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Asha aligawana nini na rafiki yake?",
+          "audioPromptId": "sw-KE::lit.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Juma alikwenda mtoni na mjomba wake.",
+            "Waliona samaki wakubwa wakiogelea majini.",
+            "Mjomba alikamata samaki mmoja wa chakula."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.02::i4::s1",
+            "sw-KE::lit.L3.02::i4::s2",
+            "sw-KE::lit.L3.02::i4::s3"
+          ],
+          "question": "Mjomba alikamata nini mtoni?",
+          "choices": [
+            { "label": "Samaki", "emoji": "🐟" },
+            { "label": "Kaa", "emoji": "🦀" },
+            { "label": "Kobe", "emoji": "🐢" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Mjomba alikamata nini mtoni?",
+          "audioPromptId": "sw-KE::lit.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.03",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Hadithi za Shule na Marafiki",
+      "spotCheckPrompt": "Mwombe mtoto asome hadithi ya darasani kwa sauti.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Wanjiku alipoteza kalamu chini ya dawati.",
+            "Rafiki yake Otieno alimsaidia kuitafuta.",
+            "Walipata kalamu ndani ya kitabu."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.03::i1::s1",
+            "sw-KE::lit.L3.03::i1::s2",
+            "sw-KE::lit.L3.03::i1::s3"
+          ],
+          "question": "Walipata wapi kalamu ya Wanjiku?",
+          "choices": [
+            { "label": "Ndani ya kitabu", "emoji": "📖" },
+            { "label": "Ndani ya basi", "emoji": "🚌" },
+            { "label": "Ndani ya chungu", "emoji": "🍲" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Walipata wapi kalamu ya Wanjiku?",
+          "audioPromptId": "sw-KE::lit.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Mwalimu alipiga kengele ya shule.",
+            "Watoto wote walipanga mstari nje.",
+            "Kisha waliimba wimbo wa furaha."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.03::i2::s1",
+            "sw-KE::lit.L3.03::i2::s2",
+            "sw-KE::lit.L3.03::i2::s3"
+          ],
+          "question": "Mwalimu alipiga nini?",
+          "choices": [
+            { "label": "Ngoma", "emoji": "🥁" },
+            { "label": "Kengele", "emoji": "🔔" },
+            { "label": "Tarumbeta", "emoji": "📯" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Mwalimu alipiga nini?",
+          "audioPromptId": "sw-KE::lit.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Juma alipiga ngoma ndogo wakati wa mapumziko.",
+            "Marafiki wanne walipiga makofi kwa mdundo.",
+            "Kila mtu alifurahi sana uwanjani."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.03::i3::s1",
+            "sw-KE::lit.L3.03::i3::s2",
+            "sw-KE::lit.L3.03::i3::s3"
+          ],
+          "question": "Juma alipiga nini wakati wa mapumziko?",
+          "choices": [
+            { "label": "Ngoma", "emoji": "🥁" },
+            { "label": "Kitabu", "emoji": "📖" },
+            { "label": "Kikapu", "emoji": "🧺" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Juma alipiga nini wakati wa mapumziko?",
+          "audioPromptId": "sw-KE::lit.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Mwalimu alichora nyota kumi ubaoni.",
+            "Watoto walizihesabu nyota zote pamoja.",
+            "Waliandika nambari kwenye madaftari yao."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.03::i4::s1",
+            "sw-KE::lit.L3.03::i4::s2",
+            "sw-KE::lit.L3.03::i4::s3"
+          ],
+          "question": "Mwalimu alichora nini ubaoni?",
+          "choices": [
+            { "label": "Nyumba", "emoji": "🏠" },
+            { "label": "Miti", "emoji": "🌳" },
+            { "label": "Nyota", "emoji": "⭐" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Mwalimu alichora nini ubaoni?",
+          "audioPromptId": "sw-KE::lit.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.04",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Hadithi za Mvua na Mazingira",
+      "spotCheckPrompt": "Mwombe mtoto asome hadithi ya mvua na ajibu swali.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Mvua nzuri ilinyesha juu ya paa la bati.",
+            "Majani ya miti yalicheza kwa upepo.",
+            "Baadaye upinde wa mvua ulitokea angani."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.04::i1::s1",
+            "sw-KE::lit.L3.04::i1::s2",
+            "sw-KE::lit.L3.04::i1::s3"
+          ],
+          "question": "Nini kilitokea angani baada ya mvua?",
+          "choices": [
+            { "label": "Upinde wa mvua", "emoji": "🌈" },
+            { "label": "Mwezi", "emoji": "🌙" },
+            { "label": "Nyota", "emoji": "⭐" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Nini kilitokea angani baada ya mvua?",
+          "audioPromptId": "sw-KE::lit.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Chura wa kijani aliketi kando ya bwawa.",
+            "Nyuki aliruka karibu na ua la waridi.",
+            "Chura aliruka ndani ya maji."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.04::i2::s1",
+            "sw-KE::lit.L3.04::i2::s2",
+            "sw-KE::lit.L3.04::i2::s3"
+          ],
+          "question": "Mnyama yupi aliruka ndani ya maji?",
+          "choices": [
+            { "label": "Simba", "emoji": "🦁" },
+            { "label": "Chura", "emoji": "🐸" },
+            { "label": "Tumbili", "emoji": "🐒" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Mnyama yupi aliruka ndani ya maji?",
+          "audioPromptId": "sw-KE::lit.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Ndege mdogo alijenga kiota juu mtini.",
+            "Alitumia nyasi kavu na vijiti vidogo.",
+            "Mayai matatu yalilala salama ndani."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.04::i3::s1",
+            "sw-KE::lit.L3.04::i3::s2",
+            "sw-KE::lit.L3.04::i3::s3"
+          ],
+          "question": "Kulikuwa na nini ndani ya kiota cha ndege?",
+          "choices": [
+            { "label": "Mayai matatu", "emoji": "🥚" },
+            { "label": "Mawe", "emoji": "🪨" },
+            { "label": "Sarafu", "emoji": "🪙" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kulikuwa na nini ndani ya kiota cha ndege?",
+          "audioPromptId": "sw-KE::lit.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Kobe alitembea polepole njiani.",
+            "Aliona kipepeo juu ya jani bichi.",
+            "Wote wawili walipumzika kivulini."
+          ],
+          "audioSentenceIds": [
+            "sw-KE::lit.L3.04::i4::s1",
+            "sw-KE::lit.L3.04::i4::s2",
+            "sw-KE::lit.L3.04::i4::s3"
+          ],
+          "question": "Kobe aliona nini juu ya jani?",
+          "choices": [
+            { "label": "Konokono", "emoji": "🐌" },
+            { "label": "Buibui", "emoji": "🕷️" },
+            { "label": "Kipepeo", "emoji": "🦋" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Kobe aliona nini juu ya jani?",
+          "audioPromptId": "sw-KE::lit.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "numeracySkills": [
+    {
+      "id": "num.L0.01",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Tambua Nukta 1–4 Mara Moja",
+      "spotCheckPrompt": "Onyesha vidole 2, 3, na 4 kwa muda mfupi ili mtoto ataje idadi bila kuhesabu moja moja.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Tazama haraka! Unaona nukta ngapi?",
+          "spokenText": "Unaona nukta ngapi?",
+          "audioPromptId": "sw-KE::num.L0.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Tazama haraka! Unaona nukta ngapi?",
+          "spokenText": "Unaona nukta ngapi?",
+          "audioPromptId": "sw-KE::num.L0.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 1,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Tazama haraka! Unaona nukta ngapi?",
+          "spokenText": "Unaona nukta ngapi?",
+          "audioPromptId": "sw-KE::num.L0.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Tazama haraka! Unaona nukta ngapi?",
+          "spokenText": "Unaona nukta ngapi?",
+          "audioPromptId": "sw-KE::num.L0.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.02",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Tambua Nukta 2–5 Mara Moja",
+      "spotCheckPrompt": "Onyesha nukta 5 kwenye kadi ili mtoto atambue 5 haraka.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 5,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Kuna nukta ngapi kwenye kadi?",
+          "spokenText": "Kuna nukta ngapi kwenye kadi?",
+          "audioPromptId": "sw-KE::num.L0.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [1, 3, 4, 5],
+          "visualPromptLabel": "Kuna nukta ngapi kwenye kadi?",
+          "spokenText": "Kuna nukta ngapi kwenye kadi?",
+          "audioPromptId": "sw-KE::num.L0.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Kuna nukta ngapi kwenye kadi?",
+          "spokenText": "Kuna nukta ngapi kwenye kadi?",
+          "audioPromptId": "sw-KE::num.L0.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 4, 5],
+          "visualPromptLabel": "Kuna nukta ngapi kwenye kadi?",
+          "spokenText": "Kuna nukta ngapi kwenye kadi?",
+          "audioPromptId": "sw-KE::num.L0.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.03",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Hesabu Maharagwe Kikapuni 1–6",
+      "spotCheckPrompt": "Mwombe mtoto aguse na kuhesabu mawe 6 moja baada ya jingine.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Hesabu maharagwe kwenye kikapu",
+          "spokenText": "Kuna maharagwe mangapi kwenye kikapu?",
+          "audioPromptId": "sw-KE::num.L0.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 5,
+          "choices": [3, 4, 5, 6],
+          "visualPromptLabel": "Hesabu maharagwe kwenye kikapu",
+          "spokenText": "Kuna maharagwe mangapi kwenye kikapu?",
+          "audioPromptId": "sw-KE::num.L0.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Hesabu maharagwe kwenye kikapu",
+          "spokenText": "Kuna maharagwe mangapi kwenye kikapu?",
+          "audioPromptId": "sw-KE::num.L0.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 6,
+          "choices": [4, 5, 6, 7],
+          "visualPromptLabel": "Hesabu maharagwe kwenye kikapu",
+          "spokenText": "Kuna maharagwe mangapi kwenye kikapu?",
+          "audioPromptId": "sw-KE::num.L0.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.04",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Hesabu Maembe 6–10",
+      "spotCheckPrompt": "Mwombe mtoto ahesabu maembe 8 na 10 kwa usahihi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 7,
+          "choices": [5, 6, 7, 8],
+          "visualPromptLabel": "Hesabu maembe kwenye kikapu",
+          "spokenText": "Kuna maembe mangapi?",
+          "audioPromptId": "sw-KE::num.L0.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 9,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Hesabu maembe kwenye kikapu",
+          "spokenText": "Kuna maembe mangapi?",
+          "audioPromptId": "sw-KE::num.L0.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 8,
+          "choices": [6, 7, 8, 9],
+          "visualPromptLabel": "Hesabu maembe kwenye kikapu",
+          "spokenText": "Kuna maembe mangapi?",
+          "audioPromptId": "sw-KE::num.L0.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 10,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Hesabu maembe kwenye kikapu",
+          "spokenText": "Kuna maembe mangapi?",
+          "audioPromptId": "sw-KE::num.L0.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.01",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Linganisha Mabakuli 1–5",
+      "spotCheckPrompt": "Shika vizibo 3 na vizibo 5; uliza upande gani una vingi zaidi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 4,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni bakuli ipi ina VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Ni bakuli ipi ina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 1,
+          "rightCount": 5,
+          "targetSide": "right",
+          "visualPromptLabel": "Ni bakuli ipi ina VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Ni bakuli ipi ina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 3,
+          "rightCount": 3,
+          "targetSide": "equal",
+          "visualPromptLabel": "Ni bakuli ipi ina VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Ni sawa au ipi ina vingi?",
+          "audioPromptId": "sw-KE::num.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni bakuli ipi ina VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Ni bakuli ipi ina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.02",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Linganisha Mabakuli 5–10",
+      "spotCheckPrompt": "Uliza mtoto ipi ni kubwa zaidi: 9 au 6, na 7 au 10.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 9,
+          "rightCount": 6,
+          "targetSide": "left",
+          "visualPromptLabel": "Chagua penye VINGI ZAIDI (au Sawa)",
+          "spokenText": "Ipi ina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 7,
+          "rightCount": 10,
+          "targetSide": "right",
+          "visualPromptLabel": "Chagua penye VINGI ZAIDI (au Sawa)",
+          "spokenText": "Ipi ina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 8,
+          "rightCount": 8,
+          "targetSide": "equal",
+          "visualPromptLabel": "Chagua penye VINGI ZAIDI (au Sawa)",
+          "spokenText": "Je, ziko sawa?",
+          "audioPromptId": "sw-KE::num.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 9,
+          "targetSide": "right",
+          "visualPromptLabel": "Chagua penye VINGI ZAIDI (au Sawa)",
+          "spokenText": "Ipi ina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.03",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Linganisha Vikapu vya Soko 8–15",
+      "spotCheckPrompt": "Mwombe mtoto alinganishe 12 na 15 na aeleze.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 11,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni kikapu kipi kina VINGI ZAIDI?",
+          "spokenText": "Ni kikapu kipi kina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 10,
+          "rightCount": 15,
+          "targetSide": "right",
+          "visualPromptLabel": "Ni kikapu kipi kina VINGI ZAIDI?",
+          "spokenText": "Ni kikapu kipi kina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 12,
+          "rightCount": 12,
+          "targetSide": "equal",
+          "visualPromptLabel": "Ni kikapu kipi kina VINGI ZAIDI?",
+          "spokenText": "Ziko sawa?",
+          "audioPromptId": "sw-KE::num.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 13,
+          "rightCount": 9,
+          "targetSide": "left",
+          "visualPromptLabel": "Ni kikapu kipi kina VINGI ZAIDI?",
+          "spokenText": "Ni kikapu kipi kina vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.04",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Linganisha Nambari 11–20",
+      "spotCheckPrompt": "Mwombe mtoto alinganishe 17 na 19, na 20 na 16.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 19,
+          "rightCount": 15,
+          "targetSide": "left",
+          "visualPromptLabel": "Upande gani una VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Upande gani una vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 18,
+          "targetSide": "right",
+          "visualPromptLabel": "Upande gani una VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Upande gani una vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 16,
+          "rightCount": 16,
+          "targetSide": "equal",
+          "visualPromptLabel": "Upande gani una VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Je, ziko sawa?",
+          "audioPromptId": "sw-KE::num.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 20,
+          "rightCount": 17,
+          "targetSide": "left",
+          "visualPromptLabel": "Upande gani una VINGI ZAIDI (au Sawa)?",
+          "spokenText": "Upande gani una vingi zaidi?",
+          "audioPromptId": "sw-KE::num.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.01",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Kufanya Tano (5-Frame)",
+      "spotCheckPrompt": "Onyesha vidole 2, uliza vingapi vinahitajika kufikia 5.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Jaza vyumba tupu vifike 5!",
+          "spokenText": "Una 2. Vingapi zaidi vifike 5?",
+          "audioPromptId": "sw-KE::num.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Jaza vyumba tupu vifike 5!",
+          "spokenText": "Una 4. Vingapi zaidi vifike 5?",
+          "audioPromptId": "sw-KE::num.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Jaza vyumba tupu vifike 5!",
+          "spokenText": "Una 1. Vingapi zaidi vifike 5?",
+          "audioPromptId": "sw-KE::num.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Jaza vyumba tupu vifike 5!",
+          "spokenText": "Una 3. Vingapi zaidi vifike 5?",
+          "audioPromptId": "sw-KE::num.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.02",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Mawe ya Kufanya Tano (5)",
+      "spotCheckPrompt": "Ficha mawe kadhaa kati ya 5; onyesha 3 nje na uulize mangapi yamefichwa.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Ongeza kete zifike 5",
+          "spokenText": "3 na ngapi huwa 5?",
+          "audioPromptId": "sw-KE::num.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Ongeza kete zifike 5",
+          "spokenText": "1 na ngapi huwa 5?",
+          "audioPromptId": "sw-KE::num.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Ongeza kete zifike 5",
+          "spokenText": "4 na ngapi huwa 5?",
+          "audioPromptId": "sw-KE::num.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Ongeza kete zifike 5",
+          "spokenText": "2 na ngapi huwa 5?",
+          "audioPromptId": "sw-KE::num.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.03",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Fremu ya Kumi (5, 6, 8, 9 -> 10)",
+      "spotCheckPrompt": "Uliza mtoto: 8 na ngapi huwa 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 5,
+          "missingCount": 5,
+          "visualPromptLabel": "Jaza fremu ya kumi ifike 10!",
+          "spokenText": "Una 5. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 8,
+          "missingCount": 2,
+          "visualPromptLabel": "Jaza fremu ya kumi ifike 10!",
+          "spokenText": "Una 8. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 6,
+          "missingCount": 4,
+          "visualPromptLabel": "Jaza fremu ya kumi ifike 10!",
+          "spokenText": "Una 6. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 9,
+          "missingCount": 1,
+          "visualPromptLabel": "Jaza fremu ya kumi ifike 10!",
+          "spokenText": "Una 9. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.04",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Fremu ya Kumi (7, 4, 3, 2 -> 10)",
+      "spotCheckPrompt": "Uliza mtoto: 7 na ngapi huwa 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 7,
+          "missingCount": 3,
+          "visualPromptLabel": "Kamilisha fremu ya kumi ifike 10!",
+          "spokenText": "Una 7. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 4,
+          "missingCount": 6,
+          "visualPromptLabel": "Kamilisha fremu ya kumi ifike 10!",
+          "spokenText": "Una 4. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 3,
+          "missingCount": 7,
+          "visualPromptLabel": "Kamilisha fremu ya kumi ifike 10!",
+          "spokenText": "Una 3. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 2,
+          "missingCount": 8,
+          "visualPromptLabel": "Kamilisha fremu ya kumi ifike 10!",
+          "spokenText": "Una 2. Vingapi zaidi vifike 10?",
+          "audioPromptId": "sw-KE::num.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.01",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Kujumlisha Ndani ya 10 (Matunda)",
+      "spotCheckPrompt": "Uliza mtoto 4 + 3 kwa mdomo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 4,
+          "b": 3,
+          "answer": 7,
+          "choices": [5, 6, 7, 8],
+          "storySentences": [
+            "Asha alinunua maembe 4 sokoni.",
+            "Shangazi alimpa maembe 3 zaidi.",
+            "Asha ana maembe mangapi sasa?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.01::i1::s1",
+            "sw-KE::num.L3.01::i1::s2",
+            "sw-KE::num.L3.01::i1::s3"
+          ],
+          "visualPromptLabel": "Tumia matunda kujumlisha 4 + 3",
+          "spokenText": "4 kujumlisha 3 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 5,
+          "b": 4,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Juma aliweka machungwa 5 bakulini.",
+            "Aliongeza machungwa 4 zaidi.",
+            "Kuna machungwa mangapi bakulini?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.01::i2::s1",
+            "sw-KE::num.L3.01::i2::s2",
+            "sw-KE::num.L3.01::i2::s3"
+          ],
+          "visualPromptLabel": "Tumia matunda kujumlisha 5 + 4",
+          "spokenText": "5 kujumlisha 4 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 2,
+          "b": 6,
+          "answer": 8,
+          "choices": [6, 7, 8, 9],
+          "storySentences": [
+            "Wanjiku ana ndizi 2 mbivu.",
+            "Baba alileta ndizi 6 kutoka shambani.",
+            "Wana ndizi ngapi kwa jumla?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.01::i3::s1",
+            "sw-KE::num.L3.01::i3::s2",
+            "sw-KE::num.L3.01::i3::s3"
+          ],
+          "visualPromptLabel": "Tumia matunda kujumlisha 2 + 6",
+          "spokenText": "2 kujumlisha 6 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 6,
+          "b": 4,
+          "answer": 10,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Otieno alihesabu njugu 6 sahanini.",
+            "Dada yake aliongeza njugu 4 zaidi.",
+            "Kuna njugu ngapi sahanini sasa?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.01::i4::s1",
+            "sw-KE::num.L3.01::i4::s2",
+            "sw-KE::num.L3.01::i4::s3"
+          ],
+          "visualPromptLabel": "Tumia njugu kujumlisha 6 + 4",
+          "spokenText": "6 kujumlisha 4 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.02",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Kutoa Ndani ya 10",
+      "spotCheckPrompt": "Uliza mtoto 9 - 4 kwa mdomo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 8,
+          "b": 3,
+          "answer": 5,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Mama alipika mandazi 8 moto.",
+            "Watoto walikula mandazi 3.",
+            "Mandazi mangapi yamebaki?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.02::i1::s1",
+            "sw-KE::num.L3.02::i1::s2",
+            "sw-KE::num.L3.02::i1::s3"
+          ],
+          "visualPromptLabel": "Ondoa 3 kutoka 8",
+          "spokenText": "8 kutoa 3 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 9,
+          "b": 4,
+          "answer": 5,
+          "choices": [4, 5, 6, 7],
+          "storySentences": [
+            "Asha alikuwa na mahindi 9.",
+            "Aligawia marafiki zake 4.",
+            "Asha amebaki na mangapi?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.02::i2::s1",
+            "sw-KE::num.L3.02::i2::s2",
+            "sw-KE::num.L3.02::i2::s3"
+          ],
+          "visualPromptLabel": "Ondoa 4 kutoka 9",
+          "spokenText": "9 kutoa 4 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 7,
+          "b": 5,
+          "answer": 2,
+          "choices": [1, 2, 3, 4],
+          "storySentences": [
+            "Juma alishika kalamu 7 mkononi.",
+            "Aliwapa wenzake kalamu 5.",
+            "Zimebaki kalamu ngapi?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.02::i3::s1",
+            "sw-KE::num.L3.02::i3::s2",
+            "sw-KE::num.L3.02::i3::s3"
+          ],
+          "visualPromptLabel": "Ondoa 5 kutoka 7",
+          "spokenText": "7 kutoa 5 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 10,
+          "b": 6,
+          "answer": 4,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Wanjiku alikuwa na biskuti 10.",
+            "Alikula biskuti 6 wakati wa mapumziko.",
+            "Zimebaki biskuti ngapi?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.02::i4::s1",
+            "sw-KE::num.L3.02::i4::s2",
+            "sw-KE::num.L3.02::i4::s3"
+          ],
+          "visualPromptLabel": "Ondoa 6 kutoka 10",
+          "spokenText": "10 kutoa 6 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.03",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Kujumlisha Hadi 20",
+      "spotCheckPrompt": "Uliza mtoto 8 + 5 na 9 + 6.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 8,
+          "b": 5,
+          "answer": 13,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Otieno aliweka sarafu 8 mkobani.",
+            "Baba alimpa sarafu 5 zaidi.",
+            "Otieno ana sarafu ngapi sasa?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.03::i1::s1",
+            "sw-KE::num.L3.03::i1::s2",
+            "sw-KE::num.L3.03::i1::s3"
+          ],
+          "visualPromptLabel": "Kamilisha 10 kwanza, kisha fanya 8 + 5",
+          "spokenText": "8 kujumlisha 5 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 9,
+          "b": 6,
+          "answer": 15,
+          "choices": [13, 14, 15, 16],
+          "storySentences": [
+            "Asha alikusanya mawe laini 9.",
+            "Juma alimpa mawe 6 zaidi.",
+            "Wana mawe mangapi kwa jumla?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.03::i2::s1",
+            "sw-KE::num.L3.03::i2::s2",
+            "sw-KE::num.L3.03::i2::s3"
+          ],
+          "visualPromptLabel": "Kamilisha 10 kwanza, kisha fanya 9 + 6",
+          "spokenText": "9 kujumlisha 6 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 11,
+          "b": 7,
+          "answer": 18,
+          "choices": [16, 17, 18, 19],
+          "storySentences": [
+            "Kulikuwa na watoto 11 ndani ya basi la shule.",
+            "Watoto 7 wengine walipanda basi kituoni.",
+            "Kuna watoto wangapi ndani ya basi sasa?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.03::i3::s1",
+            "sw-KE::num.L3.03::i3::s2",
+            "sw-KE::num.L3.03::i3::s3"
+          ],
+          "visualPromptLabel": "Jumlisha 11 na 7",
+          "spokenText": "11 kujumlisha 7 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 12,
+          "b": 8,
+          "answer": 20,
+          "choices": [17, 18, 19, 20],
+          "storySentences": [
+            "Wanjiku alipanga viti 12 mbele.",
+            "Otieno alileta viti 8 zaidi.",
+            "Kuna viti vingapi vyote?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.03::i4::s1",
+            "sw-KE::num.L3.03::i4::s2",
+            "sw-KE::num.L3.03::i4::s3"
+          ],
+          "visualPromptLabel": "Jumlisha 12 na 8",
+          "spokenText": "12 kujumlisha 8 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.04",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Kutoa Ndani ya 20",
+      "spotCheckPrompt": "Uliza mtoto 14 - 5 na 18 - 6.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 14,
+          "b": 5,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Mama alileta machungwa 14 sokoni.",
+            "Wateja walinunua machungwa 5.",
+            "Yamebaki machungwa mangapi?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.04::i1::s1",
+            "sw-KE::num.L3.04::i1::s2",
+            "sw-KE::num.L3.04::i1::s3"
+          ],
+          "visualPromptLabel": "Ondoa 5 kutoka 14",
+          "spokenText": "14 kutoa 5 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 16,
+          "b": 7,
+          "answer": 9,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Kulikuwa na chaki 16 sandukuni.",
+            "Mwalimu alitumia chaki 7 asubuhi.",
+            "Zimebaki chaki ngapi sandukuni?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.04::i2::s1",
+            "sw-KE::num.L3.04::i2::s2",
+            "sw-KE::num.L3.04::i2::s3"
+          ],
+          "visualPromptLabel": "Ondoa 7 kutoka 16",
+          "spokenText": "16 kutoa 7 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 18,
+          "b": 6,
+          "answer": 12,
+          "choices": [10, 11, 12, 13],
+          "storySentences": [
+            "Asha alihesabu chupa 18 rafuni.",
+            "Aliweka chupa 6 ndani ya kreti.",
+            "Zimebaki chupa ngapi rafuni?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.04::i3::s1",
+            "sw-KE::num.L3.04::i3::s2",
+            "sw-KE::num.L3.04::i3::s3"
+          ],
+          "visualPromptLabel": "Ondoa 6 kutoka 18",
+          "spokenText": "18 kutoa 6 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 20,
+          "b": 8,
+          "answer": 12,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Mkulima alivuna mahindi 20 shambani.",
+            "Alichoma mahindi 8 kwa familia yake.",
+            "Yamebaki mahindi mangapi?"
+          ],
+          "audioSentenceIds": [
+            "sw-KE::num.L3.04::i4::s1",
+            "sw-KE::num.L3.04::i4::s2",
+            "sw-KE::num.L3.04::i4::s3"
+          ],
+          "visualPromptLabel": "Ondoa 8 kutoka 20",
+          "spokenText": "20 kutoa 8 ni ngapi?",
+          "audioPromptId": "sw-KE::num.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "tarlLessons": [
+    {
+      "id": "tarl.lit.L0",
+      "domain": "literacy",
+      "group": "level_0_foundations",
+      "title": "Siku ya 1: Irabu (a, e, i, o, u) na Konsonanti za Kwanza",
+      "durationMinutes": 5,
+      "objective": "Watoto wanasikia, wanatamka, na kutambua irabu tano na konsonanti b, m, k.",
+      "materials": ["Kadi za herufi (a, e, i, o, u, b, m, k)", "Ubao na chaki"],
+      "scriptSteps": [
+        "1 min (Mimi): Tamka sauti za 'a, e, i, o, u' ukiinua kadi moja moja.",
+        "2 min (Sisi): Onyesha herufi bila mpangilio; kundi litamke sauti pamoja.",
+        "2 min (Nyinyi): Wawili wawili waguse herufi mbili na kutamkiana sauti."
+      ],
+      "checkQuestion": "Inua kadi 2 kimya kimya na uwaombe watoto 3 watamke sauti zake."
+    },
+    {
+      "id": "tarl.lit.L1",
+      "domain": "literacy",
+      "group": "level_1_builders",
+      "title": "Kuunganisha Silabi za Kiswahili: ba, be, bi, bo & baba, mama",
+      "durationMinutes": 5,
+      "objective": "Watoto wanaunganisha konsonanti na irabu kusoma silabi na maneno mepesi.",
+      "materials": ["Kadi za silabi (ba, ma, ka, da, ji)"],
+      "scriptSteps": [
+        "1 min (Mimi): Telezesha kidole chini ya 'b' + 'a' -> 'ba', kisha 'baba'.",
+        "2 min (Sisi): Badilisha konsonanti mbele ya 'a' na 'i' ('ba, ma, ka, da'); watoto wasome.",
+        "2 min (Nyinyi): Kila mtoto aandike 'baba' au 'maji' na kumsomea mwenzake."
+      ],
+      "checkQuestion": "Andika 'maji' na 'kaka' ubaoni; waombe watoto 3 wasome bila kubahatisha."
+    },
+    {
+      "id": "tarl.lit.L2",
+      "domain": "literacy",
+      "group": "level_2_readers_solvers",
+      "title": "Kusoma Hadithi ya Sentensi 3 (Asha na Kitabu)",
+      "durationMinutes": 5,
+      "objective": "Watoto wanasoma hadithi fupi kwa ufasaha na kujibu swali la ufahamu.",
+      "materials": ["Kadi ya hadithi fupi"],
+      "scriptSteps": [
+        "1 min (Mfano): Soma hadithi ya Asha kwa sauti tulivu na matamshi sahihi.",
+        "2 min (Kusoma Wawili): Jozi zisome sentensi kwa zamu zikifuata kwa kidole.",
+        "2 min (Ufahamu): Uliza 'Asha ana nini nyumbani?' na waonyeshe sentensi inayojibu."
+      ],
+      "checkQuestion": "Mwombe mtoto mmoja asimulie hadithi kwa maneno yake mwenyewe."
+    },
+    {
+      "id": "tarl.num.L0",
+      "domain": "numeracy",
+      "group": "level_0_foundations",
+      "title": "Kuhesabu Vidole na Vizibo (1–10)",
+      "durationMinutes": 5,
+      "objective": "Watoto wanatambua 1–5 mara moja na kuhesabu vitu 1–10 moja kwa moja.",
+      "materials": ["Vizibo vya chupa au mawe 10 kwa kila jozi"],
+      "scriptSteps": [
+        "1 min: Onyesha vidole 3 kwa sekunde 2; watoto waonyeshe idadi hiyo hiyo.",
+        "2 min: Panga vizibo 6 na 10 kwenye mstari na kuhesabu kimoja kimoja.",
+        "2 min: Taja nambari 1–10; watoto wakusanye kiasi hicho haraka."
+      ],
+      "checkQuestion": "Tawanya vizibo 7 mezani na waombe watoto wawili wahesabu bila kurudia."
+    },
+    {
+      "id": "tarl.num.L1",
+      "domain": "numeracy",
+      "group": "level_1_builders",
+      "title": "Fremu ya Kumi (Make 10) na Kulinganisha",
+      "durationMinutes": 5,
+      "objective": "Watoto wanalinganisha makundi mawili na kutafuta nambari inayokamilisha 10.",
+      "materials": ["Fremu ya kumi ubaoni", "Vizibo 10"],
+      "scriptSteps": [
+        "1 min: Onyesha vizibo 9 na 6; uliza kundi lipi lina vingi zaidi.",
+        "2 min: Weka vizibo 7 kwenye fremu ya kumi; watoto wataje nafasi tupu (3).",
+        "2 min: Jozi zijaribiane kwa 4, 6, na 8."
+      ],
+      "checkQuestion": "Inua vidole 6 na uulize kundi kinachohitajika kufika 10."
+    },
+    {
+      "id": "tarl.num.L2",
+      "domain": "numeracy",
+      "group": "level_2_readers_solvers",
+      "title": "Hesabu za Soko Ndani ya 20",
+      "durationMinutes": 5,
+      "objective": "Watoto wanakokotoa kujumlisha na kutoa hadi 20 kwa kukamilisha 10.",
+      "materials": ["Mawe 20", "Mstari wa nambari 0–20 ubaoni"],
+      "scriptSteps": [
+        "1 min: Hadithi: 'Otieno ana sarafu 8, anapata 5 zaidi.' Onyesha 8 + 2 = 10, + 3 = 13.",
+        "2 min: Jozi zitatue 9 + 6 na 14 - 5 kwa kutumia mawe.",
+        "2 min: Kila mtoto atunge hadithi fupi ya soko ya 7 + 4."
+      ],
+      "checkQuestion": "Waombe watoto 3 watatue 16 - 7 kwa sauti na waeleze mbinu yao."
+    }
+  ],
+  "egraGrid": {
+    "letterSounds": [
+      "a", "e", "i", "o", "u",
+      "b", "c", "d", "f", "g",
+      "h", "j", "k", "l", "m",
+      "n", "p", "s", "t", "w"
+    ],
+    "familiarWords": [
+      "baba", "mama", "kaka", "maji", "nyumba",
+      "kitabu", "shule", "embe", "ndizi", "samaki"
+    ],
+    "storySentences": [
+      "Asha ana kitabu kipya nyumbani.",
+      "Mama alileta maembe sita kutoka sokoni.",
+      "Asha na Juma walishiriki maembe pamoja."
+    ],
+    "comprehensionQuestions": [
+      {
+        "question": "Asha ana nini nyumbani?",
+        "expectedAnswer": "Kitabu kipya (kitabu)"
+      },
+      {
+        "question": "Mama alileta nini kutoka sokoni?",
+        "expectedAnswer": "Maembe sita (maembe)"
+      },
+      {
+        "question": "Nani walishiriki maembe pamoja?",
+        "expectedAnswer": "Asha na Juma"
+      }
+    ]
+  },
+  "egmaGrid": {
+    "numbers": [2, 5, 1, 8, 4, 10, 7, 12, 9, 15, 11, 14, 18, 16, 20],
+    "quantityPairs": [
+      { "left": 4, "right": 7, "answer": "right" },
+      { "left": 9, "right": 5, "answer": "left" },
+      { "left": 6, "right": 6, "answer": "equal" },
+      { "left": 13, "right": 10, "answer": "left" },
+      { "left": 11, "right": 16, "answer": "right" },
+      { "left": 19, "right": 14, "answer": "left" }
+    ],
+    "operations": [
+      { "a": 2, "operator": "+", "b": 3, "answer": 5, "prompt": "2 + 3 = ?" },
+      { "a": 4, "operator": "+", "b": 5, "answer": 9, "prompt": "4 + 5 = ?" },
+      { "a": 6, "operator": "-", "b": 2, "answer": 4, "prompt": "6 - 2 = ?" },
+      { "a": 8, "operator": "-", "b": 3, "answer": 5, "prompt": "8 - 3 = ?" },
+      { "a": 5, "operator": "+", "b": 5, "answer": 10, "prompt": "5 + 5 = ?" },
+      { "a": 7, "operator": "+", "b": 4, "answer": 11, "prompt": "7 + 4 = ?" },
+      { "a": 10, "operator": "-", "b": 6, "answer": 4, "prompt": "10 - 6 = ?" },
+      { "a": 9, "operator": "+", "b": 6, "answer": 15, "prompt": "9 + 6 = ?" },
+      { "a": 14, "operator": "-", "b": 5, "answer": 9, "prompt": "14 - 5 = ?" },
+      { "a": 12, "operator": "+", "b": 8, "answer": 20, "prompt": "12 + 8 = ?" }
+    ]
+  }
+}

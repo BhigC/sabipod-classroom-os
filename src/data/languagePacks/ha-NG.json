@@ -1,0 +1,2140 @@
+{
+  "code": "ha-NG",
+  "name": "Hausa (Nigeria)",
+  "regionLabel": "Northern Nigeria — Starter Community Review",
+  "reviewStatus": "starter_community_review",
+  "literacySkills": [
+    {
+      "id": "lit.L0.01",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Wasula: a, e, i, o",
+      "spotCheckPrompt": "Nuna kowane wasali (a, e, i, o) don yaro ya faɗi sautinsa da ƙarfi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "a",
+          "choices": ["a", "e", "i", "o"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "aa",
+          "audioPromptId": "ha-NG::lit.L0.01::i1",
+          "phonemeCue": "Open mouth wide when yawning softly"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "e",
+          "choices": ["a", "e", "i", "u"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "ee",
+          "audioPromptId": "ha-NG::lit.L0.01::i2",
+          "phonemeCue": "Half-open smiling front vowel sound"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "i",
+          "choices": ["i", "e", "o", "u"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "ii",
+          "audioPromptId": "ha-NG::lit.L0.01::i3",
+          "phonemeCue": "Bright high vowel with gentle smile"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "o",
+          "choices": ["o", "a", "u", "e"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "oo",
+          "audioPromptId": "ha-NG::lit.L0.01::i4",
+          "phonemeCue": "Round lip circle surprise sound"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.02",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Sautin Haruffa: u, b, d, g",
+      "spotCheckPrompt": "Bari yaro ya karanta sautin u, b, d, g daga katin.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "u",
+          "choices": ["u", "o", "b", "d"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "uu",
+          "audioPromptId": "ha-NG::lit.L0.02::i1",
+          "phonemeCue": "Small rounded lips pushing soft sound out"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "b",
+          "choices": ["b", "d", "g", "m"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "buh",
+          "audioPromptId": "ha-NG::lit.L0.02::i2",
+          "phonemeCue": "Voiced bounce from both closed lips"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "d",
+          "choices": ["d", "b", "k", "r"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "duh",
+          "audioPromptId": "ha-NG::lit.L0.02::i3",
+          "phonemeCue": "Tongue tip tap right behind upper teeth"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "g",
+          "choices": ["g", "k", "d", "u"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "guh",
+          "audioPromptId": "ha-NG::lit.L0.02::i4",
+          "phonemeCue": "Deep voiced bounce from back of throat"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.03",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Sautin Haruffa: k, m, n, r",
+      "spotCheckPrompt": "Nuna k, m, n, r don yaro ya faɗi sautinsu.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "k",
+          "choices": ["k", "g", "m", "r"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "kuh",
+          "audioPromptId": "ha-NG::lit.L0.03::i1",
+          "phonemeCue": "Quick quiet click from back of tongue"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "m",
+          "choices": ["m", "n", "b", "k"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "mmm",
+          "audioPromptId": "ha-NG::lit.L0.03::i2",
+          "phonemeCue": "Warm closed-lip hum like sweet mango"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "n",
+          "choices": ["n", "m", "r", "t"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "nnn",
+          "audioPromptId": "ha-NG::lit.L0.03::i3",
+          "phonemeCue": "Gentle nose hum with tongue behind top teeth"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "r",
+          "choices": ["r", "n", "k", "s"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "rrr",
+          "audioPromptId": "ha-NG::lit.L0.03::i4",
+          "phonemeCue": "Light rolling tongue tap"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.04",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Sautin Haruffa: s, t, w, y",
+      "spotCheckPrompt": "Bari yaro ya faɗi sautin s, t, w, y daidai.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "s",
+          "choices": ["s", "t", "w", "y"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "ssss",
+          "audioPromptId": "ha-NG::lit.L0.04::i1",
+          "phonemeCue": "Long soft hiss like breeze in tall grass"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "t",
+          "choices": ["t", "s", "d", "n"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "tuh",
+          "audioPromptId": "ha-NG::lit.L0.04::i2",
+          "phonemeCue": "Crisp quiet tap behind top teeth"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "w",
+          "choices": ["w", "y", "m", "o"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "wuh",
+          "audioPromptId": "ha-NG::lit.L0.04::i3",
+          "phonemeCue": "Rounded lips gliding smoothly outward"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "y",
+          "choices": ["y", "w", "i", "r"],
+          "visualPromptLabel": "Saurara da kyau, zaɓi harafin da ya dace",
+          "spokenText": "yuh",
+          "audioPromptId": "ha-NG::lit.L0.04::i4",
+          "phonemeCue": "Smiling tongue glide upward toward roof of mouth"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.01",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Gaɓoɓin Kalma: ba, be, bi, bo",
+      "spotCheckPrompt": "Bari yaro ya haɗa sauti ya karanta: ba, be, bi, bo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ba",
+          "tiles": ["b", "a", "e", "m", "k"],
+          "targetTiles": ["b", "a"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "ba",
+          "audioPromptId": "ha-NG::lit.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "be",
+          "tiles": ["b", "e", "a", "i", "d"],
+          "targetTiles": ["b", "e"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "be",
+          "audioPromptId": "ha-NG::lit.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "bi",
+          "tiles": ["b", "i", "o", "r", "k"],
+          "targetTiles": ["b", "i"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "bi",
+          "audioPromptId": "ha-NG::lit.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "bo",
+          "tiles": ["b", "o", "u", "m", "a"],
+          "targetTiles": ["b", "o"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "bo",
+          "audioPromptId": "ha-NG::lit.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.02",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Gaɓoɓin Kalma: da, de, di, do",
+      "spotCheckPrompt": "Bari yaro ya karanta: da, de, di, do.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "da",
+          "tiles": ["d", "a", "e", "b", "i"],
+          "targetTiles": ["d", "a"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "da",
+          "audioPromptId": "ha-NG::lit.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "de",
+          "tiles": ["d", "e", "a", "g", "o"],
+          "targetTiles": ["d", "e"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "de",
+          "audioPromptId": "ha-NG::lit.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "di",
+          "tiles": ["d", "i", "u", "m", "a"],
+          "targetTiles": ["d", "i"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "di",
+          "audioPromptId": "ha-NG::lit.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "do",
+          "tiles": ["d", "o", "a", "r", "i"],
+          "targetTiles": ["d", "o"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "do",
+          "audioPromptId": "ha-NG::lit.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.03",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Gaɓoɓin Kalma: ga, gi, ka, ku",
+      "spotCheckPrompt": "Bari yaro ya karanta: ga, gi, ka, ku.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ga",
+          "tiles": ["g", "a", "i", "k", "u"],
+          "targetTiles": ["g", "a"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "ga",
+          "audioPromptId": "ha-NG::lit.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "gi",
+          "tiles": ["g", "i", "a", "d", "o"],
+          "targetTiles": ["g", "i"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "gi",
+          "audioPromptId": "ha-NG::lit.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ka",
+          "tiles": ["k", "a", "u", "m", "e"],
+          "targetTiles": ["k", "a"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "ka",
+          "audioPromptId": "ha-NG::lit.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "ku",
+          "tiles": ["k", "u", "a", "r", "o"],
+          "targetTiles": ["k", "u"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "ku",
+          "audioPromptId": "ha-NG::lit.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.04",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Gaɓoɓin Kalma: ma, na, ru, ya",
+      "spotCheckPrompt": "Bari yaro ya karanta: ma, na, ru, ya.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ma",
+          "tiles": ["m", "a", "n", "i", "u"],
+          "targetTiles": ["m", "a"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "ma",
+          "audioPromptId": "ha-NG::lit.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "na",
+          "tiles": ["n", "a", "m", "o", "u"],
+          "targetTiles": ["n", "a"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "na",
+          "audioPromptId": "ha-NG::lit.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ru",
+          "tiles": ["r", "u", "a", "w", "i"],
+          "targetTiles": ["r", "u"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "ru",
+          "audioPromptId": "ha-NG::lit.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "ya",
+          "tiles": ["y", "a", "r", "o", "e"],
+          "targetTiles": ["y", "a"],
+          "visualPromptLabel": "Saurari sauti, haɗa haruffa biyu",
+          "spokenText": "ya",
+          "audioPromptId": "ha-NG::lit.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.01",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Kalmomin Gida: gida, ruwa, yaro, mama",
+      "spotCheckPrompt": "Bari yaro ya karanta da ƙarfi: gida, ruwa, yaro, mama.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "gida",
+          "tiles": ["gi", "da", "ru", "ma", "ko"],
+          "targetTiles": ["gi", "da"],
+          "pictureEmoji": "🏠",
+          "visualPromptLabel": "Haɗa gaɓoɓin wurin zaman iyali",
+          "spokenText": "gida",
+          "audioPromptId": "ha-NG::lit.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "ruwa",
+          "tiles": ["ru", "wa", "gi", "da", "na"],
+          "targetTiles": ["ru", "wa"],
+          "pictureEmoji": "💧",
+          "visualPromptLabel": "Haɗa gaɓoɓin kalmar abin sha",
+          "spokenText": "ruwa",
+          "audioPromptId": "ha-NG::lit.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "yaro",
+          "tiles": ["ya", "ro", "gi", "ba", "da"],
+          "targetTiles": ["ya", "ro"],
+          "pictureEmoji": "🧒",
+          "visualPromptLabel": "Haɗa gaɓoɓin ɗan makaranta",
+          "spokenText": "yaro",
+          "audioPromptId": "ha-NG::lit.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "mama",
+          "tiles": ["ma", "ma", "gi", "da", "ru"],
+          "targetTiles": ["ma", "ma"],
+          "pictureEmoji": "👩",
+          "visualPromptLabel": "Haɗa gaɓoɓin kalmar uwa",
+          "spokenText": "mama",
+          "audioPromptId": "ha-NG::lit.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.02",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Iyali da Sararin Sama: baba, kaka, wata, rana",
+      "spotCheckPrompt": "Bari yaro ya karanta: baba, kaka, wata, rana.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "baba",
+          "tiles": ["ba", "ba", "ma", "ka", "da"],
+          "targetTiles": ["ba", "ba"],
+          "pictureEmoji": "👨",
+          "visualPromptLabel": "Haɗa gaɓoɓin kalmar uba",
+          "spokenText": "baba",
+          "audioPromptId": "ha-NG::lit.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "kaka",
+          "tiles": ["ka", "ka", "ba", "na", "ru"],
+          "targetTiles": ["ka", "ka"],
+          "pictureEmoji": "👴",
+          "visualPromptLabel": "Haɗa gaɓoɓin mahaifin uba",
+          "spokenText": "kaka",
+          "audioPromptId": "ha-NG::lit.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "wata",
+          "tiles": ["wa", "ta", "gi", "da", "ro"],
+          "targetTiles": ["wa", "ta"],
+          "pictureEmoji": "🌙",
+          "visualPromptLabel": "Haɗa gaɓoɓin hasken dare",
+          "spokenText": "wata",
+          "audioPromptId": "ha-NG::lit.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "rana",
+          "tiles": ["ra", "na", "wa", "ba", "ku"],
+          "targetTiles": ["ra", "na"],
+          "pictureEmoji": "☀️",
+          "visualPromptLabel": "Haɗa gaɓoɓin hasken safe",
+          "spokenText": "rana",
+          "audioPromptId": "ha-NG::lit.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.03",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Makaranta da Dabbobi: littafi, keke, akuya, kifi",
+      "spotCheckPrompt": "Bari yaro ya karanta: littafi, keke, akuya, kifi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "littafi",
+          "tiles": ["lit", "ta", "fi", "ma", "gi"],
+          "targetTiles": ["lit", "ta", "fi"],
+          "pictureEmoji": "📖",
+          "visualPromptLabel": "Haɗa gaɓoɓin abin karatu",
+          "spokenText": "littafi",
+          "audioPromptId": "ha-NG::lit.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "keke",
+          "tiles": ["ke", "ke", "ba", "ru", "ta"],
+          "targetTiles": ["ke", "ke"],
+          "pictureEmoji": "🚲",
+          "visualPromptLabel": "Haɗa gaɓoɓin abin hawa mai taya biyu",
+          "spokenText": "keke",
+          "audioPromptId": "ha-NG::lit.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "akuya",
+          "tiles": ["a", "ku", "ya", "gi", "ma"],
+          "targetTiles": ["a", "ku", "ya"],
+          "pictureEmoji": "🐐",
+          "visualPromptLabel": "Haɗa gaɓoɓin dabbar gida",
+          "spokenText": "akuya",
+          "audioPromptId": "ha-NG::lit.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "kifi",
+          "tiles": ["ki", "fi", "ru", "da", "na"],
+          "targetTiles": ["ki", "fi"],
+          "pictureEmoji": "🐟",
+          "visualPromptLabel": "Haɗa gaɓoɓin halittar ruwa",
+          "spokenText": "kifi",
+          "audioPromptId": "ha-NG::lit.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.04",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Kasuwa da Aji: kujera, mangwaro, zuma, kasuwa",
+      "spotCheckPrompt": "Bari yaro ya karanta: kujera, mangwaro, zuma, kasuwa.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "kujera",
+          "tiles": ["ku", "je", "ra", "gi", "ma"],
+          "targetTiles": ["ku", "je", "ra"],
+          "pictureEmoji": "🪑",
+          "visualPromptLabel": "Haɗa gaɓoɓin wurin zama",
+          "spokenText": "kujera",
+          "audioPromptId": "ha-NG::lit.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "mangwaro",
+          "tiles": ["man", "gwa", "ro", "ru", "ka"],
+          "targetTiles": ["man", "gwa", "ro"],
+          "pictureEmoji": "🥭",
+          "visualPromptLabel": "Haɗa gaɓoɓin 'ya'yan itace mai zaƙi",
+          "spokenText": "mangwaro",
+          "audioPromptId": "ha-NG::lit.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "zuma",
+          "tiles": ["zu", "ma", "ba", "gi", "ro"],
+          "targetTiles": ["zu", "ma"],
+          "pictureEmoji": "🍯",
+          "visualPromptLabel": "Haɗa gaɓoɓin abin zaƙi mai launin zinare",
+          "spokenText": "zuma",
+          "audioPromptId": "ha-NG::lit.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "kasuwa",
+          "tiles": ["ka", "su", "wa", "da", "na"],
+          "targetTiles": ["ka", "su", "wa"],
+          "pictureEmoji": "🧺",
+          "visualPromptLabel": "Haɗa gaɓoɓin wurin ciniki",
+          "spokenText": "kasuwa",
+          "audioPromptId": "ha-NG::lit.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.01",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Labaran Gida da Safe",
+      "spotCheckPrompt": "Bari yaro ya karanta gajeren labari sannan ya amsa tambaya.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Musa yana da sabon littafi.",
+            "Ya zauna kan tabarma a gida.",
+            "Karatu yana ba Musa farin ciki."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.01::i1::s1",
+            "ha-NG::lit.L3.01::i1::s2",
+            "ha-NG::lit.L3.01::i1::s3"
+          ],
+          "question": "Me Musa yake da shi?",
+          "choices": [
+            { "label": "Sabon littafi", "emoji": "📖" },
+            { "label": "Keke", "emoji": "🚲" },
+            { "label": "Tukunya", "emoji": "🍲" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Me Musa yake da shi?",
+          "audioPromptId": "ha-NG::lit.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Amina ta sha ruwa mai sanyi.",
+            "Mama ta ba ta kosai mai zafi.",
+            "Amina ta gode wa Mama sosai."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.01::i2::s1",
+            "ha-NG::lit.L3.01::i2::s2",
+            "ha-NG::lit.L3.01::i2::s3"
+          ],
+          "question": "Me Amina ta sha?",
+          "choices": [
+            { "label": "Zuma", "emoji": "🍯" },
+            { "label": "Ruwa mai sanyi", "emoji": "💧" },
+            { "label": "Kofi", "emoji": "☕" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Me Amina ta sha?",
+          "audioPromptId": "ha-NG::lit.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Ibrahim yana da akuya farar fata.",
+            "Akuyar tana cin ganye a tsakar gida.",
+            "Ibrahim yana kawo mata ruwa kullum."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.01::i3::s1",
+            "ha-NG::lit.L3.01::i3::s2",
+            "ha-NG::lit.L3.01::i3::s3"
+          ],
+          "question": "Wace dabba Ibrahim yake da ita?",
+          "choices": [
+            { "label": "Akuya", "emoji": "🐐" },
+            { "label": "Zaki", "emoji": "🦁" },
+            { "label": "Kifi", "emoji": "🐟" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Wace dabba Ibrahim yake da ita?",
+          "audioPromptId": "ha-NG::lit.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Rana ta fito da safe da haske.",
+            "Zainab ta share tsakar gida da tsintsiya.",
+            "Gidan ya yi tsab sosai."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.01::i4::s1",
+            "ha-NG::lit.L3.01::i4::s2",
+            "ha-NG::lit.L3.01::i4::s3"
+          ],
+          "question": "Me Zainab ta yi amfani da shi wajen shara?",
+          "choices": [
+            { "label": "Tsintsiya", "emoji": "🧹" },
+            { "label": "Alƙalami", "emoji": "🖊️" },
+            { "label": "Cokali", "emoji": "🥄" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Me Zainab ta yi amfani da shi wajen shara?",
+          "audioPromptId": "ha-NG::lit.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.02",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Labaran Kasuwa da Gona",
+      "spotCheckPrompt": "Bari yaro ya karanta labarin kasuwa ya faɗi abin da ya faru.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Mama ta tafi kasuwa da babban kwando.",
+            "Ta sayar da tumatir ja a tebur.",
+            "Ta sayo lemo mai zaƙi wa yara."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.02::i1::s1",
+            "ha-NG::lit.L3.02::i1::s2",
+            "ha-NG::lit.L3.02::i1::s3"
+          ],
+          "question": "Me Mama ta sayo wa yara?",
+          "choices": [
+            { "label": "Ayaba", "emoji": "🍌" },
+            { "label": "Lemo", "emoji": "🍊" },
+            { "label": "Kwakwa", "emoji": "🥥" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Me Mama ta sayo wa yara?",
+          "audioPromptId": "ha-NG::lit.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Baba yana zuwa gona kan keke.",
+            "A gona akwai bishiyar mangwaro.",
+            "Ya tsinko mangwaro huɗu masu kyau."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.02::i2::s1",
+            "ha-NG::lit.L3.02::i2::s2",
+            "ha-NG::lit.L3.02::i2::s3"
+          ],
+          "question": "Me Baba ya hau zuwa gona?",
+          "choices": [
+            { "label": "Keke", "emoji": "🚲" },
+            { "label": "Bas", "emoji": "🚌" },
+            { "label": "Jirgin ruwa", "emoji": "⛵" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Me Baba ya hau zuwa gona?",
+          "audioPromptId": "ha-NG::lit.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Halima ta sami kifi biyu a kogi.",
+            "Ta sa kifin cikin roba mai ruwa.",
+            "Mama ta dafa su da yamma."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.02::i3::s1",
+            "ha-NG::lit.L3.02::i3::s2",
+            "ha-NG::lit.L3.02::i3::s3"
+          ],
+          "question": "Me Halima ta samu a kogi?",
+          "choices": [
+            { "label": "Kwadi", "emoji": "🐸" },
+            { "label": "Kunkuru", "emoji": "🐢" },
+            { "label": "Kifi", "emoji": "🐟" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Me Halima ta samu a kogi?",
+          "audioPromptId": "ha-NG::lit.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Sadiq yana son mangwaro mai zaƙi.",
+            "Ya raba mangwaro biyu tare da ƙanwarsa.",
+            "Dukansu sun yi murmushi sosai."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.02::i4::s1",
+            "ha-NG::lit.L3.02::i4::s2",
+            "ha-NG::lit.L3.02::i4::s3"
+          ],
+          "question": "Wane 'ya'yan itace Sadiq ya raba?",
+          "choices": [
+            { "label": "Mangwaro", "emoji": "🥭" },
+            { "label": "Karas", "emoji": "🥕" },
+            { "label": "Barkono", "emoji": "🌶️" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Wane 'ya'yan itace Sadiq ya raba?",
+          "audioPromptId": "ha-NG::lit.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.03",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Labaran Aji da Abokai",
+      "spotCheckPrompt": "Bari yaro ya karanta labarin aji da kyau.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Yusuf ya sami alƙalami a ƙarƙashin kujera.",
+            "Alƙalamin na abokinsa Bello ne.",
+            "Yusuf ya mayar wa Bello alƙalaminsa."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.03::i1::s1",
+            "ha-NG::lit.L3.03::i1::s2",
+            "ha-NG::lit.L3.03::i1::s3"
+          ],
+          "question": "Me Yusuf ya mayar wa Bello?",
+          "choices": [
+            { "label": "Alƙalami", "emoji": "🖊️" },
+            { "label": "Jaka", "emoji": "🎒" },
+            { "label": "Kwallo", "emoji": "⚽" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Me Yusuf ya mayar wa Bello?",
+          "audioPromptId": "ha-NG::lit.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Malam ya buga kararrawa da ƙarfi.",
+            "Yara suka tsaya a layi cikin natsuwa.",
+            "Dukkansu suka shiga aji suna murna."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.03::i2::s1",
+            "ha-NG::lit.L3.03::i2::s2",
+            "ha-NG::lit.L3.03::i2::s3"
+          ],
+          "question": "Me Malam ya buga?",
+          "choices": [
+            { "label": "Ganga", "emoji": "🥁" },
+            { "label": "Kararrawa", "emoji": "🔔" },
+            { "label": "Kaho", "emoji": "📯" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Me Malam ya buga?",
+          "audioPromptId": "ha-NG::lit.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Lawal ya buga ƙaramar ganga a fili.",
+            "Abokansa huɗu sun yi tafi tare.",
+            "Waƙar ta sa kowa ya yi dariya."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.03::i3::s1",
+            "ha-NG::lit.L3.03::i3::s2",
+            "ha-NG::lit.L3.03::i3::s3"
+          ],
+          "question": "Me Lawal ya buga a fili?",
+          "choices": [
+            { "label": "Ganga", "emoji": "🥁" },
+            { "label": "Littafi", "emoji": "📖" },
+            { "label": "Kwando", "emoji": "🧺" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Me Lawal ya buga a fili?",
+          "audioPromptId": "ha-NG::lit.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Malama ta zana taurari goma a allo.",
+            "Yara suka kirga taurarin tare.",
+            "Suka rubuta lambobin a allunan su."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.03::i4::s1",
+            "ha-NG::lit.L3.03::i4::s2",
+            "ha-NG::lit.L3.03::i4::s3"
+          ],
+          "question": "Me Malama ta zana a allo?",
+          "choices": [
+            { "label": "Gida", "emoji": "🏠" },
+            { "label": "Bishiya", "emoji": "🌳" },
+            { "label": "Taurari", "emoji": "⭐" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Me Malama ta zana a allo?",
+          "audioPromptId": "ha-NG::lit.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.04",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Labaran Ruwa da Halitta",
+      "spotCheckPrompt": "Bari yaro ya karanta labarin halitta ya amsa tambaya.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Ruwan sama ya sauka kan rufin kwano.",
+            "Ganyen bishiya suka yi kyau sosai.",
+            "Bakan gizo ya bayyana a sararin sama."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.04::i1::s1",
+            "ha-NG::lit.L3.04::i1::s2",
+            "ha-NG::lit.L3.04::i1::s3"
+          ],
+          "question": "Me ya bayyana a sama bayan ruwan sama?",
+          "choices": [
+            { "label": "Bakan gizo", "emoji": "🌈" },
+            { "label": "Wata", "emoji": "🌙" },
+            { "label": "Tauraro", "emoji": "⭐" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Me ya bayyana a sama bayan ruwan sama?",
+          "audioPromptId": "ha-NG::lit.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Ƙaramin kwado ya zauna kusa da ruwa.",
+            "Ƙudan zuma ya tashi kusa da fure.",
+            "Kwado ya yi tsalle cikin ruwa."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.04::i2::s1",
+            "ha-NG::lit.L3.04::i2::s2",
+            "ha-NG::lit.L3.04::i2::s3"
+          ],
+          "question": "Wace halitta ta yi tsalle cikin ruwa?",
+          "choices": [
+            { "label": "Zaki", "emoji": "🦁" },
+            { "label": "Kwado", "emoji": "🐸" },
+            { "label": "Biri", "emoji": "🐒" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Wace halitta ta yi tsalle cikin ruwa?",
+          "audioPromptId": "ha-NG::lit.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Tsuntsu ya gina sheƙa a saman bishiya.",
+            "Ya yi amfani da ciyawa busasshiya.",
+            "Ƙwai uku suna kwance cikin sheƙar."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.04::i3::s1",
+            "ha-NG::lit.L3.04::i3::s2",
+            "ha-NG::lit.L3.04::i3::s3"
+          ],
+          "question": "Me yake cikin sheƙar tsuntsu?",
+          "choices": [
+            { "label": "Ƙwai uku", "emoji": "🥚" },
+            { "label": "Duwatsu", "emoji": "🪨" },
+            { "label": "Kuɗi", "emoji": "🪙" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Me yake cikin sheƙar tsuntsu?",
+          "audioPromptId": "ha-NG::lit.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Kunkuru yana tafiya a hankali kan hanya.",
+            "Ya ga malam-buɗe-littafi akan ganye.",
+            "Dukansu sun huta a ƙarƙashin inuwa."
+          ],
+          "audioSentenceIds": [
+            "ha-NG::lit.L3.04::i4::s1",
+            "ha-NG::lit.L3.04::i4::s2",
+            "ha-NG::lit.L3.04::i4::s3"
+          ],
+          "question": "Me kunkuru ya gani akan ganye?",
+          "choices": [
+            { "label": "Katantanwa", "emoji": "🐌" },
+            { "label": "Gizo-gizo", "emoji": "🕷️" },
+            { "label": "Malam-buɗe-littafi", "emoji": "🦋" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Me kunkuru ya gani akan ganye?",
+          "audioPromptId": "ha-NG::lit.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "numeracySkills": [
+    {
+      "id": "num.L0.01",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Gane Ɗigo 1–4 Nan Take",
+      "spotCheckPrompt": "Nuna yatsu 2, 3, ko 4 na ɗan lokaci don yaro ya faɗi adadinsu nan take.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Duba da sauri! Ɗigo nawa kake gani?",
+          "spokenText": "Ɗigo nawa kake gani?",
+          "audioPromptId": "ha-NG::num.L0.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Duba da sauri! Ɗigo nawa kake gani?",
+          "spokenText": "Ɗigo nawa kake gani?",
+          "audioPromptId": "ha-NG::num.L0.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 1,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Duba da sauri! Ɗigo nawa kake gani?",
+          "spokenText": "Ɗigo nawa kake gani?",
+          "audioPromptId": "ha-NG::num.L0.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Duba da sauri! Ɗigo nawa kake gani?",
+          "spokenText": "Ɗigo nawa kake gani?",
+          "audioPromptId": "ha-NG::num.L0.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.02",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Gane Ɗigo 2–5 Nan Take",
+      "spotCheckPrompt": "Nuna ɗigo 5 a katin don yaro ya faɗi 5 ba tare da ƙirgawa ɗaya-ɗaya ba.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 5,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Ɗigo nawa suke kan katin?",
+          "spokenText": "Ɗigo nawa suke kan katin?",
+          "audioPromptId": "ha-NG::num.L0.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [1, 3, 4, 5],
+          "visualPromptLabel": "Ɗigo nawa suke kan katin?",
+          "spokenText": "Ɗigo nawa suke kan katin?",
+          "audioPromptId": "ha-NG::num.L0.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Ɗigo nawa suke kan katin?",
+          "spokenText": "Ɗigo nawa suke kan katin?",
+          "audioPromptId": "ha-NG::num.L0.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 4, 5],
+          "visualPromptLabel": "Ɗigo nawa suke kan katin?",
+          "spokenText": "Ɗigo nawa suke kan katin?",
+          "audioPromptId": "ha-NG::num.L0.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.03",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Ƙirga Wake Cikin Kwando 1–6",
+      "spotCheckPrompt": "Bari yaro ya taɓa ya ƙirga duwatsu 6 ɗaya bayan ɗaya.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Ƙirga wake cikin kwando",
+          "spokenText": "Wake nawa ne a cikin kwando?",
+          "audioPromptId": "ha-NG::num.L0.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 5,
+          "choices": [3, 4, 5, 6],
+          "visualPromptLabel": "Ƙirga wake cikin kwando",
+          "spokenText": "Wake nawa ne a cikin kwando?",
+          "audioPromptId": "ha-NG::num.L0.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Ƙirga wake cikin kwando",
+          "spokenText": "Wake nawa ne a cikin kwando?",
+          "audioPromptId": "ha-NG::num.L0.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 6,
+          "choices": [4, 5, 6, 7],
+          "visualPromptLabel": "Ƙirga wake cikin kwando",
+          "spokenText": "Wake nawa ne a cikin kwando?",
+          "audioPromptId": "ha-NG::num.L0.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.04",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Ƙirga Mangwaro 6–10",
+      "spotCheckPrompt": "Bari yaro ya ƙirga duwatsu 8 da 10 daidai.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 7,
+          "choices": [5, 6, 7, 8],
+          "visualPromptLabel": "Ƙirga mangwaro cikin kwando",
+          "spokenText": "Mangwaro nawa ne?",
+          "audioPromptId": "ha-NG::num.L0.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 9,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Ƙirga mangwaro cikin kwando",
+          "spokenText": "Mangwaro nawa ne?",
+          "audioPromptId": "ha-NG::num.L0.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 8,
+          "choices": [6, 7, 8, 9],
+          "visualPromptLabel": "Ƙirga mangwaro cikin kwando",
+          "spokenText": "Mangwaro nawa ne?",
+          "audioPromptId": "ha-NG::num.L0.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 10,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Ƙirga mangwaro cikin kwando",
+          "spokenText": "Mangwaro nawa ne?",
+          "audioPromptId": "ha-NG::num.L0.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.01",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Kwatanta Kwana 1–5",
+      "spotCheckPrompt": "Riƙe duwatsu 3 a hannu ɗaya da 5 a ɗayan; tambayi wane hannu ya fi yawa.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 4,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Wane kwano ya FI YAWA (ko Daidai)?",
+          "spokenText": "Wane kwano ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 1,
+          "rightCount": 5,
+          "targetSide": "right",
+          "visualPromptLabel": "Wane kwano ya FI YAWA (ko Daidai)?",
+          "spokenText": "Wane kwano ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 3,
+          "rightCount": 3,
+          "targetSide": "equal",
+          "visualPromptLabel": "Wane kwano ya FI YAWA (ko Daidai)?",
+          "spokenText": "Wane kwano ya fi yawa, ko sun yi daidai?",
+          "audioPromptId": "ha-NG::num.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Wane kwano ya FI YAWA (ko Daidai)?",
+          "spokenText": "Wane kwano ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.02",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Kwatanta Kwana 5–10",
+      "spotCheckPrompt": "Tambayi yaro wanne ya fi girma: 9 ko 6, da 7 ko 10.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 9,
+          "rightCount": 6,
+          "targetSide": "left",
+          "visualPromptLabel": "Zaɓi kwanon da ya FI YAWA (ko Daidai)",
+          "spokenText": "Wane kwano ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 7,
+          "rightCount": 10,
+          "targetSide": "right",
+          "visualPromptLabel": "Zaɓi kwanon da ya FI YAWA (ko Daidai)",
+          "spokenText": "Wane kwano ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 8,
+          "rightCount": 8,
+          "targetSide": "equal",
+          "visualPromptLabel": "Zaɓi kwanon da ya FI YAWA (ko Daidai)",
+          "spokenText": "Sun yi daidai?",
+          "audioPromptId": "ha-NG::num.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 9,
+          "targetSide": "right",
+          "visualPromptLabel": "Zaɓi kwanon da ya FI YAWA (ko Daidai)",
+          "spokenText": "Wane kwano ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.03",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Kwatanta Kwandon Kasuwa 8–15",
+      "spotCheckPrompt": "Bari yaro ya kwatanta 12 da 15 ya kuma bayyana.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 11,
+          "targetSide": "left",
+          "visualPromptLabel": "Wane kwando ya fi yawa?",
+          "spokenText": "Wane kwando ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 10,
+          "rightCount": 15,
+          "targetSide": "right",
+          "visualPromptLabel": "Wane kwando ya fi yawa?",
+          "spokenText": "Wane kwando ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 12,
+          "rightCount": 12,
+          "targetSide": "equal",
+          "visualPromptLabel": "Wane kwando ya fi yawa?",
+          "spokenText": "Sun yi daidai?",
+          "audioPromptId": "ha-NG::num.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 13,
+          "rightCount": 9,
+          "targetSide": "left",
+          "visualPromptLabel": "Wane kwando ya fi yawa?",
+          "spokenText": "Wane kwando ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.04",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Kwatanta Adadi 11–20",
+      "spotCheckPrompt": "Bari yaro ya kwatanta 17 da 19, da 20 da 16.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 19,
+          "rightCount": 15,
+          "targetSide": "left",
+          "visualPromptLabel": "Wane gefe ya fi yawa (ko Daidai)?",
+          "spokenText": "Wane gefe ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 18,
+          "targetSide": "right",
+          "visualPromptLabel": "Wane gefe ya fi yawa (ko Daidai)?",
+          "spokenText": "Wane gefe ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 16,
+          "rightCount": 16,
+          "targetSide": "equal",
+          "visualPromptLabel": "Wane gefe ya fi yawa (ko Daidai)?",
+          "spokenText": "Sun yi daidai?",
+          "audioPromptId": "ha-NG::num.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 20,
+          "rightCount": 17,
+          "targetSide": "left",
+          "visualPromptLabel": "Wane gefe ya fi yawa (ko Daidai)?",
+          "spokenText": "Wane gefe ya fi yawa?",
+          "audioPromptId": "ha-NG::num.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.01",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Haɗin Biyar (5-Frame)",
+      "spotCheckPrompt": "Nuna yatsu 2, tambayi nawa ya rage don cika 5.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Cika akwatinan don su kai 5!",
+          "spokenText": "Kana da 2. Nawa ya rage ya zama 5?",
+          "audioPromptId": "ha-NG::num.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Cika akwatinan don su kai 5!",
+          "spokenText": "Kana da 4. Nawa ya rage ya zama 5?",
+          "audioPromptId": "ha-NG::num.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Cika akwatinan don su kai 5!",
+          "spokenText": "Kana da 1. Nawa ya rage ya zama 5?",
+          "audioPromptId": "ha-NG::num.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Cika akwatinan don su kai 5!",
+          "spokenText": "Kana da 3. Nawa ya rage ya zama 5?",
+          "audioPromptId": "ha-NG::num.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.02",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Duwatsu Biyar (Make 5)",
+      "spotCheckPrompt": "Ɓoye wasu cikin duwatsu 5; nuna 3 a waje ka tambayi nawa ke ɓoye.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Ƙara duwatsu su cika 5",
+          "spokenText": "3 da nawa za su zama 5?",
+          "audioPromptId": "ha-NG::num.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Ƙara duwatsu su cika 5",
+          "spokenText": "1 da nawa za su zama 5?",
+          "audioPromptId": "ha-NG::num.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Ƙara duwatsu su cika 5",
+          "spokenText": "4 da nawa za su zama 5?",
+          "audioPromptId": "ha-NG::num.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Ƙara duwatsu su cika 5",
+          "spokenText": "2 da nawa za su zama 5?",
+          "audioPromptId": "ha-NG::num.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.03",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Haɗin Goma (5, 6, 8, 9 -> 10)",
+      "spotCheckPrompt": "Tambayi yaro: 8 da nawa za su cika 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 5,
+          "missingCount": 5,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 5. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 8,
+          "missingCount": 2,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 8. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 6,
+          "missingCount": 4,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 6. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 9,
+          "missingCount": 1,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 9. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.04",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Haɗin Goma (7, 4, 3, 2 -> 10)",
+      "spotCheckPrompt": "Tambayi yaro: 7 da nawa suke zama 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 7,
+          "missingCount": 3,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 7. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 4,
+          "missingCount": 6,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 4. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 3,
+          "missingCount": 7,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 3. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 2,
+          "missingCount": 8,
+          "visualPromptLabel": "Cika akwatin goma ya kai 10!",
+          "spokenText": "Kana da 2. Nawa ya rage ya zama 10?",
+          "audioPromptId": "ha-NG::num.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.01",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Tarawa Cikin 10 (Kasuwa)",
+      "spotCheckPrompt": "Tambayi yaro 4 + 3 da baki.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 4,
+          "b": 3,
+          "answer": 7,
+          "choices": [5, 6, 7, 8],
+          "storySentences": [
+            "Amina ta sayi mangwaro 4.",
+            "Mama ta ba ta mangwaro 3 kuma.",
+            "Mangwaro nawa Amina take da shi yanzu?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.01::i1::s1",
+            "ha-NG::num.L3.01::i1::s2",
+            "ha-NG::num.L3.01::i1::s3"
+          ],
+          "visualPromptLabel": "Yi amfani da 'ya'yan itace: 4 + 3",
+          "spokenText": "4 haɗa da 3 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 5,
+          "b": 4,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Musa ya zuba lemo 5 cikin kwano.",
+            "Ya ƙara lemo 4 a ciki.",
+            "Lemo nawa ne a cikin kwano?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.01::i2::s1",
+            "ha-NG::num.L3.01::i2::s2",
+            "ha-NG::num.L3.01::i2::s3"
+          ],
+          "visualPromptLabel": "Yi amfani da 'ya'yan itace: 5 + 4",
+          "spokenText": "5 haɗa da 4 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 2,
+          "b": 6,
+          "answer": 8,
+          "choices": [6, 7, 8, 9],
+          "storySentences": [
+            "Zainab tana da ayaba 2.",
+            "Baba ya kawo ayaba 6 daga gona.",
+            "Ayaba nawa suke da shi duka?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.01::i3::s1",
+            "ha-NG::num.L3.01::i3::s2",
+            "ha-NG::num.L3.01::i3::s3"
+          ],
+          "visualPromptLabel": "Yi amfani da 'ya'yan itace: 2 + 6",
+          "spokenText": "2 haɗa da 6 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 6,
+          "b": 4,
+          "answer": 10,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Ibrahim ya ƙirga gyada 6 kan faranti.",
+            "Ƙanwarsa ta ƙara gyada 4 a kai.",
+            "Gyada nawa take kan faranti?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.01::i4::s1",
+            "ha-NG::num.L3.01::i4::s2",
+            "ha-NG::num.L3.01::i4::s3"
+          ],
+          "visualPromptLabel": "Yi amfani da gyada: 6 + 4",
+          "spokenText": "6 haɗa da 4 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.02",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Ragewa Cikin 10",
+      "spotCheckPrompt": "Tambayi yaro 9 - 4 da baki.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 8,
+          "b": 3,
+          "answer": 5,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Mama ta soya kosai 8.",
+            "Yara sun ci kosai 3.",
+            "Kosai nawa ya rage?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.02::i1::s1",
+            "ha-NG::num.L3.02::i1::s2",
+            "ha-NG::num.L3.02::i1::s3"
+          ],
+          "visualPromptLabel": "Cire 3 daga cikin 8",
+          "spokenText": "8 rage 3 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 9,
+          "b": 4,
+          "answer": 5,
+          "choices": [4, 5, 6, 7],
+          "storySentences": [
+            "Halima tana da masara 9.",
+            "Ta ba abokanta 4.",
+            "Nawa ya rage a hannunta?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.02::i2::s1",
+            "ha-NG::num.L3.02::i2::s2",
+            "ha-NG::num.L3.02::i2::s3"
+          ],
+          "visualPromptLabel": "Cire 4 daga cikin 9",
+          "spokenText": "9 rage 4 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 7,
+          "b": 5,
+          "answer": 2,
+          "choices": [1, 2, 3, 4],
+          "storySentences": [
+            "Yusuf yana riƙe da fensir 7.",
+            "Ya raba 5 wa abokan ajinsa.",
+            "Fensir nawa ya rage?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.02::i3::s1",
+            "ha-NG::num.L3.02::i3::s2",
+            "ha-NG::num.L3.02::i3::s3"
+          ],
+          "visualPromptLabel": "Cire 5 daga cikin 7",
+          "spokenText": "7 rage 5 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 10,
+          "b": 6,
+          "answer": 4,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Sadiq yana da biskit 10.",
+            "Ya ci 6 lokacin hutu.",
+            "Biskit nawa ya rage?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.02::i4::s1",
+            "ha-NG::num.L3.02::i4::s2",
+            "ha-NG::num.L3.02::i4::s3"
+          ],
+          "visualPromptLabel": "Cire 6 daga cikin 10",
+          "spokenText": "10 rage 6 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.03",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Tarawa Har Zuwa 20",
+      "spotCheckPrompt": "Tambayi yaro 8 + 5 da 9 + 6.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 8,
+          "b": 5,
+          "answer": 13,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Bello yana da tsabar kuɗi 8.",
+            "Babansa ya ƙara masa 5.",
+            "Tsabar kuɗi nawa Bello yake da su yanzu?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.03::i1::s1",
+            "ha-NG::num.L3.03::i1::s2",
+            "ha-NG::num.L3.03::i1::s3"
+          ],
+          "visualPromptLabel": "Cika 10 tukuna, sannan ka warware 8 + 5",
+          "spokenText": "8 haɗa da 5 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 9,
+          "b": 6,
+          "answer": 15,
+          "choices": [13, 14, 15, 16],
+          "storySentences": [
+            "Amina ta tattara duwatsu 9.",
+            "Lawal ya ba ta duwatsu 6 kuma.",
+            "Duwatsu nawa suke da su duka?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.03::i2::s1",
+            "ha-NG::num.L3.03::i2::s2",
+            "ha-NG::num.L3.03::i2::s3"
+          ],
+          "visualPromptLabel": "Cika 10 tukuna, sannan ka warware 9 + 6",
+          "spokenText": "9 haɗa da 6 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 11,
+          "b": 7,
+          "answer": 18,
+          "choices": [16, 17, 18, 19],
+          "storySentences": [
+            "Yara 11 suna cikin motar makaranta.",
+            "Sauran yara 7 sun shiga motar a tasha.",
+            "Yara nawa ne a cikin motar yanzu?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.03::i3::s1",
+            "ha-NG::num.L3.03::i3::s2",
+            "ha-NG::num.L3.03::i3::s3"
+          ],
+          "visualPromptLabel": "Haɗa 11 da 7",
+          "spokenText": "11 haɗa da 7 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 12,
+          "b": 8,
+          "answer": 20,
+          "choices": [17, 18, 19, 20],
+          "storySentences": [
+            "Musa ya jera kujeru 12 a layin gaba.",
+            "Ibrahim ya kawo kujeru 8.",
+            "Kujeru nawa ne gaba ɗaya?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.03::i4::s1",
+            "ha-NG::num.L3.03::i4::s2",
+            "ha-NG::num.L3.03::i4::s3"
+          ],
+          "visualPromptLabel": "Haɗa 12 da 8",
+          "spokenText": "12 haɗa da 8 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.04",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Ragewa Cikin 20",
+      "spotCheckPrompt": "Tambayi yaro 14 - 5 da 18 - 6.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 14,
+          "b": 5,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Mama ta kawo lemo 14 kasuwa.",
+            "Masu saye sun sayi lemo 5.",
+            "Lemo nawa ya rage a kan tire?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.04::i1::s1",
+            "ha-NG::num.L3.04::i1::s2",
+            "ha-NG::num.L3.04::i1::s3"
+          ],
+          "visualPromptLabel": "Cire 5 daga 14",
+          "spokenText": "14 rage 5 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 16,
+          "b": 7,
+          "answer": 9,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Akwai alli 16 a cikin akwati.",
+            "Malam ya yi amfani da alli 7 da safe.",
+            "Alli nawa ya rage?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.04::i2::s1",
+            "ha-NG::num.L3.04::i2::s2",
+            "ha-NG::num.L3.04::i2::s3"
+          ],
+          "visualPromptLabel": "Cire 7 daga 16",
+          "spokenText": "16 rage 7 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 18,
+          "b": 6,
+          "answer": 12,
+          "choices": [10, 11, 12, 13],
+          "storySentences": [
+            "Zainab ta ƙirga kwalabe 18 a shago.",
+            "Ta cire kwalabe 6 cikin kwando.",
+            "Kwalabe nawa suka rage?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.04::i3::s1",
+            "ha-NG::num.L3.04::i3::s2",
+            "ha-NG::num.L3.04::i3::s3"
+          ],
+          "visualPromptLabel": "Cire 6 daga 18",
+          "spokenText": "18 rage 6 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 20,
+          "b": 8,
+          "answer": 12,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Manomi ya cire masara 20 daga gona.",
+            "Ya gasa guda 8 wa iyalinsa.",
+            "Masara nawa ta rage?"
+          ],
+          "audioSentenceIds": [
+            "ha-NG::num.L3.04::i4::s1",
+            "ha-NG::num.L3.04::i4::s2",
+            "ha-NG::num.L3.04::i4::s3"
+          ],
+          "visualPromptLabel": "Cire 8 daga 20",
+          "spokenText": "20 rage 8 nawa ne?",
+          "audioPromptId": "ha-NG::num.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "tarlLessons": [
+    {
+      "id": "tarl.lit.L0",
+      "domain": "literacy",
+      "group": "level_0_foundations",
+      "title": "Rana 1: Wasulan Hausa da Sautin Haruffa",
+      "durationMinutes": 5,
+      "objective": "Yara su ji, su faɗi, su kuma gane wasulan a, e, i, o, u da baƙaƙen farko.",
+      "materials": ["Katin haruffa (a, e, i, o, u, b, d, g, k)", "Allo da alli"],
+      "scriptSteps": [
+        "1 min (Ni): Faɗi sautin 'a', 'e', 'i', 'o', 'u' a fili yayin nuna katunan.",
+        "2 min (Mu): Nuna haruffa ba tare da jeri ba; rukuni su faɗi sautin tare.",
+        "2 min (Ku): Biyu-biyu su taɓa haruffa biyu a kan kati su faɗa wa abokinsu."
+      ],
+      "checkQuestion": "Nuna haruffa 2 shiru, ka kira yara 3 su faɗi sautinsu ɗaya-ɗaya."
+    },
+    {
+      "id": "tarl.lit.L1",
+      "domain": "literacy",
+      "group": "level_1_builders",
+      "title": "Haɗa Gaɓoɓin Kalma: ba, da, ga, ka & gida, ruwa",
+      "durationMinutes": 5,
+      "objective": "Yara su haɗa baƙi da wasali don karanta gaɓoɓi da kalmomi masu sauƙi.",
+      "materials": ["Katunan gaɓoɓi (ba, da, gi, ru, wa)"],
+      "scriptSteps": [
+        "1 min (Ni): Ja yatsa ƙarƙashin 'g' + 'i' -> 'gi', 'd' + 'a' -> 'da', sannan 'gida'.",
+        "2 min (Mu): Canja baƙin farko ('ba, da, ka, ma') tare da rukunin.",
+        "2 min (Ku): Kowane yaro ya rubuta 'gida' ko 'ruwa' a allon sa ya karanta wa abokinsa."
+      ],
+      "checkQuestion": "Rubuta 'ruwa' da 'yaro' a allo; bari yara 3 su haɗa su karanta."
+    },
+    {
+      "id": "tarl.lit.L2",
+      "domain": "literacy",
+      "group": "level_2_readers_solvers",
+      "title": "Karatun Gajeren Labari da Fahimta (Musa da Littafi)",
+      "durationMinutes": 5,
+      "objective": "Yara su karanta jimloli 3 cikin natsuwa su kuma amsa tambaya guda.",
+      "materials": ["Katin gajeren labari na Hausa"],
+      "scriptSteps": [
+        "1 min (Misali): Karanta labarin Musa da murya mai daɗi.",
+        "2 min (Karatu Biyu-Biyu): Abokai biyu su karanta jimla ɗaya bayan ɗaya da yatsa.",
+        "2 min (Tambaya): Tambayi 'Me Musa yake da shi?' su nuna amsar a cikin rubutun."
+      ],
+      "checkQuestion": "Bari yaro ɗaya ya ba da labarin a taƙaice da bakinsa."
+    },
+    {
+      "id": "tarl.num.L0",
+      "domain": "numeracy",
+      "group": "level_0_foundations",
+      "title": "Ƙirga Yatsu da Duwatsu (1–10)",
+      "durationMinutes": 5,
+      "objective": "Yara su gane 1–5 nan take su kuma ƙirga duwatsu 1–10 daidai.",
+      "materials": ["Duwatsu ko murfin kwalba 10 ga kowane abokai biyu"],
+      "scriptSteps": [
+        "1 min: Nuna yatsu 3 na sakan biyu; yara su nuna irin yawan.",
+        "2 min: Sanya duwatsu 6 da 10 a layi a ƙirga ɗaya bayan ɗaya.",
+        "2 min: Kira lamba 1–10; yara su tara adadin daidai."
+      ],
+      "checkQuestion": "Watsa duwatsu 7 a tebur ka sa yara biyu su ƙirga ba tare da kuskure ba."
+    },
+    {
+      "id": "tarl.num.L1",
+      "domain": "numeracy",
+      "group": "level_1_builders",
+      "title": "Akwatin Goma (Make 10) da Kwatanta Yawa",
+      "durationMinutes": 5,
+      "objective": "Yara su kwatanta adadi biyu su kuma gano ragowar da za ta cika 10.",
+      "materials": ["Zanen akwatin goma a allo", "Murfin kwalba 10"],
+      "scriptSteps": [
+        "1 min: Nuna murfi 9 da 6; tambayi wane tarin ya fi yawa.",
+        "2 min: Sa murfi 7 cikin akwatin goma; yara su faɗi gurbi nawa suka rage (3).",
+        "2 min: Abokai su gwada juna da 4, 6, da 8."
+      ],
+      "checkQuestion": "Ɗaga yatsu 6 ka tambayi rukuni yawan da zai cika 10."
+    },
+    {
+      "id": "tarl.num.L2",
+      "domain": "numeracy",
+      "group": "level_2_readers_solvers",
+      "title": "Lissafin Kasuwa Cikin 20",
+      "durationMinutes": 5,
+      "objective": "Yara su warware tarawa da ragewa har 20 ta hanyar cika goma.",
+      "materials": ["Duwatsu 20", "Layin lambobi 0–20 a allo"],
+      "scriptSteps": [
+        "1 min: Labari: 'Bello yana da 8, ya ƙara 5.' Nuna 8 + 2 = 10, + 3 = 13.",
+        "2 min: Biyu-biyu su warware 9 + 6 da 14 - 5 da duwatsu.",
+        "2 min: Kowane yaro ya ƙirƙiri gajeren labarin kasuwa na 7 + 4."
+      ],
+      "checkQuestion": "Bari yara 3 su warware 16 - 7 a fili su faɗi yadda suka yi."
+    }
+  ],
+  "egraGrid": {
+    "letterSounds": [
+      "a", "e", "i", "o", "u",
+      "b", "d", "g", "k", "m",
+      "n", "r", "s", "t", "w",
+      "y", "f", "h", "l", "z"
+    ],
+    "familiarWords": [
+      "gida", "ruwa", "yaro", "mama", "baba",
+      "littafi", "rana", "kifi", "keke", "akuya"
+    ],
+    "storySentences": [
+      "Musa yana da sabon littafi a gida.",
+      "Mama ta kawo mangwaro shida daga kasuwa.",
+      "Musa da Amina sun ci mangwaro tare."
+    ],
+    "comprehensionQuestions": [
+      {
+        "question": "Me Musa yake da shi a gida?",
+        "expectedAnswer": "Sabon littafi (littafi)"
+      },
+      {
+        "question": "Me Mama ta kawo daga kasuwa?",
+        "expectedAnswer": "Mangwaro shida (mangwaro)"
+      },
+      {
+        "question": "Su wa suka ci mangwaro tare?",
+        "expectedAnswer": "Musa da Amina"
+      }
+    ]
+  },
+  "egmaGrid": {
+    "numbers": [2, 5, 1, 8, 4, 10, 7, 12, 9, 15, 11, 14, 18, 16, 20],
+    "quantityPairs": [
+      { "left": 4, "right": 7, "answer": "right" },
+      { "left": 9, "right": 5, "answer": "left" },
+      { "left": 6, "right": 6, "answer": "equal" },
+      { "left": 13, "right": 10, "answer": "left" },
+      { "left": 11, "right": 16, "answer": "right" },
+      { "left": 19, "right": 14, "answer": "left" }
+    ],
+    "operations": [
+      { "a": 2, "operator": "+", "b": 3, "answer": 5, "prompt": "2 + 3 = ?" },
+      { "a": 4, "operator": "+", "b": 5, "answer": 9, "prompt": "4 + 5 = ?" },
+      { "a": 6, "operator": "-", "b": 2, "answer": 4, "prompt": "6 - 2 = ?" },
+      { "a": 8, "operator": "-", "b": 3, "answer": 5, "prompt": "8 - 3 = ?" },
+      { "a": 5, "operator": "+", "b": 5, "answer": 10, "prompt": "5 + 5 = ?" },
+      { "a": 7, "operator": "+", "b": 4, "answer": 11, "prompt": "7 + 4 = ?" },
+      { "a": 10, "operator": "-", "b": 6, "answer": 4, "prompt": "10 - 6 = ?" },
+      { "a": 9, "operator": "+", "b": 6, "answer": 15, "prompt": "9 + 6 = ?" },
+      { "a": 14, "operator": "-", "b": 5, "answer": 9, "prompt": "14 - 5 = ?" },
+      { "a": 12, "operator": "+", "b": 8, "answer": 20, "prompt": "12 + 8 = ?" }
+    ]
+  }
+}

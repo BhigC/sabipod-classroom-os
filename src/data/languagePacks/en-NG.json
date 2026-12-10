@@ -1,0 +1,2140 @@
+{
+  "code": "en-NG",
+  "name": "English (Nigeria)",
+  "regionLabel": "Nigeria — Grade 1 Pilot",
+  "reviewStatus": "pilot_primary",
+  "literacySkills": [
+    {
+      "id": "lit.L0.01",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Letter Sounds: s, a, t, p",
+      "spotCheckPrompt": "Point to each letter (s, a, t, p) on the stimulus card and ask the child to say its sound.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "s",
+          "choices": ["s", "a", "t", "p"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "ssss",
+          "audioPromptId": "en-NG::lit.L0.01::i1",
+          "phonemeCue": "Long quiet hiss like wind through tall grass"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "a",
+          "choices": ["m", "a", "t", "n"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "ah",
+          "audioPromptId": "en-NG::lit.L0.01::i2",
+          "phonemeCue": "Wide open jaw sound when yawning"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "t",
+          "choices": ["s", "p", "t", "i"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "tuh",
+          "audioPromptId": "en-NG::lit.L0.01::i3",
+          "phonemeCue": "Short crisp tongue tap behind your top teeth"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "p",
+          "choices": ["p", "a", "s", "d"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "puh",
+          "audioPromptId": "en-NG::lit.L0.01::i4",
+          "phonemeCue": "Soft puff of air from closed lips"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.02",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Letter Sounds: i, n, m, d",
+      "spotCheckPrompt": "Ask the child to read the sounds i, n, m, d aloud without guessing.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "i",
+          "choices": ["i", "n", "m", "t"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "ih",
+          "audioPromptId": "en-NG::lit.L0.02::i1",
+          "phonemeCue": "Short bright smile sound with relaxed lips"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "n",
+          "choices": ["m", "n", "d", "s"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "nnn",
+          "audioPromptId": "en-NG::lit.L0.02::i2",
+          "phonemeCue": "Gentle nose hum with tongue behind top teeth"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "m",
+          "choices": ["d", "n", "m", "p"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "mmm",
+          "audioPromptId": "en-NG::lit.L0.02::i3",
+          "phonemeCue": "Warm closed-lip hum like tasting sweet mango"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "d",
+          "choices": ["d", "b", "m", "i"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "duh",
+          "audioPromptId": "en-NG::lit.L0.02::i4",
+          "phonemeCue": "Voiced tongue drum tap on the roof of your mouth"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.03",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Letter Sounds: g, o, c, k",
+      "spotCheckPrompt": "Ask the child to point and sound out g, o, c, k.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "g",
+          "choices": ["g", "o", "c", "d"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "guh",
+          "audioPromptId": "en-NG::lit.L0.03::i1",
+          "phonemeCue": "Deep throat bounce like frog croak"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "o",
+          "choices": ["o", "a", "g", "u"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "oh",
+          "audioPromptId": "en-NG::lit.L0.03::i2",
+          "phonemeCue": "Round open mouth surprise sound"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "c",
+          "choices": ["c", "s", "g", "t"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "kuh",
+          "audioPromptId": "en-NG::lit.L0.03::i3",
+          "phonemeCue": "Quick quiet click from the back of your throat"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "k",
+          "choices": ["k", "r", "o", "m"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "kuh",
+          "audioPromptId": "en-NG::lit.L0.03::i4",
+          "phonemeCue": "Crisp tall-letter click from the back of your tongue"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.04",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Letter Sounds: e, u, r, b",
+      "spotCheckPrompt": "Ask the child to sound out e, u, r, b clearly.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "e",
+          "choices": ["e", "i", "u", "o"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "eh",
+          "audioPromptId": "en-NG::lit.L0.04::i1",
+          "phonemeCue": "Short relaxed smile sound with jaw slightly open"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "u",
+          "choices": ["u", "n", "e", "r"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "uh",
+          "audioPromptId": "en-NG::lit.L0.04::i2",
+          "phonemeCue": "Gentle tummy sound with relaxed open throat"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "r",
+          "choices": ["r", "b", "n", "k"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "rrr",
+          "audioPromptId": "en-NG::lit.L0.04::i3",
+          "phonemeCue": "Soft lion rumble with lifted tongue tip"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "b",
+          "choices": ["b", "d", "p", "u"],
+          "visualPromptLabel": "Listen carefully and pick the matching letter sound",
+          "spokenText": "buh",
+          "audioPromptId": "en-NG::lit.L0.04::i4",
+          "phonemeCue": "Strong voiced lip bounce"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.01",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "VC Blends: at, an, in, it",
+      "spotCheckPrompt": "Ask the child to blend and read: at, an, in, it.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "at",
+          "tiles": ["a", "t", "s", "p", "i"],
+          "targetTiles": ["a", "t"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "at",
+          "audioPromptId": "en-NG::lit.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "an",
+          "tiles": ["a", "n", "t", "m", "o"],
+          "targetTiles": ["a", "n"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "an",
+          "audioPromptId": "en-NG::lit.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "in",
+          "tiles": ["i", "n", "a", "s", "d"],
+          "targetTiles": ["i", "n"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "in",
+          "audioPromptId": "en-NG::lit.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "it",
+          "tiles": ["i", "t", "p", "n", "e"],
+          "targetTiles": ["i", "t"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "it",
+          "audioPromptId": "en-NG::lit.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.02",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "CV Blends: ba, bi, ma, mo",
+      "spotCheckPrompt": "Ask the child to blend and read aloud: ba, bi, ma, mo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ba",
+          "tiles": ["b", "m", "a", "o", "t"],
+          "targetTiles": ["b", "a"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "ba",
+          "audioPromptId": "en-NG::lit.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "bi",
+          "tiles": ["b", "i", "a", "n", "s"],
+          "targetTiles": ["b", "i"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "bi",
+          "audioPromptId": "en-NG::lit.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ma",
+          "tiles": ["m", "a", "b", "i", "p"],
+          "targetTiles": ["m", "a"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "ma",
+          "audioPromptId": "en-NG::lit.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "mo",
+          "tiles": ["m", "o", "a", "t", "d"],
+          "targetTiles": ["m", "o"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "mo",
+          "audioPromptId": "en-NG::lit.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.03",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "CV Blends: sa, si, ta, ti",
+      "spotCheckPrompt": "Ask the child to read aloud: sa, si, ta, ti.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "sa",
+          "tiles": ["s", "a", "t", "i", "n"],
+          "targetTiles": ["s", "a"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "sa",
+          "audioPromptId": "en-NG::lit.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "si",
+          "tiles": ["s", "i", "a", "p", "m"],
+          "targetTiles": ["s", "i"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "si",
+          "audioPromptId": "en-NG::lit.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ta",
+          "tiles": ["t", "a", "s", "o", "k"],
+          "targetTiles": ["t", "a"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "ta",
+          "audioPromptId": "en-NG::lit.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "ti",
+          "tiles": ["t", "i", "a", "n", "b"],
+          "targetTiles": ["t", "i"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "ti",
+          "audioPromptId": "en-NG::lit.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.04",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "CV Blends: pa, pi, na, no",
+      "spotCheckPrompt": "Ask the child to sound and blend: pa, pi, na, no.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "pa",
+          "tiles": ["p", "a", "n", "i", "t"],
+          "targetTiles": ["p", "a"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "pa",
+          "audioPromptId": "en-NG::lit.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "pi",
+          "tiles": ["p", "i", "a", "s", "o"],
+          "targetTiles": ["p", "i"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "pi",
+          "audioPromptId": "en-NG::lit.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "na",
+          "tiles": ["n", "a", "m", "o", "p"],
+          "targetTiles": ["n", "a"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "na",
+          "audioPromptId": "en-NG::lit.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "no",
+          "tiles": ["n", "o", "a", "t", "b"],
+          "targetTiles": ["n", "o"],
+          "visualPromptLabel": "Listen carefully and join two sound cards",
+          "spokenText": "no",
+          "audioPromptId": "en-NG::lit.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.01",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Short-a Words: sat, pat, mat, tap",
+      "spotCheckPrompt": "Ask the child to sound out and read: sat, pat, mat, tap.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "sat",
+          "tiles": ["s", "a", "t", "p", "n"],
+          "targetTiles": ["s", "a", "t"],
+          "pictureEmoji": "🪑",
+          "visualPromptLabel": "Build the word for sitting down",
+          "spokenText": "sat",
+          "audioPromptId": "en-NG::lit.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "pat",
+          "tiles": ["p", "a", "t", "s", "m"],
+          "targetTiles": ["p", "a", "t"],
+          "pictureEmoji": "👋",
+          "visualPromptLabel": "Build the word for a gentle tap on the shoulder",
+          "spokenText": "pat",
+          "audioPromptId": "en-NG::lit.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "mat",
+          "tiles": ["m", "a", "t", "p", "i"],
+          "targetTiles": ["m", "a", "t"],
+          "pictureEmoji": "🧶",
+          "visualPromptLabel": "Listen and build the word for what we sit on",
+          "spokenText": "mat",
+          "audioPromptId": "en-NG::lit.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "tap",
+          "tiles": ["t", "a", "p", "s", "n"],
+          "targetTiles": ["t", "a", "p"],
+          "pictureEmoji": "🚰",
+          "visualPromptLabel": "Listen and build the word where clean water flows",
+          "spokenText": "tap",
+          "audioPromptId": "en-NG::lit.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.02",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Short-i Words: sit, pin, tin, bin",
+      "spotCheckPrompt": "Ask the child to decode aloud: sit, pin, tin, bin.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "sit",
+          "tiles": ["s", "i", "t", "p", "a"],
+          "targetTiles": ["s", "i", "t"],
+          "pictureEmoji": "💺",
+          "visualPromptLabel": "Build the word for taking a seat",
+          "spokenText": "sit",
+          "audioPromptId": "en-NG::lit.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "pin",
+          "tiles": ["p", "i", "n", "t", "m"],
+          "targetTiles": ["p", "i", "n"],
+          "pictureEmoji": "📌",
+          "visualPromptLabel": "Listen and build the word for a tiny sharp fastener",
+          "spokenText": "pin",
+          "audioPromptId": "en-NG::lit.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "tin",
+          "tiles": ["t", "i", "n", "s", "b"],
+          "targetTiles": ["t", "i", "n"],
+          "pictureEmoji": "🥫",
+          "visualPromptLabel": "Listen and build the word for a metal food can",
+          "spokenText": "tin",
+          "audioPromptId": "en-NG::lit.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "bin",
+          "tiles": ["b", "i", "n", "p", "d"],
+          "targetTiles": ["b", "i", "n"],
+          "pictureEmoji": "🗑️",
+          "visualPromptLabel": "Listen and build the word for where trash goes",
+          "spokenText": "bin",
+          "audioPromptId": "en-NG::lit.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.03",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Short-o & Short-e Words: pot, dog, pen, bed",
+      "spotCheckPrompt": "Ask the child to read: pot, dog, pen, bed.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "pot",
+          "tiles": ["p", "o", "t", "d", "n"],
+          "targetTiles": ["p", "o", "t"],
+          "pictureEmoji": "🍲",
+          "visualPromptLabel": "Listen and build the word for cooking stew",
+          "spokenText": "pot",
+          "audioPromptId": "en-NG::lit.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "dog",
+          "tiles": ["d", "o", "g", "p", "b"],
+          "targetTiles": ["d", "o", "g"],
+          "pictureEmoji": "🐕",
+          "visualPromptLabel": "Listen and build the word for the barking pet",
+          "spokenText": "dog",
+          "audioPromptId": "en-NG::lit.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "pen",
+          "tiles": ["p", "e", "n", "t", "g"],
+          "targetTiles": ["p", "e", "n"],
+          "pictureEmoji": "🖊️",
+          "visualPromptLabel": "Listen and build the word used with ink to write",
+          "spokenText": "pen",
+          "audioPromptId": "en-NG::lit.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "bed",
+          "tiles": ["b", "e", "d", "m", "o"],
+          "targetTiles": ["b", "e", "d"],
+          "pictureEmoji": "🛏️",
+          "visualPromptLabel": "Listen and build the word where you sleep at night",
+          "spokenText": "bed",
+          "audioPromptId": "en-NG::lit.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.04",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Short-u Words: sun, cup, mug, bus",
+      "spotCheckPrompt": "Ask the child to decode aloud: sun, cup, mug, bus.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "sun",
+          "tiles": ["s", "u", "n", "c", "p"],
+          "targetTiles": ["s", "u", "n"],
+          "pictureEmoji": "☀️",
+          "visualPromptLabel": "Listen and build the word for the bright daytime star",
+          "spokenText": "sun",
+          "audioPromptId": "en-NG::lit.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "cup",
+          "tiles": ["c", "u", "p", "b", "m"],
+          "targetTiles": ["c", "u", "p"],
+          "pictureEmoji": "🥤",
+          "visualPromptLabel": "Listen and build the word used for drinking water",
+          "spokenText": "cup",
+          "audioPromptId": "en-NG::lit.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "mug",
+          "tiles": ["m", "u", "g", "s", "t"],
+          "targetTiles": ["m", "u", "g"],
+          "pictureEmoji": "☕",
+          "visualPromptLabel": "Listen and build the word for a warm drink handle-jar",
+          "spokenText": "mug",
+          "audioPromptId": "en-NG::lit.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "bus",
+          "tiles": ["b", "u", "s", "c", "n"],
+          "targetTiles": ["b", "u", "s"],
+          "pictureEmoji": "🚌",
+          "visualPromptLabel": "Listen and build the word for the big yellow ride",
+          "spokenText": "bus",
+          "audioPromptId": "en-NG::lit.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.01",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Home & Morning Micro-Stories",
+      "spotCheckPrompt": "Have the child read the 3-sentence story aloud and answer one question.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Ada has a red mat.",
+            "She sat on the mat to sip water.",
+            "Her small dog sat beside her."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.01::i1::s1",
+            "en-NG::lit.L3.01::i1::s2",
+            "en-NG::lit.L3.01::i1::s3"
+          ],
+          "question": "Who sat beside Ada on the mat?",
+          "choices": [
+            { "label": "A small dog", "emoji": "🐕" },
+            { "label": "A big goat", "emoji": "🐐" },
+            { "label": "A green frog", "emoji": "🐸" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Who sat beside Ada on the mat?",
+          "audioPromptId": "en-NG::lit.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Musa put hot beans in a pot.",
+            "He gave a cup of beans to his sister.",
+            "They ate together before school."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.01::i2::s1",
+            "en-NG::lit.L3.01::i2::s2",
+            "en-NG::lit.L3.01::i2::s3"
+          ],
+          "question": "What did Musa cook in the pot?",
+          "choices": [
+            { "label": "Mangoes", "emoji": "🥭" },
+            { "label": "Hot beans", "emoji": "🍲" },
+            { "label": "Fish soup", "emoji": "🐟" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "What did Musa cook in the pot?",
+          "audioPromptId": "en-NG::lit.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Kemi washed her blue mug.",
+            "She set it neatly on the wooden tray.",
+            "Mama smiled and hugged Kemi."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.01::i3::s1",
+            "en-NG::lit.L3.01::i3::s2",
+            "en-NG::lit.L3.01::i3::s3"
+          ],
+          "question": "What did Kemi wash?",
+          "choices": [
+            { "label": "A blue mug", "emoji": "☕" },
+            { "label": "A yellow bus", "emoji": "🚌" },
+            { "label": "A red cap", "emoji": "🧢" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "What did Kemi wash?",
+          "audioPromptId": "en-NG::lit.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "The morning sun shone on the yard.",
+            "Tunde swept the sand with a broom.",
+            "Then he ran to meet his friends."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.01::i4::s1",
+            "en-NG::lit.L3.01::i4::s2",
+            "en-NG::lit.L3.01::i4::s3"
+          ],
+          "question": "What did Tunde use to sweep the yard?",
+          "choices": [
+            { "label": "A broom", "emoji": "🧹" },
+            { "label": "A pen", "emoji": "🖊️" },
+            { "label": "A spoon", "emoji": "🥄" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "What did Tunde use to sweep the yard?",
+          "audioPromptId": "en-NG::lit.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.02",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Market & Farm Micro-Stories",
+      "spotCheckPrompt": "Ask the child to read one market story aloud and explain what happened.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Mama carried yams in a big basket.",
+            "At the market, she sold three sweet yams.",
+            "She bought fresh oranges for home."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.02::i1::s1",
+            "en-NG::lit.L3.02::i1::s2",
+            "en-NG::lit.L3.02::i1::s3"
+          ],
+          "question": "What fruit did Mama buy for home?",
+          "choices": [
+            { "label": "Bananas", "emoji": "🍌" },
+            { "label": "Oranges", "emoji": "🍊" },
+            { "label": "Apples", "emoji": "🍎" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "What fruit did Mama buy for home?",
+          "audioPromptId": "en-NG::lit.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Baba has a brown goat on his farm.",
+            "The goat likes to chew green leaves.",
+            "Baba gives the goat cool water in a pan."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.02::i2::s1",
+            "en-NG::lit.L3.02::i2::s2",
+            "en-NG::lit.L3.02::i2::s3"
+          ],
+          "question": "What animal lives on Baba's farm?",
+          "choices": [
+            { "label": "A brown goat", "emoji": "🐐" },
+            { "label": "A yellow duck", "emoji": "🦆" },
+            { "label": "A grey elephant", "emoji": "🐘" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "What animal lives on Baba's farm?",
+          "audioPromptId": "en-NG::lit.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Zainab picked four ripe mangoes.",
+            "She put them in a clean tin.",
+            "She shared two mangoes with her friend."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.02::i3::s1",
+            "en-NG::lit.L3.02::i3::s2",
+            "en-NG::lit.L3.02::i3::s3"
+          ],
+          "question": "What did Zainab pick and share?",
+          "choices": [
+            { "label": "Tomatoes", "emoji": "🍅" },
+            { "label": "Carrots", "emoji": "🥕" },
+            { "label": "Mangoes", "emoji": "🥭" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "What did Zainab pick and share?",
+          "audioPromptId": "en-NG::lit.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Chidi walked to the river with his uncle.",
+            "They saw silver fish swimming fast.",
+            "Uncle caught one big fish for dinner."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.02::i4::s1",
+            "en-NG::lit.L3.02::i4::s2",
+            "en-NG::lit.L3.02::i4::s3"
+          ],
+          "question": "What did Uncle catch in the river?",
+          "choices": [
+            { "label": "A big fish", "emoji": "🐟" },
+            { "label": "A small crab", "emoji": "🦀" },
+            { "label": "A turtle", "emoji": "🐢" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "What did Uncle catch in the river?",
+          "audioPromptId": "en-NG::lit.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.03",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Classroom & Friends Micro-Stories",
+      "spotCheckPrompt": "Ask the child to read a classroom story aloud smoothly.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Bola lost her pen under the desk.",
+            "Her friend Ibrahim helped look for it.",
+            "They found the pen inside a book."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.03::i1::s1",
+            "en-NG::lit.L3.03::i1::s2",
+            "en-NG::lit.L3.03::i1::s3"
+          ],
+          "question": "Where did they find Bola's pen?",
+          "choices": [
+            { "label": "Inside a book", "emoji": "📖" },
+            { "label": "On a bus", "emoji": "🚌" },
+            { "label": "In a pot", "emoji": "🍲" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Where did they find Bola's pen?",
+          "audioPromptId": "en-NG::lit.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Ngozi rang the bright brass bell.",
+            "Every child lined up quietly outside.",
+            "Then the whole class sang a happy song."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.03::i2::s1",
+            "en-NG::lit.L3.03::i2::s2",
+            "en-NG::lit.L3.03::i2::s3"
+          ],
+          "question": "What did Ngozi ring?",
+          "choices": [
+            { "label": "A drum", "emoji": "🥁" },
+            { "label": "A brass bell", "emoji": "🔔" },
+            { "label": "A horn", "emoji": "📯" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "What did Ngozi ring?",
+          "audioPromptId": "en-NG::lit.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Sadiq beat a talking drum at break time.",
+            "Four friends clapped to the steady beat.",
+            "Everyone smiled when the rhythm stopped."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.03::i3::s1",
+            "en-NG::lit.L3.03::i3::s2",
+            "en-NG::lit.L3.03::i3::s3"
+          ],
+          "question": "What did Sadiq play at break time?",
+          "choices": [
+            { "label": "A talking drum", "emoji": "🥁" },
+            { "label": "A flute", "emoji": "🪈" },
+            { "label": "A guitar", "emoji": "🎸" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "What did Sadiq play at break time?",
+          "audioPromptId": "en-NG::lit.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Teacher drew ten bright stars on the board.",
+            "The children counted each star together.",
+            "Then they wrote the numbers on slates."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.03::i4::s1",
+            "en-NG::lit.L3.03::i4::s2",
+            "en-NG::lit.L3.03::i4::s3"
+          ],
+          "question": "What did the teacher draw on the board?",
+          "choices": [
+            { "label": "Houses", "emoji": "🏠" },
+            { "label": "Trees", "emoji": "🌳" },
+            { "label": "Stars", "emoji": "⭐" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "What did the teacher draw on the board?",
+          "audioPromptId": "en-NG::lit.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.04",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Rain, River & Nature Micro-Stories",
+      "spotCheckPrompt": "Ask the child to read the nature story aloud and answer the question.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Cool rain tapped on the tin roof.",
+            "Green leaves danced outside the window.",
+            "Soon a bright rainbow curved in the sky."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.04::i1::s1",
+            "en-NG::lit.L3.04::i1::s2",
+            "en-NG::lit.L3.04::i1::s3"
+          ],
+          "question": "What appeared in the sky after the rain?",
+          "choices": [
+            { "label": "A bright rainbow", "emoji": "🌈" },
+            { "label": "Snow", "emoji": "❄️" },
+            { "label": "A rocket", "emoji": "🚀" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "What appeared in the sky after the rain?",
+          "audioPromptId": "en-NG::lit.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "A little green frog sat by the pond.",
+            "A buzzing bee flew past a pink flower.",
+            "The frog blinked and hopped into the water."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.04::i2::s1",
+            "en-NG::lit.L3.04::i2::s2",
+            "en-NG::lit.L3.04::i2::s3"
+          ],
+          "question": "Which animal hopped into the pond?",
+          "choices": [
+            { "label": "A lion", "emoji": "🦁" },
+            { "label": "A green frog", "emoji": "🐸" },
+            { "label": "A monkey", "emoji": "🐒" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Which animal hopped into the pond?",
+          "audioPromptId": "en-NG::lit.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "A blue sunbird built a nest high up.",
+            "It used soft dry grass and tiny twigs.",
+            "Three speckled eggs rested safely inside."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.04::i3::s1",
+            "en-NG::lit.L3.04::i3::s2",
+            "en-NG::lit.L3.04::i3::s3"
+          ],
+          "question": "What was inside the sunbird's nest?",
+          "choices": [
+            { "label": "Three eggs", "emoji": "🥚" },
+            { "label": "Coins", "emoji": "🪙" },
+            { "label": "Pebbles", "emoji": "🪨" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "What was inside the sunbird's nest?",
+          "audioPromptId": "en-NG::lit.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Slow turtle walked across the warm path.",
+            "It saw a yellow butterfly on a leaf.",
+            "Both rested calmly in the afternoon shade."
+          ],
+          "audioSentenceIds": [
+            "en-NG::lit.L3.04::i4::s1",
+            "en-NG::lit.L3.04::i4::s2",
+            "en-NG::lit.L3.04::i4::s3"
+          ],
+          "question": "What rested on the leaf?",
+          "choices": [
+            { "label": "A snail", "emoji": "🐌" },
+            { "label": "A spider", "emoji": "🕷️" },
+            { "label": "A butterfly", "emoji": "🦋" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "What rested on the leaf?",
+          "audioPromptId": "en-NG::lit.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "numeracySkills": [
+    {
+      "id": "num.L0.01",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Subitize Dots 1–4",
+      "spotCheckPrompt": "Flash 2, 3, and 4 fingers briefly and ask the child to name the quantity without counting one by one.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Look fast! How many dots do you see?",
+          "spokenText": "How many dots do you see?",
+          "audioPromptId": "en-NG::num.L0.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Look fast! How many dots do you see?",
+          "spokenText": "How many dots do you see?",
+          "audioPromptId": "en-NG::num.L0.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 1,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Look fast! How many dots do you see?",
+          "spokenText": "How many dots do you see?",
+          "audioPromptId": "en-NG::num.L0.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Look fast! How many dots do you see?",
+          "spokenText": "How many dots do you see?",
+          "audioPromptId": "en-NG::num.L0.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.02",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Subitize Dots 2–5",
+      "spotCheckPrompt": "Show 5 dots in a dice pattern and ask the child to recognize 5 immediately.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 5,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Look fast! How many dots are on the card?",
+          "spokenText": "How many dots are on the card?",
+          "audioPromptId": "en-NG::num.L0.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [1, 3, 4, 5],
+          "visualPromptLabel": "Look fast! How many dots are on the card?",
+          "spokenText": "How many dots are on the card?",
+          "audioPromptId": "en-NG::num.L0.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Look fast! How many dots are on the card?",
+          "spokenText": "How many dots are on the card?",
+          "audioPromptId": "en-NG::num.L0.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 4, 5],
+          "visualPromptLabel": "Look fast! How many dots are on the card?",
+          "spokenText": "How many dots are on the card?",
+          "audioPromptId": "en-NG::num.L0.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.03",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Count Market Beans 1–6",
+      "spotCheckPrompt": "Place 6 pebbles or bottle caps in front of the child and ask them to touch-count aloud.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Touch and count the beans in the basket",
+          "spokenText": "Count the beans in the basket",
+          "audioPromptId": "en-NG::num.L0.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 5,
+          "choices": [3, 4, 5, 6],
+          "visualPromptLabel": "Touch and count the beans in the basket",
+          "spokenText": "Count the beans in the basket",
+          "audioPromptId": "en-NG::num.L0.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Touch and count the beans in the basket",
+          "spokenText": "Count the beans in the basket",
+          "audioPromptId": "en-NG::num.L0.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 6,
+          "choices": [4, 5, 6, 7],
+          "visualPromptLabel": "Touch and count the beans in the basket",
+          "spokenText": "Count the beans in the basket",
+          "audioPromptId": "en-NG::num.L0.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.04",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Count Mangoes 6–10",
+      "spotCheckPrompt": "Ask the child to count 8 and 10 counters accurately one by one.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 7,
+          "choices": [5, 6, 7, 8],
+          "visualPromptLabel": "Count the mangoes in the basket",
+          "spokenText": "Count the mangoes in the basket",
+          "audioPromptId": "en-NG::num.L0.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 9,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Count the mangoes in the basket",
+          "spokenText": "Count the mangoes in the basket",
+          "audioPromptId": "en-NG::num.L0.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 8,
+          "choices": [6, 7, 8, 9],
+          "visualPromptLabel": "Count the mangoes in the basket",
+          "spokenText": "Count the mangoes in the basket",
+          "audioPromptId": "en-NG::num.L0.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 10,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Count the mangoes in the basket",
+          "spokenText": "Count the mangoes in the basket",
+          "audioPromptId": "en-NG::num.L0.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.01",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Compare Bowls 1–5",
+      "spotCheckPrompt": "Hold 3 caps in one hand and 5 in the other; ask which side has more.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 4,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Which bowl has MORE counters (or Equal)?",
+          "spokenText": "Which bowl has more?",
+          "audioPromptId": "en-NG::num.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 1,
+          "rightCount": 5,
+          "targetSide": "right",
+          "visualPromptLabel": "Which bowl has MORE counters (or Equal)?",
+          "spokenText": "Which bowl has more?",
+          "audioPromptId": "en-NG::num.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 3,
+          "rightCount": 3,
+          "targetSide": "equal",
+          "visualPromptLabel": "Which bowl has MORE counters (or Equal)?",
+          "spokenText": "Which bowl has more, or are they equal?",
+          "audioPromptId": "en-NG::num.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Which bowl has MORE counters (or Equal)?",
+          "spokenText": "Which bowl has more?",
+          "audioPromptId": "en-NG::num.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.02",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Compare Bowls 5–10",
+      "spotCheckPrompt": "Ask the child which is greater: 9 or 6, and 7 or 10.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 9,
+          "rightCount": 6,
+          "targetSide": "left",
+          "visualPromptLabel": "Pick the bowl with MORE (or Equal)",
+          "spokenText": "Which bowl has more?",
+          "audioPromptId": "en-NG::num.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 7,
+          "rightCount": 10,
+          "targetSide": "right",
+          "visualPromptLabel": "Pick the bowl with MORE (or Equal)",
+          "spokenText": "Which bowl has more?",
+          "audioPromptId": "en-NG::num.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 8,
+          "rightCount": 8,
+          "targetSide": "equal",
+          "visualPromptLabel": "Pick the bowl with MORE (or Equal)",
+          "spokenText": "Which bowl has more, or are they equal?",
+          "audioPromptId": "en-NG::num.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 9,
+          "targetSide": "right",
+          "visualPromptLabel": "Pick the bowl with MORE (or Equal)",
+          "spokenText": "Which bowl has more?",
+          "audioPromptId": "en-NG::num.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.03",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Compare Market Baskets 8–15",
+      "spotCheckPrompt": "Ask the child to compare 12 vs 15 and explain how they know.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 11,
+          "targetSide": "left",
+          "visualPromptLabel": "Which market basket has MORE?",
+          "spokenText": "Which basket has more?",
+          "audioPromptId": "en-NG::num.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 10,
+          "rightCount": 15,
+          "targetSide": "right",
+          "visualPromptLabel": "Which market basket has MORE?",
+          "spokenText": "Which basket has more?",
+          "audioPromptId": "en-NG::num.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 12,
+          "rightCount": 12,
+          "targetSide": "equal",
+          "visualPromptLabel": "Which market basket has MORE?",
+          "spokenText": "Which basket has more, or are they equal?",
+          "audioPromptId": "en-NG::num.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 13,
+          "rightCount": 9,
+          "targetSide": "left",
+          "visualPromptLabel": "Which market basket has MORE?",
+          "spokenText": "Which basket has more?",
+          "audioPromptId": "en-NG::num.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.04",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Compare Quantities 11–20",
+      "spotCheckPrompt": "Ask the child to compare 17 vs 19 and 20 vs 16.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 19,
+          "rightCount": 15,
+          "targetSide": "left",
+          "visualPromptLabel": "Which side has MORE (or Equal)?",
+          "spokenText": "Which side has more?",
+          "audioPromptId": "en-NG::num.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 18,
+          "targetSide": "right",
+          "visualPromptLabel": "Which side has MORE (or Equal)?",
+          "spokenText": "Which side has more?",
+          "audioPromptId": "en-NG::num.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 16,
+          "rightCount": 16,
+          "targetSide": "equal",
+          "visualPromptLabel": "Which side has MORE (or Equal)?",
+          "spokenText": "Which side has more, or are they equal?",
+          "audioPromptId": "en-NG::num.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 20,
+          "rightCount": 17,
+          "targetSide": "left",
+          "visualPromptLabel": "Which side has MORE (or Equal)?",
+          "spokenText": "Which side has more?",
+          "audioPromptId": "en-NG::num.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.01",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Five-Frame Bonds (Make 5)",
+      "spotCheckPrompt": "Show 2 fingers on one hand and ask: how many more to make 5?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Fill the empty squares to make 5!",
+          "spokenText": "You have 2. How many more make 5?",
+          "audioPromptId": "en-NG::num.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Fill the empty squares to make 5!",
+          "spokenText": "You have 4. How many more make 5?",
+          "audioPromptId": "en-NG::num.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Fill the empty squares to make 5!",
+          "spokenText": "You have 1. How many more make 5?",
+          "audioPromptId": "en-NG::num.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Fill the empty squares to make 5!",
+          "spokenText": "You have 3. How many more make 5?",
+          "audioPromptId": "en-NG::num.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.02",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Hands & Stones Make 5",
+      "spotCheckPrompt": "Hide some of 5 stones under a cup; show 3 outside and ask how many are hidden.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Add counters to complete the 5-frame",
+          "spokenText": "3 and what number make 5?",
+          "audioPromptId": "en-NG::num.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Add counters to complete the 5-frame",
+          "spokenText": "1 and what number make 5?",
+          "audioPromptId": "en-NG::num.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Add counters to complete the 5-frame",
+          "spokenText": "4 and what number make 5?",
+          "audioPromptId": "en-NG::num.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Add counters to complete the 5-frame",
+          "spokenText": "2 and what number make 5?",
+          "audioPromptId": "en-NG::num.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.03",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Ten-Frame Bonds: 5, 6, 8, 9",
+      "spotCheckPrompt": "Ask the child: 8 and how many more make 10? 6 and how many more make 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 5,
+          "missingCount": 5,
+          "visualPromptLabel": "Fill the ten-frame to make 10!",
+          "spokenText": "You have 5. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 8,
+          "missingCount": 2,
+          "visualPromptLabel": "Fill the ten-frame to make 10!",
+          "spokenText": "You have 8. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 6,
+          "missingCount": 4,
+          "visualPromptLabel": "Fill the ten-frame to make 10!",
+          "spokenText": "You have 6. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 9,
+          "missingCount": 1,
+          "visualPromptLabel": "Fill the ten-frame to make 10!",
+          "spokenText": "You have 9. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.04",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Ten-Frame Bonds: 7, 4, 3, 2",
+      "spotCheckPrompt": "Ask the child: 7 and how many more make 10? 4 and how many more make 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 7,
+          "missingCount": 3,
+          "visualPromptLabel": "Complete the ten-frame to make 10!",
+          "spokenText": "You have 7. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 4,
+          "missingCount": 6,
+          "visualPromptLabel": "Complete the ten-frame to make 10!",
+          "spokenText": "You have 4. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 3,
+          "missingCount": 7,
+          "visualPromptLabel": "Complete the ten-frame to make 10!",
+          "spokenText": "You have 3. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 2,
+          "missingCount": 8,
+          "visualPromptLabel": "Complete the ten-frame to make 10!",
+          "spokenText": "You have 2. How many more make 10?",
+          "audioPromptId": "en-NG::num.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.01",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Add Within 10 (Market Fruit)",
+      "spotCheckPrompt": "Give an oral fruit addition problem within 10 (e.g., 4 mangoes + 3 mangoes) and verify.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 4,
+          "b": 3,
+          "answer": 7,
+          "choices": [5, 6, 7, 8],
+          "storySentences": [
+            "Ada bought 4 sweet mangoes.",
+            "Her aunt gave her 3 more mangoes.",
+            "How many mangoes does Ada have now?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.01::i1::s1",
+            "en-NG::num.L3.01::i1::s2",
+            "en-NG::num.L3.01::i1::s3"
+          ],
+          "visualPromptLabel": "Use the fruit counters to solve 4 + 3",
+          "spokenText": "4 plus 3 equals how many?",
+          "audioPromptId": "en-NG::num.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 5,
+          "b": 4,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Musa put 5 oranges in a bowl.",
+            "Then he added 4 more oranges.",
+            "How many oranges are in the bowl altogether?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.01::i2::s1",
+            "en-NG::num.L3.01::i2::s2",
+            "en-NG::num.L3.01::i2::s3"
+          ],
+          "visualPromptLabel": "Use the fruit counters to solve 5 + 4",
+          "spokenText": "5 plus 4 equals how many?",
+          "audioPromptId": "en-NG::num.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 2,
+          "b": 6,
+          "answer": 8,
+          "choices": [6, 7, 8, 9],
+          "storySentences": [
+            "Zainab has 2 ripe bananas.",
+            "Baba brings 6 more bananas from the farm.",
+            "How many bananas do they have in all?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.01::i3::s1",
+            "en-NG::num.L3.01::i3::s2",
+            "en-NG::num.L3.01::i3::s3"
+          ],
+          "visualPromptLabel": "Use the fruit counters to solve 2 + 6",
+          "spokenText": "2 plus 6 equals how many?",
+          "audioPromptId": "en-NG::num.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 6,
+          "b": 4,
+          "answer": 10,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Chidi counted 6 groundnuts on his plate.",
+            "His sister placed 4 more groundnuts there.",
+            "How many groundnuts are on the plate now?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.01::i4::s1",
+            "en-NG::num.L3.01::i4::s2",
+            "en-NG::num.L3.01::i4::s3"
+          ],
+          "visualPromptLabel": "Use the fruit counters to solve 6 + 4",
+          "spokenText": "6 plus 4 equals how many?",
+          "audioPromptId": "en-NG::num.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.02",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Subtract Within 10 (Sharing Snacks)",
+      "spotCheckPrompt": "Ask an oral subtraction question within 10 (e.g., 9 - 4) and verify.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 8,
+          "b": 3,
+          "answer": 5,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Mama fried 8 warm akara balls.",
+            "The children ate 3 akara balls.",
+            "How many akara balls are left?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.02::i1::s1",
+            "en-NG::num.L3.02::i1::s2",
+            "en-NG::num.L3.02::i1::s3"
+          ],
+          "visualPromptLabel": "Take away 3 counters from 8",
+          "spokenText": "8 minus 3 equals how many?",
+          "audioPromptId": "en-NG::num.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 9,
+          "b": 4,
+          "answer": 5,
+          "choices": [4, 5, 6, 7],
+          "storySentences": [
+            "Kemi had 9 pieces of puff-puff.",
+            "She shared 4 pieces with her classmates.",
+            "How many pieces does Kemi have left?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.02::i2::s1",
+            "en-NG::num.L3.02::i2::s2",
+            "en-NG::num.L3.02::i2::s3"
+          ],
+          "visualPromptLabel": "Take away 4 counters from 9",
+          "spokenText": "9 minus 4 equals how many?",
+          "audioPromptId": "en-NG::num.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 7,
+          "b": 5,
+          "answer": 2,
+          "choices": [1, 2, 3, 4],
+          "storySentences": [
+            "Tunde held 7 pencils in his hand.",
+            "He gave 5 pencils to his table group.",
+            "How many pencils remain with Tunde?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.02::i3::s1",
+            "en-NG::num.L3.02::i3::s2",
+            "en-NG::num.L3.02::i3::s3"
+          ],
+          "visualPromptLabel": "Take away 5 counters from 7",
+          "spokenText": "7 minus 5 equals how many?",
+          "audioPromptId": "en-NG::num.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 10,
+          "b": 6,
+          "answer": 4,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Bola had 10 biscuits in her lunchbox.",
+            "She ate 6 biscuits at break time.",
+            "How many biscuits are left?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.02::i4::s1",
+            "en-NG::num.L3.02::i4::s2",
+            "en-NG::num.L3.02::i4::s3"
+          ],
+          "visualPromptLabel": "Take away 6 counters from 10",
+          "spokenText": "10 minus 6 equals how many?",
+          "audioPromptId": "en-NG::num.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.03",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Add to 20 (Naira & Counters)",
+      "spotCheckPrompt": "Ask the child to solve 8 + 5 and 9 + 6 orally without guessing.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 8,
+          "b": 5,
+          "answer": 13,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Ibrahim saved 8 Naira coins in a tin.",
+            "His father gave him 5 more Naira coins.",
+            "How many Naira coins does Ibrahim have now?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.03::i1::s1",
+            "en-NG::num.L3.03::i1::s2",
+            "en-NG::num.L3.03::i1::s3"
+          ],
+          "visualPromptLabel": "Make 10 first, then count up to solve 8 + 5",
+          "spokenText": "8 plus 5 equals how many?",
+          "audioPromptId": "en-NG::num.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 9,
+          "b": 6,
+          "answer": 15,
+          "choices": [13, 14, 15, 16],
+          "storySentences": [
+            "Ngozi collected 9 smooth pebbles.",
+            "Sadiq gave her 6 more pebbles.",
+            "How many pebbles do they have together?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.03::i2::s1",
+            "en-NG::num.L3.03::i2::s2",
+            "en-NG::num.L3.03::i2::s3"
+          ],
+          "visualPromptLabel": "Make 10 first, then solve 9 + 6",
+          "spokenText": "9 plus 6 equals how many?",
+          "audioPromptId": "en-NG::num.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 11,
+          "b": 7,
+          "answer": 18,
+          "choices": [16, 17, 18, 19],
+          "storySentences": [
+            "There were 11 children on the school bus.",
+            "At the next stop, 7 more children climbed on.",
+            "How many children are on the bus now?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.03::i3::s1",
+            "en-NG::num.L3.03::i3::s2",
+            "en-NG::num.L3.03::i3::s3"
+          ],
+          "visualPromptLabel": "Add 11 and 7 with counters",
+          "spokenText": "11 plus 7 equals how many?",
+          "audioPromptId": "en-NG::num.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 12,
+          "b": 8,
+          "answer": 20,
+          "choices": [18, 19, 20, 17],
+          "storySentences": [
+            "Ada placed 12 chairs in the front row.",
+            "Musa brought 8 more chairs to the row.",
+            "How many chairs are there altogether?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.03::i4::s1",
+            "en-NG::num.L3.03::i4::s2",
+            "en-NG::num.L3.03::i4::s3"
+          ],
+          "visualPromptLabel": "Add 12 and 8 with counters",
+          "spokenText": "12 plus 8 equals how many?",
+          "audioPromptId": "en-NG::num.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.04",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Subtract Within 20 (Market & Class)",
+      "spotCheckPrompt": "Ask the child to solve 14 - 5 and 18 - 6 orally.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 14,
+          "b": 5,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Mama brought 14 sweet oranges to the stall.",
+            "Customers bought 5 oranges before noon.",
+            "How many oranges are left on the tray?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.04::i1::s1",
+            "en-NG::num.L3.04::i1::s2",
+            "en-NG::num.L3.04::i1::s3"
+          ],
+          "visualPromptLabel": "Count back or cross out 5 from 14",
+          "spokenText": "14 minus 5 equals how many?",
+          "audioPromptId": "en-NG::num.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 16,
+          "b": 7,
+          "answer": 9,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "There were 16 chalk sticks in the box.",
+            "Teachers used 7 sticks during the morning.",
+            "How many chalk sticks remain in the box?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.04::i2::s1",
+            "en-NG::num.L3.04::i2::s2",
+            "en-NG::num.L3.04::i2::s3"
+          ],
+          "visualPromptLabel": "Cross out 7 from 16 counters",
+          "spokenText": "16 minus 7 equals how many?",
+          "audioPromptId": "en-NG::num.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 18,
+          "b": 6,
+          "answer": 12,
+          "choices": [10, 11, 12, 13],
+          "storySentences": [
+            "Zainab counted 18 bottles on the shelf.",
+            "She packed 6 bottles into a crate.",
+            "How many bottles stay on the shelf?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.04::i3::s1",
+            "en-NG::num.L3.04::i3::s2",
+            "en-NG::num.L3.04::i3::s3"
+          ],
+          "visualPromptLabel": "Take away 6 from 18 counters",
+          "spokenText": "18 minus 6 equals how many?",
+          "audioPromptId": "en-NG::num.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 20,
+          "b": 8,
+          "answer": 12,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "A farmer picked 20 ears of maize.",
+            "He roasted 8 ears for his family.",
+            "How many ears of maize are left?"
+          ],
+          "audioSentenceIds": [
+            "en-NG::num.L3.04::i4::s1",
+            "en-NG::num.L3.04::i4::s2",
+            "en-NG::num.L3.04::i4::s3"
+          ],
+          "visualPromptLabel": "Take away 8 from 20 counters",
+          "spokenText": "20 minus 8 equals how many?",
+          "audioPromptId": "en-NG::num.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "tarlLessons": [
+    {
+      "id": "tarl.lit.L0",
+      "domain": "literacy",
+      "group": "level_0_foundations",
+      "title": "Day 1: s, a, t, p Sound & Sky-Writing Circle",
+      "durationMinutes": 5,
+      "objective": "Children hear, say, and recognize letter sounds s, a, t, p without chanting letter names.",
+      "materials": ["Printed Letter Card (s, a, t, p)", "Chalkboard or finger-sand tray"],
+      "scriptSteps": [
+        "1 min (I Do): Trace 's' large in the air and hiss softly ('ssss'). Repeat with 'a', 't', 'p'.",
+        "2 min (We Do): Point randomly to letters on the board; the circle whispers then speaks the sound together.",
+        "2 min (You Do): Rapid pair check—each child touches two letters on the printed card and says the sounds to a partner while you listen."
+      ],
+      "checkQuestion": "Hold up 2 cards silently and call 3 quiet learners to give the sounds individually."
+    },
+    {
+      "id": "tarl.lit.L1",
+      "domain": "literacy",
+      "group": "level_1_builders",
+      "title": "CV Blend Ladder: ba, be, bi, bo & sat, pat",
+      "durationMinutes": 5,
+      "objective": "Children slide two sounds together smoothly to blend CV syllables and CVC words.",
+      "materials": ["Syllable flash cards", "Chalkboard sound boxes"],
+      "scriptSteps": [
+        "1 min (I Do): Slide your finger under 'b' then 'a' without stopping ('bbbaaa -> ba').",
+        "2 min (We Do): Swap initial consonants ('b', 'm', 's', 't') in front of 'a' and 'i'; children blend aloud.",
+        "2 min (You Do): Each child writes one CVC word ('sat', 'pat', 'mat') in the air or slate and reads it to a partner."
+      ],
+      "checkQuestion": "Write 'pin' and 'tap' on the board; ask 3 learners to slide-read them without guessing."
+    },
+    {
+      "id": "tarl.lit.L2",
+      "domain": "literacy",
+      "group": "level_2_readers_solvers",
+      "title": "3-Sentence Story Fluency & Why/Who Check",
+      "durationMinutes": 5,
+      "objective": "Children read a 3-sentence Nigerian micro-story with expression and answer one comprehension question.",
+      "materials": ["Printed Story Card (Ada & the Red Mat)"],
+      "scriptSteps": [
+        "1 min (Model): Read the 3-sentence story smoothly, pointing to punctuation pauses.",
+        "2 min (Echo/Paired Read): Pairs take turns reading sentence by sentence while tracing under words with one finger.",
+        "2 min (Meaning Check): Ask 'Who sat beside Ada?' and let children point to the sentence that proves their answer."
+      ],
+      "checkQuestion": "Ask one learner to retell the story in their own words in one sentence."
+    },
+    {
+      "id": "tarl.num.L0",
+      "domain": "numeracy",
+      "group": "level_0_foundations",
+      "title": "Flash-Count Fingers & Bottle-Cap Groups (1–10)",
+      "durationMinutes": 5,
+      "objective": "Children subitize 1–5 instantly and touch-count 1–10 with one-to-one correspondence.",
+      "materials": ["10 bottle caps or pebbles per pair"],
+      "scriptSteps": [
+        "1 min (Flash): Flash 3 fingers behind your back for 2 seconds; children show the same count on their hands.",
+        "2 min (Touch-Count): Pairs place 6, then 8, then 10 caps in a neat line, moving each cap as they count.",
+        "2 min (Show Me): Call a number 1–10; children group that exact count and hold it up."
+      ],
+      "checkQuestion": "Scatter 7 caps (not in a line) and ask two learners to count without double-counting."
+    },
+    {
+      "id": "tarl.num.L1",
+      "domain": "numeracy",
+      "group": "level_1_builders",
+      "title": "Ten-Frame Make-10 & Two-Bowl Comparison",
+      "durationMinutes": 5,
+      "objective": "Children compare two quantities (more/less/equal) and find missing parts to make 10.",
+      "materials": ["Drawn 2x5 Ten-Frame on chalk slate", "10 bottle caps"],
+      "scriptSteps": [
+        "1 min (Compare): Show 9 caps vs 6 caps; ask how many more the bigger pile has.",
+        "2 min (Make 10): Place 7 caps on the ten-frame; children call out how many empty boxes remain ('3!').",
+        "2 min (Partner Swap): Partners place 4, 6, or 8 caps and challenge each other to name the Make-10 partner."
+      ],
+      "checkQuestion": "Hold up 6 fingers and ask the group to flash the Make-10 partner quietly."
+    },
+    {
+      "id": "tarl.num.L2",
+      "domain": "numeracy",
+      "group": "level_2_readers_solvers",
+      "title": "Market Mango Add & Subtract Within 20",
+      "durationMinutes": 5,
+      "objective": "Children model addition and subtraction word problems up to 20 using Make-10 bridging.",
+      "materials": ["20 pebbles/sticks", "Chalkboard number line 0–20"],
+      "scriptSteps": [
+        "1 min (Story): Tell 'Ada had 8 mangoes and got 5 more.' Show bridging 8 + 2 = 10, plus 3 = 13.",
+        "2 min (Act It Out): Pairs solve 9 + 6 and 14 - 5 using sticks and explain their step.",
+        "2 min (Quick Draw): Ask learners to invent one 1-sentence market story for 7 + 4."
+      ],
+      "checkQuestion": "Ask 3 learners to solve 16 - 7 aloud and state their strategy."
+    }
+  ],
+  "egraGrid": {
+    "letterSounds": [
+      "s", "a", "t", "p", "i",
+      "n", "m", "d", "g", "o",
+      "c", "k", "e", "u", "r",
+      "b", "f", "l", "h", "w"
+    ],
+    "familiarWords": [
+      "sat", "pat", "pin", "mat", "pot",
+      "dog", "sun", "cup", "pen", "bed"
+    ],
+    "storySentences": [
+      "Ada has a red mat by the door.",
+      "Musa put six mangoes in a clean pot.",
+      "They sat in the sun and shared the fruit."
+    ],
+    "comprehensionQuestions": [
+      {
+        "question": "What color is Ada's mat?",
+        "expectedAnswer": "Red"
+      },
+      {
+        "question": "What did Musa put in the pot?",
+        "expectedAnswer": "Six mangoes (mangoes)"
+      },
+      {
+        "question": "Where did Ada and Musa sit?",
+        "expectedAnswer": "In the sun"
+      }
+    ]
+  },
+  "egmaGrid": {
+    "numbers": [2, 5, 1, 8, 4, 10, 7, 12, 9, 15, 11, 14, 18, 16, 20],
+    "quantityPairs": [
+      { "left": 4, "right": 7, "answer": "right" },
+      { "left": 9, "right": 5, "answer": "left" },
+      { "left": 6, "right": 6, "answer": "equal" },
+      { "left": 13, "right": 10, "answer": "left" },
+      { "left": 11, "right": 16, "answer": "right" },
+      { "left": 19, "right": 14, "answer": "left" }
+    ],
+    "operations": [
+      { "a": 2, "operator": "+", "b": 3, "answer": 5, "prompt": "2 + 3 = ?" },
+      { "a": 4, "operator": "+", "b": 5, "answer": 9, "prompt": "4 + 5 = ?" },
+      { "a": 6, "operator": "-", "b": 2, "answer": 4, "prompt": "6 - 2 = ?" },
+      { "a": 8, "operator": "-", "b": 3, "answer": 5, "prompt": "8 - 3 = ?" },
+      { "a": 5, "operator": "+", "b": 5, "answer": 10, "prompt": "5 + 5 = ?" },
+      { "a": 7, "operator": "+", "b": 4, "answer": 11, "prompt": "7 + 4 = ?" },
+      { "a": 10, "operator": "-", "b": 6, "answer": 4, "prompt": "10 - 6 = ?" },
+      { "a": 9, "operator": "+", "b": 6, "answer": 15, "prompt": "9 + 6 = ?" },
+      { "a": 14, "operator": "-", "b": 5, "answer": 9, "prompt": "14 - 5 = ?" },
+      { "a": 12, "operator": "+", "b": 8, "answer": 20, "prompt": "12 + 8 = ?" }
+    ]
+  }
+}

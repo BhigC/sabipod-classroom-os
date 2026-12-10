@@ -1,0 +1,2140 @@
+{
+  "code": "yo-NG",
+  "name": "Yorùbá (Nigeria)",
+  "regionLabel": "Southwest Nigeria — Starter Community Review",
+  "reviewStatus": "starter_community_review",
+  "literacySkills": [
+    {
+      "id": "lit.L0.01",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Fáwẹ̀lì Àkọ́kọ́: a, e, ẹ, i",
+      "spotCheckPrompt": "Tọ́ka sí lẹ́tà kọ̀ọ̀kan (a, e, ẹ, i) kí ọmọ náà sì pe ìró rẹ̀ sókè.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "a",
+          "choices": ["a", "e", "ẹ", "i"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "aa",
+          "audioPromptId": "yo-NG::lit.L0.01::i1",
+          "phonemeCue": "Wide open jaw sound when yawning"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "e",
+          "choices": ["a", "e", "o", "i"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "ee",
+          "audioPromptId": "yo-NG::lit.L0.01::i2",
+          "phonemeCue": "Close mid front vowel with gentle smile"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "ẹ",
+          "choices": ["e", "ẹ", "ọ", "a"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "ẹẹ",
+          "audioPromptId": "yo-NG::lit.L0.01::i3",
+          "phonemeCue": "Open-mid front vowel with relaxed lower jaw"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "i",
+          "choices": ["i", "e", "ẹ", "u"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "ii",
+          "audioPromptId": "yo-NG::lit.L0.01::i4",
+          "phonemeCue": "High bright front vowel with wide smile"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.02",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Fáwẹ̀lì Kejì àti m: o, ọ, u, m",
+      "spotCheckPrompt": "Bẹ ọmọ náà pé kó ka ìró o, ọ, u, m láì sọ orúkọ lẹ́tà.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "o",
+          "choices": ["o", "ọ", "u", "e"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "oo",
+          "audioPromptId": "yo-NG::lit.L0.02::i1",
+          "phonemeCue": "Tight rounded lips mid back vowel"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "ọ",
+          "choices": ["o", "ọ", "a", "ẹ"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "ọọ",
+          "audioPromptId": "yo-NG::lit.L0.02::i2",
+          "phonemeCue": "Open rounded back vowel with dropped chin"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "u",
+          "choices": ["u", "o", "i", "m"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "uu",
+          "audioPromptId": "yo-NG::lit.L0.02::i3",
+          "phonemeCue": "Small rounded whistle-shape lip vowel"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "m",
+          "choices": ["m", "b", "l", "u"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "mmm",
+          "audioPromptId": "yo-NG::lit.L0.02::i4",
+          "phonemeCue": "Closed-lip nasal hum like sweet mango"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.03",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Kọ́ńsónáǹtì Àkọ́kọ́: b, d, f, g",
+      "spotCheckPrompt": "Pe ọmọ náà kó sọ ìró b, d, f, g lórí káàdì.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "b",
+          "choices": ["b", "d", "f", "g"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "buh",
+          "audioPromptId": "yo-NG::lit.L0.03::i1",
+          "phonemeCue": "Strong voiced bounce from both closed lips"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "d",
+          "choices": ["b", "d", "k", "r"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "duh",
+          "audioPromptId": "yo-NG::lit.L0.03::i2",
+          "phonemeCue": "Voiced tongue tap right behind upper teeth"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "f",
+          "choices": ["f", "ṣ", "b", "g"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "fff",
+          "audioPromptId": "yo-NG::lit.L0.03::i3",
+          "phonemeCue": "Soft breeze blowing between top teeth and lower lip"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "g",
+          "choices": ["g", "k", "d", "l"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "guh",
+          "audioPromptId": "yo-NG::lit.L0.03::i4",
+          "phonemeCue": "Deep voiced throat bounce"
+        }
+      ]
+    },
+    {
+      "id": "lit.L0.04",
+      "domain": "literacy",
+      "tier": 0,
+      "title": "Kọ́ńsónáǹtì Kejì: k, l, r, ṣ",
+      "spotCheckPrompt": "Tọ́ka sí k, l, r, ṣ kí ọmọ náà sì pe ìró kọ̀ọ̀kan.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "audio_to_grapheme",
+          "target": "k",
+          "choices": ["k", "g", "l", "ṣ"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "kuh",
+          "audioPromptId": "yo-NG::lit.L0.04::i1",
+          "phonemeCue": "Sharp click from back of throat"
+        },
+        {
+          "id": "i2",
+          "kind": "audio_to_grapheme",
+          "target": "l",
+          "choices": ["l", "r", "k", "m"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "lll",
+          "audioPromptId": "yo-NG::lit.L0.04::i2",
+          "phonemeCue": "Smooth singing sound with tongue tip raised"
+        },
+        {
+          "id": "i3",
+          "kind": "audio_to_grapheme",
+          "target": "r",
+          "choices": ["r", "l", "d", "ṣ"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "rrr",
+          "audioPromptId": "yo-NG::lit.L0.04::i3",
+          "phonemeCue": "Quick light tongue tap rolling gently"
+        },
+        {
+          "id": "i4",
+          "kind": "audio_to_grapheme",
+          "target": "ṣ",
+          "choices": ["ṣ", "f", "k", "r"],
+          "visualPromptLabel": "Gbọ́ ìró náà, yan lẹ́tà tó tọ́",
+          "spokenText": "shhh",
+          "audioPromptId": "yo-NG::lit.L0.04::i4",
+          "phonemeCue": "Gentle hush sound asking friends for quiet"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.01",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Sílébù CV: ba, be, bi, bo",
+      "spotCheckPrompt": "Kí ọmọ náà da lẹ́tà pọ̀ láti ka: ba, be, bi, bo.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ba",
+          "tiles": ["b", "a", "e", "m", "k"],
+          "targetTiles": ["b", "a"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "ba",
+          "audioPromptId": "yo-NG::lit.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "be",
+          "tiles": ["b", "e", "a", "l", "i"],
+          "targetTiles": ["b", "e"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "be",
+          "audioPromptId": "yo-NG::lit.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "bi",
+          "tiles": ["b", "i", "o", "r", "k"],
+          "targetTiles": ["b", "i"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "bi",
+          "audioPromptId": "yo-NG::lit.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "bo",
+          "tiles": ["b", "o", "a", "m", "u"],
+          "targetTiles": ["b", "o"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "bo",
+          "audioPromptId": "yo-NG::lit.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.02",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Sílébù CV: bu, bọ, mẹ, má",
+      "spotCheckPrompt": "Kí ọmọ náà ka sílébù wọ̀nyí sókè: bu, bọ, mẹ, má.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "bu",
+          "tiles": ["b", "u", "o", "m", "a"],
+          "targetTiles": ["b", "u"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "bu",
+          "audioPromptId": "yo-NG::lit.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "bọ",
+          "tiles": ["b", "ọ", "o", "l", "e"],
+          "targetTiles": ["b", "ọ"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "bọ",
+          "audioPromptId": "yo-NG::lit.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "mẹ",
+          "tiles": ["m", "ẹ", "e", "b", "i"],
+          "targetTiles": ["m", "ẹ"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "mẹ",
+          "audioPromptId": "yo-NG::lit.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "má",
+          "tiles": ["m", "á", "à", "k", "o"],
+          "targetTiles": ["m", "á"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "má",
+          "audioPromptId": "yo-NG::lit.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.03",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Sílébù CV: ka, ke, ki, ko",
+      "spotCheckPrompt": "Kí ọmọ náà ka sílébù: ka, ke, ki, ko.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "ka",
+          "tiles": ["k", "a", "e", "b", "o"],
+          "targetTiles": ["k", "a"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "ka",
+          "audioPromptId": "yo-NG::lit.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "ke",
+          "tiles": ["k", "e", "ẹ", "l", "a"],
+          "targetTiles": ["k", "e"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "ke",
+          "audioPromptId": "yo-NG::lit.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "ki",
+          "tiles": ["k", "i", "u", "m", "e"],
+          "targetTiles": ["k", "i"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "ki",
+          "audioPromptId": "yo-NG::lit.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "ko",
+          "tiles": ["k", "o", "ọ", "r", "i"],
+          "targetTiles": ["k", "o"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "ko",
+          "audioPromptId": "yo-NG::lit.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L1.04",
+      "domain": "literacy",
+      "tier": 1,
+      "title": "Sílébù CV: la, le, rẹ, ṣe",
+      "spotCheckPrompt": "Kí ọmọ náà ka sílébù: la, le, rẹ, ṣe.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "syllable_build",
+          "target": "la",
+          "tiles": ["l", "a", "r", "e", "o"],
+          "targetTiles": ["l", "a"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "la",
+          "audioPromptId": "yo-NG::lit.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "syllable_build",
+          "target": "le",
+          "tiles": ["l", "e", "ṣ", "i", "a"],
+          "targetTiles": ["l", "e"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "le",
+          "audioPromptId": "yo-NG::lit.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "syllable_build",
+          "target": "rẹ",
+          "tiles": ["r", "ẹ", "e", "l", "a"],
+          "targetTiles": ["r", "ẹ"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "rẹ",
+          "audioPromptId": "yo-NG::lit.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "syllable_build",
+          "target": "ṣe",
+          "tiles": ["ṣ", "e", "ẹ", "k", "o"],
+          "targetTiles": ["ṣ", "e"],
+          "visualPromptLabel": "Gbọ́ ìró náà, so lẹ́tà méjì pọ̀",
+          "spokenText": "ṣe",
+          "audioPromptId": "yo-NG::lit.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.01",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Ọ̀rọ̀ Ẹbí: bàbá, ìyá, ọmọ, ìwé",
+      "spotCheckPrompt": "Kí ọmọ náà ka ọ̀rọ̀ wọ̀nyí sókè: bàbá, ìyá, ọmọ, ìwé.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "bàbá",
+          "tiles": ["bà", "bá", "mà", "ké", "lè"],
+          "targetTiles": ["bà", "bá"],
+          "pictureEmoji": "👨",
+          "visualPromptLabel": "To sílébù fún olórí ẹbí",
+          "spokenText": "bàbá",
+          "audioPromptId": "yo-NG::lit.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "ìyá",
+          "tiles": ["ì", "yá", "à", "bá", "lé"],
+          "targetTiles": ["ì", "yá"],
+          "pictureEmoji": "👩",
+          "visualPromptLabel": "To sílébù láti kọ ọ̀rọ̀ fún Mama",
+          "spokenText": "ìyá",
+          "audioPromptId": "yo-NG::lit.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "ọmọ",
+          "tiles": ["ọ", "mọ", "o", "bà", "já"],
+          "targetTiles": ["ọ", "mọ"],
+          "pictureEmoji": "🧒",
+          "visualPromptLabel": "To sílébù fún àwòrán yìí",
+          "spokenText": "ọmọ",
+          "audioPromptId": "yo-NG::lit.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "ìwé",
+          "tiles": ["ì", "wé", "ọ", "mi", "ṣu"],
+          "targetTiles": ["ì", "wé"],
+          "pictureEmoji": "📖",
+          "visualPromptLabel": "To sílébù láti kọ ọ̀rọ̀ fún ohun tí à ń kà",
+          "spokenText": "ìwé",
+          "audioPromptId": "yo-NG::lit.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.02",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Ilé àti Ẹranko: ilé, ajá, ògì, omi",
+      "spotCheckPrompt": "Kí ọmọ náà ka: ilé, ajá, ògì, omi.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "ilé",
+          "tiles": ["i", "lé", "o", "mi", "já"],
+          "targetTiles": ["i", "lé"],
+          "pictureEmoji": "🏠",
+          "visualPromptLabel": "To sílébù fún ibi tí a ń gbé",
+          "spokenText": "ilé",
+          "audioPromptId": "yo-NG::lit.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "ajá",
+          "tiles": ["a", "já", "i", "lé", "po"],
+          "targetTiles": ["a", "já"],
+          "pictureEmoji": "🐕",
+          "visualPromptLabel": "To sílébù fún ẹranko ilé tó ń gbó",
+          "spokenText": "ajá",
+          "audioPromptId": "yo-NG::lit.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "ògì",
+          "tiles": ["ò", "gì", "e", "po", "lé"],
+          "targetTiles": ["ò", "gì"],
+          "pictureEmoji": "🥣",
+          "visualPromptLabel": "To sílébù fún oúnjẹ àárọ̀",
+          "spokenText": "ògì",
+          "audioPromptId": "yo-NG::lit.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "omi",
+          "tiles": ["o", "mi", "a", "ṣu", "já"],
+          "targetTiles": ["o", "mi"],
+          "pictureEmoji": "💧",
+          "visualPromptLabel": "To sílébù fún ohun tí a ń mu",
+          "spokenText": "omi",
+          "audioPromptId": "yo-NG::lit.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.03",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Oúnjẹ àti Ọjà: iṣu, epo, ata, ọjà",
+      "spotCheckPrompt": "Kí ọmọ náà ka: iṣu, epo, ata, ọjà.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "iṣu",
+          "tiles": ["i", "ṣu", "e", "po", "ta"],
+          "targetTiles": ["i", "ṣu"],
+          "pictureEmoji": "🍠",
+          "visualPromptLabel": "To sílébù fún oúnjẹ oko",
+          "spokenText": "iṣu",
+          "audioPromptId": "yo-NG::lit.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "epo",
+          "tiles": ["e", "po", "a", "ta", "ṣu"],
+          "targetTiles": ["e", "po"],
+          "pictureEmoji": "🫗",
+          "visualPromptLabel": "To sílébù fún ohun ìsebẹ̀ pupa",
+          "spokenText": "epo",
+          "audioPromptId": "yo-NG::lit.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "ata",
+          "tiles": ["a", "ta", "ọ", "jà", "mi"],
+          "targetTiles": ["a", "ta"],
+          "pictureEmoji": "🌶️",
+          "visualPromptLabel": "To sílébù fún ohun èlò ọbẹ̀",
+          "spokenText": "ata",
+          "audioPromptId": "yo-NG::lit.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "ọjà",
+          "tiles": ["ọ", "jà", "i", "lé", "ṣu"],
+          "targetTiles": ["ọ", "jà"],
+          "pictureEmoji": "🧺",
+          "visualPromptLabel": "To sílébù fún ibi tí a ti ń rajà",
+          "spokenText": "ọjà",
+          "audioPromptId": "yo-NG::lit.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L2.04",
+      "domain": "literacy",
+      "tier": 2,
+      "title": "Ara àti Ayé: ojú, orí, ẹsẹ̀, òjò",
+      "spotCheckPrompt": "Kí ọmọ náà ka: ojú, orí, ẹsẹ̀, òjò.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "word_build",
+          "target": "ojú",
+          "tiles": ["o", "jú", "rí", "ò", "jò"],
+          "targetTiles": ["o", "jú"],
+          "pictureEmoji": "👁️",
+          "visualPromptLabel": "To sílébù fún ohun tí a fi ń ríran",
+          "spokenText": "ojú",
+          "audioPromptId": "yo-NG::lit.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "word_build",
+          "target": "orí",
+          "tiles": ["o", "rí", "jú", "ẹ", "sẹ̀"],
+          "targetTiles": ["o", "rí"],
+          "pictureEmoji": "🗣️",
+          "visualPromptLabel": "To sílébù fún apá òkè ara",
+          "spokenText": "orí",
+          "audioPromptId": "yo-NG::lit.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "word_build",
+          "target": "ẹsẹ̀",
+          "tiles": ["ẹ", "sẹ̀", "o", "rí", "jò"],
+          "targetTiles": ["ẹ", "sẹ̀"],
+          "pictureEmoji": "🦶",
+          "visualPromptLabel": "To sílébù fún ohun tí a fi ń rìn",
+          "spokenText": "ẹsẹ̀",
+          "audioPromptId": "yo-NG::lit.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "word_build",
+          "target": "òjò",
+          "tiles": ["ò", "jò", "o", "jú", "sẹ̀"],
+          "targetTiles": ["ò", "jò"],
+          "pictureEmoji": "🌧️",
+          "visualPromptLabel": "To sílébù fún omi láti ọ̀run",
+          "spokenText": "òjò",
+          "audioPromptId": "yo-NG::lit.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.01",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Ìtàn Ilé àti Àárọ̀",
+      "spotCheckPrompt": "Kí ọmọ náà ka ìtàn kúkúrú kan sókè, kó sì dáhùn ìbéèrè rẹ̀.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Adé mú ìwé rẹ̀ ní àárọ̀.",
+            "Ó jókòó lórí ẹní ní ilé.",
+            "Bàbá Adé rẹ́rìn-ín sí i."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.01::i1::s1",
+            "yo-NG::lit.L3.01::i1::s2",
+            "yo-NG::lit.L3.01::i1::s3"
+          ],
+          "question": "Kí ni Adé mú ní àárọ̀?",
+          "choices": [
+            { "label": "Ìwé", "emoji": "📖" },
+            { "label": "Àgùntàn", "emoji": "🐑" },
+            { "label": "Ọkọ̀", "emoji": "🚌" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kí ni Adé mú ní àárọ̀?",
+          "audioPromptId": "yo-NG::lit.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Ìyá se ògì gbígbóná fún Kẹ́mi.",
+            "Kẹ́mi mu omi tútù lẹ́yìn oúnjẹ.",
+            "Ó dúpẹ́ lọ́wọ́ ìyá rẹ̀."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.01::i2::s1",
+            "yo-NG::lit.L3.01::i2::s2",
+            "yo-NG::lit.L3.01::i2::s3"
+          ],
+          "question": "Kí ni Ìyá sè fún Kẹ́mi?",
+          "choices": [
+            { "label": "Ìrẹsì", "emoji": "🍚" },
+            { "label": "Ògì", "emoji": "🥣" },
+            { "label": "Àgbàdo", "emoji": "🌽" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Kí ni Ìyá sè fún Kẹ́mi?",
+          "audioPromptId": "yo-NG::lit.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Túndé ní ajá kékeré kan.",
+            "Ajá náà sáré lọ sí ilé.",
+            "Túndé fún ajá ní omi."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.01::i3::s1",
+            "yo-NG::lit.L3.01::i3::s2",
+            "yo-NG::lit.L3.01::i3::s3"
+          ],
+          "question": "Ẹranko wo ni Túndé ní?",
+          "choices": [
+            { "label": "Ajá", "emoji": "🐕" },
+            { "label": "Ẹja", "emoji": "🐟" },
+            { "label": "Ìjàpá", "emoji": "🐢" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Ẹranko wo ni Túndé ní?",
+          "audioPromptId": "yo-NG::lit.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Oòrùn ràn lórí ilé wa.",
+            "Bọ́lá gba àgbàlá pẹ̀lú ìgbálẹ̀.",
+            "Ilé náà mọ́ tónítóní."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.01::i4::s1",
+            "yo-NG::lit.L3.01::i4::s2",
+            "yo-NG::lit.L3.01::i4::s3"
+          ],
+          "question": "Kí ni Bọ́lá fi gba àgbàlá?",
+          "choices": [
+            { "label": "Ìgbálẹ̀", "emoji": "🧹" },
+            { "label": "Ìwé", "emoji": "📖" },
+            { "label": "Ṣíbí", "emoji": "🥄" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kí ni Bọ́lá fi gba àgbàlá?",
+          "audioPromptId": "yo-NG::lit.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.02",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Ìtàn Ọjà àti Oko",
+      "spotCheckPrompt": "Kí ọmọ náà ka ìtàn ọjà kan sókè.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Ìyá lọ sí ọjà pẹ̀lú agbọ̀n.",
+            "Ó ra iṣu méjì àti ata.",
+            "Ó tún ra ọsàn fún àwọn ọmọ."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.02::i1::s1",
+            "yo-NG::lit.L3.02::i1::s2",
+            "yo-NG::lit.L3.02::i1::s3"
+          ],
+          "question": "Èso wo ni Ìyá rà fún àwọn ọmọ?",
+          "choices": [
+            { "label": "Ọ̀gẹ̀dẹ̀", "emoji": "🍌" },
+            { "label": "Ọsàn", "emoji": "🍊" },
+            { "label": "Àgbọn", "emoji": "🥥" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Èso wo ni Ìyá rà fún àwọn ọmọ?",
+          "audioPromptId": "yo-NG::lit.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Bàbá ní ewúrẹ́ lóko.",
+            "Ewúrẹ́ jẹ ewé tútù.",
+            "Ní ìrọ̀lẹ́, Bàbá kó iṣu wá sí ilé."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.02::i2::s1",
+            "yo-NG::lit.L3.02::i2::s2",
+            "yo-NG::lit.L3.02::i2::s3"
+          ],
+          "question": "Ẹranko wo ni Bàbá ní lóko?",
+          "choices": [
+            { "label": "Ewúrẹ́", "emoji": "🐐" },
+            { "label": "Kìnìún", "emoji": "🦁" },
+            { "label": "Erin", "emoji": "🐘" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Ẹranko wo ni Bàbá ní lóko?",
+          "audioPromptId": "yo-NG::lit.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Ṣadé ká máńgòrò mẹ́rin lórí igi.",
+            "Ó fi méjì fún ọ̀rẹ́ rẹ̀.",
+            "Àwọn méjèèjì jẹ máńgòrò dídùn."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.02::i3::s1",
+            "yo-NG::lit.L3.02::i3::s2",
+            "yo-NG::lit.L3.02::i3::s3"
+          ],
+          "question": "Kí ni Ṣadé ká lórí igi?",
+          "choices": [
+            { "label": "Tòmátì", "emoji": "🍅" },
+            { "label": "Kárọ́ọ̀tì", "emoji": "🥕" },
+            { "label": "Máńgòrò", "emoji": "🥭" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Kí ni Ṣadé ká lórí igi?",
+          "audioPromptId": "yo-NG::lit.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Délé bá ẹ̀gbọ́n rẹ̀ lọ sí odò.",
+            "Wọ́n rí ẹja ńlá nínú omi.",
+            "Wọ́n mú ẹja kan wá sí ilé."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.02::i4::s1",
+            "yo-NG::lit.L3.02::i4::s2",
+            "yo-NG::lit.L3.02::i4::s3"
+          ],
+          "question": "Kí ni wọ́n rí nínú odò?",
+          "choices": [
+            { "label": "Ẹja", "emoji": "🐟" },
+            { "label": "Ọ̀pọ̀lọ́", "emoji": "🐸" },
+            { "label": "Alákàn", "emoji": "🦀" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kí ni wọ́n rí nínú odò?",
+          "audioPromptId": "yo-NG::lit.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.03",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Ìtàn Ilé-Ìwé àti Ọ̀rẹ́",
+      "spotCheckPrompt": "Kí ọmọ náà ka ìtàn ilé-ìwé kan sókè.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Sẹ́gun rí kálámù pupa kan.",
+            "Kálámù náà jẹ́ ti ọ̀rẹ́ rẹ̀ Títí.",
+            "Sẹ́gun dá kálámù padà fún Títí."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.03::i1::s1",
+            "yo-NG::lit.L3.03::i1::s2",
+            "yo-NG::lit.L3.03::i1::s3"
+          ],
+          "question": "Kí ni Sẹ́gun dá padà fún Títí?",
+          "choices": [
+            { "label": "Kálámù", "emoji": "🖊️" },
+            { "label": "Àpò", "emoji": "🎒" },
+            { "label": "Bọ́ọ̀lù", "emoji": "⚽" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kí ni Sẹ́gun dá padà fún Títí?",
+          "audioPromptId": "yo-NG::lit.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Olùkọ́ lu agogo ilé-ìwé.",
+            "Àwọn ọmọ tò lẹ́sẹẹsẹ ní ìta.",
+            "Gbogbo wọn kọ orin ayọ̀."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.03::i2::s1",
+            "yo-NG::lit.L3.03::i2::s2",
+            "yo-NG::lit.L3.03::i2::s3"
+          ],
+          "question": "Kí ni olùkọ́ lù?",
+          "choices": [
+            { "label": "Ìlù", "emoji": "🥁" },
+            { "label": "Agogo", "emoji": "🔔" },
+            { "label": "Fèrè", "emoji": "📯" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Kí ni olùkọ́ lù?",
+          "audioPromptId": "yo-NG::lit.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Kọ́lá lu ìlù gángan lákòókò ìsinmi.",
+            "Àwọn ọ̀rẹ́ rẹ̀ pàtẹ́wọ́ tẹ̀lé e.",
+            "Ayọ̀ kún ọkàn gbogbo wọn."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.03::i3::s1",
+            "yo-NG::lit.L3.03::i3::s2",
+            "yo-NG::lit.L3.03::i3::s3"
+          ],
+          "question": "Kí ni Kọ́lá lù lákòókò ìsinmi?",
+          "choices": [
+            { "label": "Ìlù gángan", "emoji": "🥁" },
+            { "label": "Ìwé", "emoji": "📖" },
+            { "label": "Agbọ̀n", "emoji": "🧺" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kí ni Kọ́lá lù lákòókò ìsinmi?",
+          "audioPromptId": "yo-NG::lit.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Olùkọ́ ya ìràwọ̀ mẹ́wàá sára pátákó.",
+            "Àwọn ọmọ ka ìràwọ̀ náà papọ̀.",
+            "Wọ́n kọ nọ́ńbà sínú ìwé."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.03::i4::s1",
+            "yo-NG::lit.L3.03::i4::s2",
+            "yo-NG::lit.L3.03::i4::s3"
+          ],
+          "question": "Kí ni olùkọ́ yà sára pátákó?",
+          "choices": [
+            { "label": "Ilé", "emoji": "🏠" },
+            { "label": "Igi", "emoji": "🌳" },
+            { "label": "Ìràwọ̀", "emoji": "⭐" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Kí ni olùkọ́ yà sára pátákó?",
+          "audioPromptId": "yo-NG::lit.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "lit.L3.04",
+      "domain": "literacy",
+      "tier": 3,
+      "title": "Ìtàn Òjò àti Ẹ̀dá",
+      "spotCheckPrompt": "Kí ọmọ náà ka ìtàn òjò àti ẹranko sókè.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "micro_story",
+          "sentences": [
+            "Òjò rọ̀ lórí òrùlé ilé.",
+            "Ewé tútù ń jó nínú afẹ́fẹ́.",
+            "Lẹ́yìn náà, òṣùmàrè jáde lójú ọ̀run."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.04::i1::s1",
+            "yo-NG::lit.L3.04::i1::s2",
+            "yo-NG::lit.L3.04::i1::s3"
+          ],
+          "question": "Kí ni ó jáde lójú ọ̀run lẹ́yìn òjò?",
+          "choices": [
+            { "label": "Òṣùmàrè", "emoji": "🌈" },
+            { "label": "Ìràwọ̀", "emoji": "⭐" },
+            { "label": "Òṣùpá", "emoji": "🌙" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kí ni ó jáde lójú ọ̀run lẹ́yìn òjò?",
+          "audioPromptId": "yo-NG::lit.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "micro_story",
+          "sentences": [
+            "Ọ̀pọ̀lọ́ aláwọ̀ ewé jókòó lẹ́bàá omi.",
+            "Oyin fò kọjá lẹ́gbẹ̀ẹ́ òdòdó.",
+            "Ọ̀pọ̀lọ́ fò sínú omi."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.04::i2::s1",
+            "yo-NG::lit.L3.04::i2::s2",
+            "yo-NG::lit.L3.04::i2::s3"
+          ],
+          "question": "Ẹranko wo ni ó fò sínú omi?",
+          "choices": [
+            { "label": "Kìnìún", "emoji": "🦁" },
+            { "label": "Ọ̀pọ̀lọ́", "emoji": "🐸" },
+            { "label": "Ọ̀bọ", "emoji": "🐒" }
+          ],
+          "targetIndex": 1,
+          "spokenText": "Ẹranko wo ni ó fò sínú omi?",
+          "audioPromptId": "yo-NG::lit.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "micro_story",
+          "sentences": [
+            "Ẹyẹ kékeré kọ́ ìtẹ́ sórí igi.",
+            "Ó lo koríko gbígbẹ àti igi kékeré.",
+            "Ẹyin mẹ́ta wà nínú ìtẹ́ náà."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.04::i3::s1",
+            "yo-NG::lit.L3.04::i3::s2",
+            "yo-NG::lit.L3.04::i3::s3"
+          ],
+          "question": "Kí ni ó wà nínú ìtẹ́ ẹyẹ?",
+          "choices": [
+            { "label": "Ẹyin mẹ́ta", "emoji": "🥚" },
+            { "label": "Òkúta", "emoji": "🪨" },
+            { "label": "Owó", "emoji": "🪙" }
+          ],
+          "targetIndex": 0,
+          "spokenText": "Kí ni ó wà nínú ìtẹ́ ẹyẹ?",
+          "audioPromptId": "yo-NG::lit.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "micro_story",
+          "sentences": [
+            "Ìjàpá rìn jẹ́jẹ́ lórí ọ̀nà.",
+            "Ó rí labalábá kan lórí ewé.",
+            "Àwọn méjèèjì sinmi nínú ibòji."
+          ],
+          "audioSentenceIds": [
+            "yo-NG::lit.L3.04::i4::s1",
+            "yo-NG::lit.L3.04::i4::s2",
+            "yo-NG::lit.L3.04::i4::s3"
+          ],
+          "question": "Kí ni ó bà sórí ewé?",
+          "choices": [
+            { "label": "Ìgbín", "emoji": "🐌" },
+            { "label": "Alántakùn", "emoji": "🕷️" },
+            { "label": "Labalábá", "emoji": "🦋" }
+          ],
+          "targetIndex": 2,
+          "spokenText": "Kí ni ó bà sórí ewé?",
+          "audioPromptId": "yo-NG::lit.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "numeracySkills": [
+    {
+      "id": "num.L0.01",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Dámọ̀ Àmì 1–4 Lójúkan",
+      "spotCheckPrompt": "Fi ìka 2, 3, àti 4 hàn níṣẹ́júkan kí ọmọ sọ iye rẹ̀.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Wò ó kíákíá! Àmì mélòó ni o rí?",
+          "spokenText": "Àmì mélòó ni o rí?",
+          "audioPromptId": "yo-NG::num.L0.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Wò ó kíákíá! Àmì mélòó ni o rí?",
+          "spokenText": "Àmì mélòó ni o rí?",
+          "audioPromptId": "yo-NG::num.L0.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 1,
+          "choices": [1, 2, 3, 4],
+          "visualPromptLabel": "Wò ó kíákíá! Àmì mélòó ni o rí?",
+          "spokenText": "Àmì mélòó ni o rí?",
+          "audioPromptId": "yo-NG::num.L0.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Wò ó kíákíá! Àmì mélòó ni o rí?",
+          "spokenText": "Àmì mélòó ni o rí?",
+          "audioPromptId": "yo-NG::num.L0.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.02",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Dámọ̀ Àmì 2–5 Lójúkan",
+      "spotCheckPrompt": "Fi àmì 5 hàn lórí káàdì kí ọmọ dá a mọ̀ lẹ́sẹ̀kẹsẹ̀.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 5,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Àmì mélòó ló wà lórí káàdì?",
+          "spokenText": "Àmì mélòó ló wà lórí káàdì?",
+          "audioPromptId": "yo-NG::num.L0.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 3,
+          "choices": [1, 3, 4, 5],
+          "visualPromptLabel": "Àmì mélòó ló wà lórí káàdì?",
+          "spokenText": "Àmì mélòó ló wà lórí káàdì?",
+          "audioPromptId": "yo-NG::num.L0.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Àmì mélòó ló wà lórí káàdì?",
+          "spokenText": "Àmì mélòó ló wà lórí káàdì?",
+          "audioPromptId": "yo-NG::num.L0.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "subitize",
+          "targetCount": 2,
+          "choices": [1, 2, 4, 5],
+          "visualPromptLabel": "Àmì mélòó ló wà lórí káàdì?",
+          "spokenText": "Àmì mélòó ló wà lórí káàdì?",
+          "audioPromptId": "yo-NG::num.L0.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.03",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Ka Èwà Nínú Agbọ̀n 1–6",
+      "spotCheckPrompt": "Kí ọmọ ka òkúta mẹ́fà lọ́kọ̀ọ̀kan sókè.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 3,
+          "choices": [2, 3, 4, 5],
+          "visualPromptLabel": "Ka èwà nínú agbọ̀n",
+          "spokenText": "Èwà mélòó ló wà nínú agbọ̀n?",
+          "audioPromptId": "yo-NG::num.L0.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 5,
+          "choices": [3, 4, 5, 6],
+          "visualPromptLabel": "Ka èwà nínú agbọ̀n",
+          "spokenText": "Èwà mélòó ló wà nínú agbọ̀n?",
+          "audioPromptId": "yo-NG::num.L0.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 4,
+          "choices": [2, 4, 5, 6],
+          "visualPromptLabel": "Ka èwà nínú agbọ̀n",
+          "spokenText": "Èwà mélòó ló wà nínú agbọ̀n?",
+          "audioPromptId": "yo-NG::num.L0.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 6,
+          "choices": [4, 5, 6, 7],
+          "visualPromptLabel": "Ka èwà nínú agbọ̀n",
+          "spokenText": "Èwà mélòó ló wà nínú agbọ̀n?",
+          "audioPromptId": "yo-NG::num.L0.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L0.04",
+      "domain": "numeracy",
+      "tier": 0,
+      "title": "Ka Máńgòrò 6–10",
+      "spotCheckPrompt": "Kí ọmọ ka máńgòrò mẹ́jọ àti mẹ́wàá láì fò kan.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 7,
+          "choices": [5, 6, 7, 8],
+          "visualPromptLabel": "Ka máńgòrò nínú agbọ̀n",
+          "spokenText": "Máńgòrò mélòó ló wà?",
+          "audioPromptId": "yo-NG::num.L0.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 9,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Ka máńgòrò nínú agbọ̀n",
+          "spokenText": "Máńgòrò mélòó ló wà?",
+          "audioPromptId": "yo-NG::num.L0.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 8,
+          "choices": [6, 7, 8, 9],
+          "visualPromptLabel": "Ka máńgòrò nínú agbọ̀n",
+          "spokenText": "Máńgòrò mélòó ló wà?",
+          "audioPromptId": "yo-NG::num.L0.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "subitize_or_count",
+          "mode": "count_basket",
+          "targetCount": 10,
+          "choices": [7, 8, 9, 10],
+          "visualPromptLabel": "Ka máńgòrò nínú agbọ̀n",
+          "spokenText": "Máńgòrò mélòó ló wà?",
+          "audioPromptId": "yo-NG::num.L0.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.01",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Fi Abọ́ Wéra 1–5",
+      "spotCheckPrompt": "Fi ìkòkò 3 àti 5 hàn kí ọmọ sọ èyí tó pọ̀ jù.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 4,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Abọ́ wo ló PỌ̀ JÙ (tàbí Dọ́gba)?",
+          "spokenText": "Abọ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 1,
+          "rightCount": 5,
+          "targetSide": "right",
+          "visualPromptLabel": "Abọ́ wo ló PỌ̀ JÙ (tàbí Dọ́gba)?",
+          "spokenText": "Abọ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 3,
+          "rightCount": 3,
+          "targetSide": "equal",
+          "visualPromptLabel": "Abọ́ wo ló PỌ̀ JÙ (tàbí Dọ́gba)?",
+          "spokenText": "Abọ́ wo ló pọ̀ jù, tàbí wọ́n dọ́gba?",
+          "audioPromptId": "yo-NG::num.L1.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 2,
+          "targetSide": "left",
+          "visualPromptLabel": "Abọ́ wo ló PỌ̀ JÙ (tàbí Dọ́gba)?",
+          "spokenText": "Abọ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.02",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Fi Abọ́ Wéra 5–10",
+      "spotCheckPrompt": "Béèrè èyí tó tóbi jù láàárín 9 àti 6, àti 7 àti 10.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 9,
+          "rightCount": 6,
+          "targetSide": "left",
+          "visualPromptLabel": "Yan abọ́ tó pọ̀ jù (tàbí Dọ́gba)",
+          "spokenText": "Abọ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 7,
+          "rightCount": 10,
+          "targetSide": "right",
+          "visualPromptLabel": "Yan abọ́ tó pọ̀ jù (tàbí Dọ́gba)",
+          "spokenText": "Abọ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 8,
+          "rightCount": 8,
+          "targetSide": "equal",
+          "visualPromptLabel": "Yan abọ́ tó pọ̀ jù (tàbí Dọ́gba)",
+          "spokenText": "Ṣé wọ́n dọ́gba?",
+          "audioPromptId": "yo-NG::num.L1.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 5,
+          "rightCount": 9,
+          "targetSide": "right",
+          "visualPromptLabel": "Yan abọ́ tó pọ̀ jù (tàbí Dọ́gba)",
+          "spokenText": "Abọ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.03",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Fi Agbọ̀n Ọjà Wéra 8–15",
+      "spotCheckPrompt": "Kí ọmọ fi 12 àti 15 wéra kí ó sì ṣàlàyé ìdí rẹ̀.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 11,
+          "targetSide": "left",
+          "visualPromptLabel": "Agbọ̀n wo ló pọ̀ jù?",
+          "spokenText": "Agbọ̀n wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 10,
+          "rightCount": 15,
+          "targetSide": "right",
+          "visualPromptLabel": "Agbọ̀n wo ló pọ̀ jù?",
+          "spokenText": "Agbọ̀n wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 12,
+          "rightCount": 12,
+          "targetSide": "equal",
+          "visualPromptLabel": "Agbọ̀n wo ló pọ̀ jù?",
+          "spokenText": "Agbọ̀n wo ló pọ̀ jù, tàbí wọ́n dọ́gba?",
+          "audioPromptId": "yo-NG::num.L1.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 13,
+          "rightCount": 9,
+          "targetSide": "left",
+          "visualPromptLabel": "Agbọ̀n wo ló pọ̀ jù?",
+          "spokenText": "Agbọ̀n wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L1.04",
+      "domain": "numeracy",
+      "tier": 1,
+      "title": "Fi Iye 11–20 Wéra",
+      "spotCheckPrompt": "Kí ọmọ fi 17 àti 19 wéra.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "quantity_compare",
+          "leftCount": 19,
+          "rightCount": 15,
+          "targetSide": "left",
+          "visualPromptLabel": "Ẹ̀gbẹ́ wo ló pọ̀ jù (tàbí Dọ́gba)?",
+          "spokenText": "Ẹ̀gbẹ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "quantity_compare",
+          "leftCount": 14,
+          "rightCount": 18,
+          "targetSide": "right",
+          "visualPromptLabel": "Ẹ̀gbẹ́ wo ló pọ̀ jù (tàbí Dọ́gba)?",
+          "spokenText": "Ẹ̀gbẹ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "quantity_compare",
+          "leftCount": 16,
+          "rightCount": 16,
+          "targetSide": "equal",
+          "visualPromptLabel": "Ẹ̀gbẹ́ wo ló pọ̀ jù (tàbí Dọ́gba)?",
+          "spokenText": "Ṣé wọ́n dọ́gba?",
+          "audioPromptId": "yo-NG::num.L1.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "quantity_compare",
+          "leftCount": 20,
+          "rightCount": 17,
+          "targetSide": "left",
+          "visualPromptLabel": "Ẹ̀gbẹ́ wo ló pọ̀ jù (tàbí Dọ́gba)?",
+          "spokenText": "Ẹ̀gbẹ́ wo ló pọ̀ jù?",
+          "audioPromptId": "yo-NG::num.L1.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.01",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Àsopọ̀ Márùn-ún (5-Frame)",
+      "spotCheckPrompt": "Fi ìka 2 hàn, béèrè mélòó ló kù láti pé 5.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Kún àpótí òfo láti pé 5!",
+          "spokenText": "O ní 2. Mélòó ló kù láti pé 5?",
+          "audioPromptId": "yo-NG::num.L2.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Kún àpótí òfo láti pé 5!",
+          "spokenText": "O ní 4. Mélòó ló kù láti pé 5?",
+          "audioPromptId": "yo-NG::num.L2.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Kún àpótí òfo láti pé 5!",
+          "spokenText": "O ní 1. Mélòó ló kù láti pé 5?",
+          "audioPromptId": "yo-NG::num.L2.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Kún àpótí òfo láti pé 5!",
+          "spokenText": "O ní 3. Mélòó ló kù láti pé 5?",
+          "audioPromptId": "yo-NG::num.L2.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.02",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Òkúta Márùn-ún (5)",
+      "spotCheckPrompt": "Fi òkúta 3 síta, pa ìyókù mọ́; béèrè mélòó ló wà nínú ìkòkò.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 3,
+          "missingCount": 2,
+          "visualPromptLabel": "Fi kún un kó pé 5",
+          "spokenText": "3 àti mélòó ló jẹ́ 5?",
+          "audioPromptId": "yo-NG::num.L2.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 1,
+          "missingCount": 4,
+          "visualPromptLabel": "Fi kún un kó pé 5",
+          "spokenText": "1 àti mélòó ló jẹ́ 5?",
+          "audioPromptId": "yo-NG::num.L2.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 4,
+          "missingCount": 1,
+          "visualPromptLabel": "Fi kún un kó pé 5",
+          "spokenText": "4 àti mélòó ló jẹ́ 5?",
+          "audioPromptId": "yo-NG::num.L2.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 5,
+          "givenCount": 2,
+          "missingCount": 3,
+          "visualPromptLabel": "Fi kún un kó pé 5",
+          "spokenText": "2 àti mélòó ló jẹ́ 5?",
+          "audioPromptId": "yo-NG::num.L2.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.03",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Àsopọ̀ Mẹ́wàá (5, 6, 8, 9 -> 10)",
+      "spotCheckPrompt": "Béèrè lọ́wọ́ ọmọ: 8 àti mélòó ló máa pé 10?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 5,
+          "missingCount": 5,
+          "visualPromptLabel": "Kún àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 5. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 8,
+          "missingCount": 2,
+          "visualPromptLabel": "Kún àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 8. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 6,
+          "missingCount": 4,
+          "visualPromptLabel": "Kún àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 6. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 9,
+          "missingCount": 1,
+          "visualPromptLabel": "Kún àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 9. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L2.04",
+      "domain": "numeracy",
+      "tier": 2,
+      "title": "Àsopọ̀ Mẹ́wàá (7, 4, 3, 2 -> 10)",
+      "spotCheckPrompt": "Béèrè lọ́wọ́ ọmọ: 7 àti mélòó ló jẹ́ 10? 4 àti mélòó?",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 7,
+          "missingCount": 3,
+          "visualPromptLabel": "Parí àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 7. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 4,
+          "missingCount": 6,
+          "visualPromptLabel": "Parí àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 4. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 3,
+          "missingCount": 7,
+          "visualPromptLabel": "Parí àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 3. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "ten_frame_bond",
+          "targetSum": 10,
+          "givenCount": 2,
+          "missingCount": 8,
+          "visualPromptLabel": "Parí àpótí mẹ́wàá kó pé 10!",
+          "spokenText": "O ní 2. Mélòó ló kù láti pé 10?",
+          "audioPromptId": "yo-NG::num.L2.04::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.01",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Ìròpọ̀ Nínú 10 (Èso Ọjà)",
+      "spotCheckPrompt": "Fún ọmọ ní ìbéèrè ìròpọ̀ kan lẹ́nu (4 + 3).",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 4,
+          "b": 3,
+          "answer": 7,
+          "choices": [5, 6, 7, 8],
+          "storySentences": [
+            "Kẹ́mi ra máńgòrò 4 lọ́jà.",
+            "Ìyá fún un ní máńgòrò 3 sí i.",
+            "Máńgòrò mélòó ni Kẹ́mi ní báyìí?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.01::i1::s1",
+            "yo-NG::num.L3.01::i1::s2",
+            "yo-NG::num.L3.01::i1::s3"
+          ],
+          "visualPromptLabel": "Lo àwọn èso láti ròpọ̀ 4 + 3",
+          "spokenText": "4 ròpọ̀ mọ́ 3 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.01::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 5,
+          "b": 4,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Túndé kó ọsàn 5 sínú abọ́.",
+            "Ó fi ọsàn 4 míràn kún un.",
+            "Ọsàn mélòó ló wà nínú abọ́?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.01::i2::s1",
+            "yo-NG::num.L3.01::i2::s2",
+            "yo-NG::num.L3.01::i2::s3"
+          ],
+          "visualPromptLabel": "Lo àwọn èso láti ròpọ̀ 5 + 4",
+          "spokenText": "5 ròpọ̀ mọ́ 4 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.01::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 2,
+          "b": 6,
+          "answer": 8,
+          "choices": [6, 7, 8, 9],
+          "storySentences": [
+            "Bọ́lá ní ọ̀gẹ̀dẹ̀ 2.",
+            "Bàbá mú ọ̀gẹ̀dẹ̀ 6 láti oko wá.",
+            "Ọ̀gẹ̀dẹ̀ mélòó ni wọ́n ní lápapọ̀?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.01::i3::s1",
+            "yo-NG::num.L3.01::i3::s2",
+            "yo-NG::num.L3.01::i3::s3"
+          ],
+          "visualPromptLabel": "Lo àwọn èso láti ròpọ̀ 2 + 6",
+          "spokenText": "2 ròpọ̀ mọ́ 6 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.01::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 6,
+          "b": 4,
+          "answer": 10,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Adé ka ẹ̀pà 6 lórí àwo.",
+            "Àbúrò rẹ̀ fi ẹ̀pà 4 kún un.",
+            "Ẹ̀pà mélòó ló wà lórí àwo?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.01::i4::s1",
+            "yo-NG::num.L3.01::i4::s2",
+            "yo-NG::num.L3.01::i4::s3"
+          ],
+          "visualPromptLabel": "Lo àwọn èso láti ròpọ̀ 6 + 4",
+          "spokenText": "6 ròpọ̀ mọ́ 4 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.01::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.02",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Ìyọkúrò Nínú 10",
+      "spotCheckPrompt": "Béèrè ìyọkúrò lẹ́nu bí i 9 - 4.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 8,
+          "b": 3,
+          "answer": 5,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Ìyá din àkàrà 8 gbígbóná.",
+            "Àwọn ọmọ jẹ àkàrà 3.",
+            "Àkàrà mélòó ló kù?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.02::i1::s1",
+            "yo-NG::num.L3.02::i1::s2",
+            "yo-NG::num.L3.02::i1::s3"
+          ],
+          "visualPromptLabel": "Yọ 3 kúrò nínú 8",
+          "spokenText": "8 yọ 3 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.02::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 9,
+          "b": 4,
+          "answer": 5,
+          "choices": [4, 5, 6, 7],
+          "storySentences": [
+            "Kẹ́mi ní àgbàdo 9.",
+            "Ó fún ọ̀rẹ́ rẹ̀ ní 4.",
+            "Mélòó ló kù lọ́wọ́ Kẹ́mi?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.02::i2::s1",
+            "yo-NG::num.L3.02::i2::s2",
+            "yo-NG::num.L3.02::i2::s3"
+          ],
+          "visualPromptLabel": "Yọ 4 kúrò nínú 9",
+          "spokenText": "9 yọ 4 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.02::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 7,
+          "b": 5,
+          "answer": 2,
+          "choices": [1, 2, 3, 4],
+          "storySentences": [
+            "Túndé mú kálámù 7 lọ́wọ́.",
+            "Ó pín 5 fún àwọn ọ̀rẹ́.",
+            "Kálámù mélòó ló kù?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.02::i3::s1",
+            "yo-NG::num.L3.02::i3::s2",
+            "yo-NG::num.L3.02::i3::s3"
+          ],
+          "visualPromptLabel": "Yọ 5 kúrò nínú 7",
+          "spokenText": "7 yọ 5 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.02::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 10,
+          "b": 6,
+          "answer": 4,
+          "choices": [3, 4, 5, 6],
+          "storySentences": [
+            "Bọ́lá ní àkàrà òyìnbó 10.",
+            "Ó jẹ 6 lákòókò ìsinmi.",
+            "Mélòó ló kù?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.02::i4::s1",
+            "yo-NG::num.L3.02::i4::s2",
+            "yo-NG::num.L3.02::i4::s3"
+          ],
+          "visualPromptLabel": "Yọ 6 kúrò nínú 10",
+          "spokenText": "10 yọ 6 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.02::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.03",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Ìròpọ̀ Títí Dé 20",
+      "spotCheckPrompt": "Kí ọmọ dáhùn 8 + 5 àti 9 + 6 lẹ́nu.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 8,
+          "b": 5,
+          "answer": 13,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Délé kó owó ẹyọ 8 sínú àpò.",
+            "Bàbá fún un ní 5 sí i.",
+            "Owó ẹyọ mélòó ni Délé ní báyìí?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.03::i1::s1",
+            "yo-NG::num.L3.03::i1::s2",
+            "yo-NG::num.L3.03::i1::s3"
+          ],
+          "visualPromptLabel": "Pari 10 kí o sì ka ìyókù: 8 + 5",
+          "spokenText": "8 ròpọ̀ mọ́ 5 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.03::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 9,
+          "b": 6,
+          "answer": 15,
+          "choices": [13, 14, 15, 16],
+          "storySentences": [
+            "Ṣadé rí òkúta dídán 9.",
+            "Kọ́lá fún un ní òkúta 6 sí i.",
+            "Òkúta mélòó ni wọ́n ní papọ̀?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.03::i2::s1",
+            "yo-NG::num.L3.03::i2::s2",
+            "yo-NG::num.L3.03::i2::s3"
+          ],
+          "visualPromptLabel": "Pari 10 kí o sì ṣe 9 + 6",
+          "spokenText": "9 ròpọ̀ mọ́ 6 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.03::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 11,
+          "b": 7,
+          "answer": 18,
+          "choices": [16, 17, 18, 19],
+          "storySentences": [
+            "Ọmọ 11 wà nínú bọ́ọ̀sì ilé-ìwé.",
+            "Ọmọ 7 míràn wọ bọ́ọ̀sì ní ibùdókọ̀.",
+            "Ọmọ mélòó ló wà nínú bọ́ọ̀sì báyìí?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.03::i3::s1",
+            "yo-NG::num.L3.03::i3::s2",
+            "yo-NG::num.L3.03::i3::s3"
+          ],
+          "visualPromptLabel": "Ròpọ̀ 11 àti 7",
+          "spokenText": "11 ròpọ̀ mọ́ 7 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.03::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "+",
+          "a": 12,
+          "b": 8,
+          "answer": 20,
+          "choices": [17, 18, 19, 20],
+          "storySentences": [
+            "Adé tò àga 12 sí ìlà iwájú.",
+            "Túndé mú àga 8 míràn wá.",
+            "Àga mélòó ló wà níbẹ̀ lápapọ̀?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.03::i4::s1",
+            "yo-NG::num.L3.03::i4::s2",
+            "yo-NG::num.L3.03::i4::s3"
+          ],
+          "visualPromptLabel": "Ròpọ̀ 12 àti 8",
+          "spokenText": "12 ròpọ̀ mọ́ 8 jẹ́ mélòó?",
+          "audioPromptId": "yo-NG::num.L3.03::i4"
+        }
+      ]
+    },
+    {
+      "id": "num.L3.04",
+      "domain": "numeracy",
+      "tier": 3,
+      "title": "Ìyọkúrò Nínú 20",
+      "spotCheckPrompt": "Kí ọmọ dáhùn 14 - 5 àti 18 - 6 lẹ́nu.",
+      "items": [
+        {
+          "id": "i1",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 14,
+          "b": 5,
+          "answer": 9,
+          "choices": [7, 8, 9, 10],
+          "storySentences": [
+            "Ìyá mú ọsàn 14 wá sí ọjà.",
+            "Àwọn ènìyàn ra ọsàn 5.",
+            "Ọsàn mélòó ló kù lórí àwo?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.04::i1::s1",
+            "yo-NG::num.L3.04::i1::s2",
+            "yo-NG::num.L3.04::i1::s3"
+          ],
+          "visualPromptLabel": "Yọ 5 kúrò nínú 14",
+          "spokenText": "14 yọ 5 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.04::i1"
+        },
+        {
+          "id": "i2",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 16,
+          "b": 7,
+          "answer": 9,
+          "choices": [8, 9, 10, 11],
+          "storySentences": [
+            "Ẹfun 16 ló wà nínú àpótí.",
+            "Olùkọ́ lo ẹfun 7 ní àárọ̀.",
+            "Ẹfun mélòó ló kù nínú àpótí?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.04::i2::s1",
+            "yo-NG::num.L3.04::i2::s2",
+            "yo-NG::num.L3.04::i2::s3"
+          ],
+          "visualPromptLabel": "Yọ 7 kúrò nínú 16",
+          "spokenText": "16 yọ 7 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.04::i2"
+        },
+        {
+          "id": "i3",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 18,
+          "b": 6,
+          "answer": 12,
+          "choices": [10, 11, 12, 13],
+          "storySentences": [
+            "Títí ka ìgò 18 lórí pẹpẹ.",
+            "Ó kó ìgò 6 sínú agbọ̀n.",
+            "Ìgò mélòó ló kù lórí pẹpẹ?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.04::i3::s1",
+            "yo-NG::num.L3.04::i3::s2",
+            "yo-NG::num.L3.04::i3::s3"
+          ],
+          "visualPromptLabel": "Yọ 6 kúrò nínú 18",
+          "spokenText": "18 yọ 6 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.04::i3"
+        },
+        {
+          "id": "i4",
+          "kind": "visual_operation",
+          "operator": "-",
+          "a": 20,
+          "b": 8,
+          "answer": 12,
+          "choices": [11, 12, 13, 14],
+          "storySentences": [
+            "Àgbẹ̀ ká àgbàdo 20 lóko.",
+            "Ó sun àgbàdo 8 fún ẹbí rẹ̀.",
+            "Àgbàdo mélòó ló kù?"
+          ],
+          "audioSentenceIds": [
+            "yo-NG::num.L3.04::i4::s1",
+            "yo-NG::num.L3.04::i4::s2",
+            "yo-NG::num.L3.04::i4::s3"
+          ],
+          "visualPromptLabel": "Yọ 8 kúrò nínú 20",
+          "spokenText": "20 yọ 8 kù mélòó?",
+          "audioPromptId": "yo-NG::num.L3.04::i4"
+        }
+      ]
+    }
+  ],
+  "tarlLessons": [
+    {
+      "id": "tarl.lit.L0",
+      "domain": "literacy",
+      "group": "level_0_foundations",
+      "title": "Ọjọ́ Kínní: Fáwẹ̀lì Yorùbá (a, e, ẹ, i, o, ọ, u)",
+      "durationMinutes": 5,
+      "objective": "Àwọn ọmọ yóò mọ ìyàtọ̀ láàárín e/ẹ àti o/ọ pẹ̀lú àmì abẹ́.",
+      "materials": ["Káàdì fáwẹ̀lì Yorùbá", "Pátákó àti ẹfun"],
+      "scriptSteps": [
+        "1 min (Èmi): Sọ ìró 'e' àti 'ẹ', 'o' àti 'ọ' sókè; tọ́ka sí àmì abẹ́ lẹ́tà.",
+        "2 min (Àwa): Tọ́ka sí fáwẹ̀lì lórí pátákó; àwọn ọmọ yóò pe ìró náà papọ̀.",
+        "2 min (Ìwọ): Lọ́kọ̀ọ̀kan méjì-méjì, ọmọ kan tọ́ka sí 'ẹ' tàbí 'ọ' kí èkejì sọ ìró rẹ̀."
+      ],
+      "checkQuestion": "Fi káàdì 'ọ' àti 'o' hàn kí ọmọ mẹ́ta sọ ìyàtọ̀ wọn."
+    },
+    {
+      "id": "tarl.lit.L1",
+      "domain": "literacy",
+      "group": "level_1_builders",
+      "title": "Àsopọ̀ Sílébù CV: ba, be, bi, bo, bu, bọ",
+      "durationMinutes": 5,
+      "objective": "Àwọn ọmọ yóò so kọ́ńsónáǹtì àti fáwẹ̀lì pọ̀ láti ka sílébù Yorùbá.",
+      "materials": ["Káàdì sílébù ba–bọ, ka–ko"],
+      "scriptSteps": [
+        "1 min (Èmi): Darapọ̀ 'b' + 'a' -> 'ba', 'b' + 'ọ' -> 'bọ' lórí pátákó.",
+        "2 min (Àwa): Paaro fáwẹ̀lì lẹ́yìn 'k' àti 'l' ('ka, ke, ki, ko'); gbogbo ẹgbẹ́ kà á.",
+        "2 min (Ìwọ): Kọ sílébù 'bàbá' àti 'ìyá'; jẹ́ kí tọkọtaya kọ́ ọ sínú àtẹ́wọ́."
+      ],
+      "checkQuestion": "Kọ 'bọ' àti 'rẹ' sára pátákó kí ọmọ mẹ́ta kà á sókè."
+    },
+    {
+      "id": "tarl.lit.L2",
+      "domain": "literacy",
+      "group": "level_2_readers_solvers",
+      "title": "Ìtàn Kúkúrú Yorùbá àti Ìtumọ̀ (Adé àti Ìwé)",
+      "durationMinutes": 5,
+      "objective": "Àwọn ọmọ yóò ka gbólóhùn mẹ́ta pẹ̀lú ohùn tó dán, wọn yóò sì dáhùn ìbéèrè.",
+      "materials": ["Ìwé ìtàn kúkúrú lórí káàdì"],
+      "scriptSteps": [
+        "1 min (Àpẹẹrẹ): Ka ìtàn Adé sókè pẹ̀lú àmì ohùn tó tọ́ (dò-rẹ-mi).",
+        "2 min (Àjọkà): Méjì-méjì yóò ka gbólóhùn kọ̀ọ̀kan nígbà tí wọ́n fi ìka tẹ̀lé ọ̀rọ̀.",
+        "2 min (Ìbéèrè): Béèrè 'Kí ni Adé mú ní àárọ̀?' kí àwọn ọmọ tọ́ka sí gbólóhùn tó dáhùn rẹ̀."
+      ],
+      "checkQuestion": "Kí ọmọ kan sọ ohun tó ṣẹlẹ̀ nínú ìtàn náà ní ọ̀rọ̀ tirẹ̀."
+    },
+    {
+      "id": "tarl.num.L0",
+      "domain": "numeracy",
+      "group": "level_0_foundations",
+      "title": "Kíka Ìka àti Òkúta (1–10)",
+      "durationMinutes": 5,
+      "objective": "Àwọn ọmọ yóò dámọ̀ àmì 1–5 lójúkan, wọn yóò sì ka òkúta 1–10 lọ́kọ̀ọ̀kan.",
+      "materials": ["Òkúta tàbí ìdérí ìgò mẹ́wàá fún ẹni méjì"],
+      "scriptSteps": [
+        "1 min: Na ìka 3 hàn níṣẹ́júkan; àwọn ọmọ yóò na ìka 3 bákan náà.",
+        "2 min: Fi ìka kan òkúta kọ̀ọ̀kan kí ẹ ka 1 dé 10 lẹ́sẹẹsẹ.",
+        "2 min: Pe nọ́ńbà kan láàárín 1–10; kí àwọn ọmọ kó iye náà jọ."
+      ],
+      "checkQuestion": "Kó òkúta 7 jọ kí ọmọ méjì kà á láì ṣe àṣìṣe."
+    },
+    {
+      "id": "tarl.num.L1",
+      "domain": "numeracy",
+      "group": "level_1_builders",
+      "title": "Àfiwéra Abọ́ àti Àpótí Mẹ́wàá (Make 10)",
+      "durationMinutes": 5,
+      "objective": "Àwọn ọmọ yóò fi iye méjì wéra, wọn yóò sì rí ìdàkejì tó máa pé 10.",
+      "materials": ["Àpótí mẹ́wàá lórí pátákó", "Ìdérí ìgò 10"],
+      "scriptSteps": [
+        "1 min: Fi ìdérí 9 àti 6 hàn; béèrè èwo ló pọ̀ jù.",
+        "2 min: Fi ìdérí 7 sínú àpótí mẹ́wàá; àwọn ọmọ yóò sọ iye àpótí òfo tó kù (3).",
+        "2 min: Méjì-méjì yóò dán ara wọn wò pẹ̀lú 4, 6, àti 8."
+      ],
+      "checkQuestion": "Na ìka 6 hàn kí ẹgbẹ́ náà fi iye tó máa pé 10 hàn."
+    },
+    {
+      "id": "tarl.num.L2",
+      "domain": "numeracy",
+      "group": "level_2_readers_solvers",
+      "title": "Ìṣirò Ọjà: Ìròpọ̀ àti Ìyọkúrò Nínú 20",
+      "durationMinutes": 5,
+      "objective": "Àwọn ọmọ yóò lo òfin Make-10 láti ṣírò ìròpọ̀ àti ìyọkúrò títí dé 20.",
+      "materials": ["Òkúta 20", "Ìlà nọ́ńbà 0–20 lórí pátákó"],
+      "scriptSteps": [
+        "1 min: Sọ ìtàn: 'Délé ní owó ẹyọ 8, ó rí 5 sí i.' Fi 8 + 2 = 10, + 3 = 13 hàn.",
+        "2 min: Méjì-méjì yóò ṣírò 9 + 6 àti 14 - 5 pẹ̀lú òkúta.",
+        "2 min: Kí ọmọ ṣẹ̀dá ìtàn ọjà kúkúrú fún 7 + 4."
+      ],
+      "checkQuestion": "Kí ọmọ mẹ́ta ṣírò 16 - 7 sókè kí wọ́n sì sọ ọ̀nà tí wọ́n gbà."
+    }
+  ],
+  "egraGrid": {
+    "letterSounds": [
+      "a", "e", "ẹ", "i", "o",
+      "ọ", "u", "b", "d", "f",
+      "g", "k", "l", "m", "n",
+      "p", "r", "s", "ṣ", "t"
+    ],
+    "familiarWords": [
+      "bàbá", "ìyá", "ọmọ", "ilé", "ajá",
+      "omi", "iṣu", "ìwé", "ọjà", "òjò"
+    ],
+    "storySentences": [
+      "Adé ní ìwé tuntun lórí ẹní.",
+      "Ìyá mú máńgòrò mẹ́fà láti ọjà wá.",
+      "Adé àti Kẹ́mi jẹ máńgòrò ní ilé."
+    ],
+    "comprehensionQuestions": [
+      {
+        "question": "Kí ni Adé ní lórí ẹní?",
+        "expectedAnswer": "Ìwé tuntun (ìwé)"
+      },
+      {
+        "question": "Kí ni Ìyá mú láti ọjà wá?",
+        "expectedAnswer": "Máńgòrò mẹ́fà (máńgòrò)"
+      },
+      {
+        "question": "Níbo ni Adé àti Kẹ́mi ti jẹ máńgòrò?",
+        "expectedAnswer": "Ní ilé"
+      }
+    ]
+  },
+  "egmaGrid": {
+    "numbers": [2, 5, 1, 8, 4, 10, 7, 12, 9, 15, 11, 14, 18, 16, 20],
+    "quantityPairs": [
+      { "left": 4, "right": 7, "answer": "right" },
+      { "left": 9, "right": 5, "answer": "left" },
+      { "left": 6, "right": 6, "answer": "equal" },
+      { "left": 13, "right": 10, "answer": "left" },
+      { "left": 11, "right": 16, "answer": "right" },
+      { "left": 19, "right": 14, "answer": "left" }
+    ],
+    "operations": [
+      { "a": 2, "operator": "+", "b": 3, "answer": 5, "prompt": "2 + 3 = ?" },
+      { "a": 4, "operator": "+", "b": 5, "answer": 9, "prompt": "4 + 5 = ?" },
+      { "a": 6, "operator": "-", "b": 2, "answer": 4, "prompt": "6 - 2 = ?" },
+      { "a": 8, "operator": "-", "b": 3, "answer": 5, "prompt": "8 - 3 = ?" },
+      { "a": 5, "operator": "+", "b": 5, "answer": 10, "prompt": "5 + 5 = ?" },
+      { "a": 7, "operator": "+", "b": 4, "answer": 11, "prompt": "7 + 4 = ?" },
+      { "a": 10, "operator": "-", "b": 6, "answer": 4, "prompt": "10 - 6 = ?" },
+      { "a": 9, "operator": "+", "b": 6, "answer": 15, "prompt": "9 + 6 = ?" },
+      { "a": 14, "operator": "-", "b": 5, "answer": 9, "prompt": "14 - 5 = ?" },
+      { "a": 12, "operator": "+", "b": 8, "answer": 20, "prompt": "12 + 8 = ?" }
+    ]
+  }
+}
