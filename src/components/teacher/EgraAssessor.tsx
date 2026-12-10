@@ -243,7 +243,7 @@ export function EgraAssessor({
     const csv = exportAssessmentsCsv(assessments);
     downloadTextFile(
       csv,
-      'kawepod-assessments-anonymized.csv',
+      'sabipod-assessments-anonymized.csv',
       'text/csv;charset=utf-8',
     );
   };

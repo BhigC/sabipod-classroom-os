@@ -5,13 +5,13 @@ import type {
   SyllableBuildItem,
   WordBuildItem,
 } from '../../data/languagePacks/schema';
-import type { KawePodStore } from '../../storage/db';
+import type { SabiPodStore } from '../../storage/db';
 import type { LanguageCode } from '../../types/domain';
 
 export interface LiteracyActivityProps {
   item: LiteracyItem;
   languageCode: LanguageCode;
-  store: KawePodStore;
+  store: SabiPodStore;
   cooldownActive: boolean;
   itemSolved: boolean;
   feedbackMessage: string | null;

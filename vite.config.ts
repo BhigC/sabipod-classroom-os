@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeManifestIcons: false,
       manifest: {
-        name: 'KawePod Classroom OS',
-        short_name: 'KawePod',
+        name: 'SabiPod Classroom OS',
+        short_name: 'SabiPod',
         description:
           'Offline-first Grade 1 literacy and numeracy Classroom OS with bidirectional QR sync and Teacher TaRL Copilot.',
         theme_color: '#B45309',

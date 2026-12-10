@@ -49,7 +49,7 @@ const SCOPE_INDEX = new Map(LANGUAGE_SCOPES.map((s, idx) => [s, idx]));
 const DOMAIN_INDEX = new Map(DOMAINS.map((d, idx) => [d, idx]));
 const STATUS_INDEX = new Map(MASTERY_STATUSES.map((s, idx) => [s, idx]));
 
-const CHUNK_HEADER_RE = /^kawepod:v1:(p2t|t2p):(\d+)\/(\d+):([A-Za-z0-9_-]+)$/;
+const CHUNK_HEADER_RE = /^sabipod:v1:(p2t|t2p):(\d+)\/(\d+):([A-Za-z0-9_-]+)$/;
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const EPOCH_UTC_MS = parseIsoDateUtcMs(EPOCH_DATE_ISO);
 
@@ -298,7 +298,7 @@ function sliceBase64IntoChunks(
     let part = 1;
 
     while (offset < b64url.length) {
-      const prefix = `kawepod:v1:${direction}:${part}/${estimatedTotal}:`;
+      const prefix = `sabipod:v1:${direction}:${part}/${estimatedTotal}:`;
       const capacity = limit - prefix.length;
       if (capacity <= 0) {
         throw new Error(`maxChunkBytes (${limit}) is too small for chunk framing`);
@@ -339,7 +339,7 @@ function encodeSyncChunks(
   return sliceBase64IntoChunks(direction, b64url, maxChunkBytes);
 }
 
-/** Encodes a student tablet pod's children and skill progress into <=900B kawepod:v1 QR chunks. */
+/** Encodes a student tablet pod's children and skill progress into <=900B sabipod:v1 QR chunks. */
 export function encodePodToTeacherChunks(opts: {
   podId: string;
   children: ChildProfile[];
@@ -349,7 +349,7 @@ export function encodePodToTeacherChunks(opts: {
   return encodeSyncChunks('p2t', opts.podId, opts.children, opts.progress, opts.maxChunkBytes);
 }
 
-/** Encodes teacher spot-check decisions and pod updates into <=900B kawepod:v1 QR chunks. */
+/** Encodes teacher spot-check decisions and pod updates into <=900B sabipod:v1 QR chunks. */
 export function encodeTeacherToPodChunks(opts: {
   podId: string;
   children: ChildProfile[];
@@ -565,7 +565,7 @@ function decodeProgressTuple(raw: unknown, children: ChildProfile[]): SkillProgr
   return progress;
 }
 
-/** Validates, reorders, deduplicates, and decodes kawepod:v1 QR chunks without throwing. */
+/** Validates, reorders, deduplicates, and decodes sabipod:v1 QR chunks without throwing. */
 export function decodeSyncChunks(chunks: string[]): DecodeSyncResult {
   try {
     if (!Array.isArray(chunks) || chunks.length === 0) {
@@ -586,7 +586,7 @@ export function decodeSyncChunks(chunks: string[]): DecodeSyncResult {
     for (const chunk of uniqueTrimmed) {
       const match = CHUNK_HEADER_RE.exec(chunk);
       if (!match) {
-        return { ok: false, error: 'Invalid KawePod QR chunk format.' };
+        return { ok: false, error: 'Invalid SabiPod QR chunk format.' };
       }
 
       const chunkDir = match[1] as SyncDirection;
@@ -660,16 +660,16 @@ export function decodeSyncChunks(chunks: string[]): DecodeSyncResult {
     }
 
     if (!Array.isArray(parsed) || parsed.length !== 4) {
-      return { ok: false, error: 'Invalid KawePod sync payload structure.' };
+      return { ok: false, error: 'Invalid SabiPod sync payload structure.' };
     }
 
     const [version, podRef, rawChildren, rawProgress] = parsed;
     if (version !== WIRE_VERSION) {
-      return { ok: false, error: 'Unsupported KawePod sync payload version.' };
+      return { ok: false, error: 'Unsupported SabiPod sync payload version.' };
     }
     const podId = resolvePodRef(podRef);
     if (!podId || !Array.isArray(rawChildren) || !Array.isArray(rawProgress)) {
-      return { ok: false, error: 'Invalid KawePod sync payload fields.' };
+      return { ok: false, error: 'Invalid SabiPod sync payload fields.' };
     }
 
     const children: ChildProfile[] = [];
@@ -692,7 +692,7 @@ export function decodeSyncChunks(chunks: string[]): DecodeSyncResult {
 
     return { ok: true, direction, podId, children, progress };
   } catch {
-    return { ok: false, error: 'Failed to decode KawePod QR chunks.' };
+    return { ok: false, error: 'Failed to decode SabiPod QR chunks.' };
   }
 }
 

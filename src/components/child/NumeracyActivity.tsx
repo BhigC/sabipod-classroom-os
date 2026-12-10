@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { playPromptAudio } from '../../audio/audioEngine';
 import type { NumeracyItem } from '../../data/languagePacks/schema';
-import type { KawePodStore } from '../../storage/db';
+import type { SabiPodStore } from '../../storage/db';
 import type { LanguageCode } from '../../types/domain';
 
 export interface NumeracyActivityProps {
   item: NumeracyItem;
   languageCode: LanguageCode;
-  store: KawePodStore;
+  store: SabiPodStore;
   cooldownActive: boolean;
   itemSolved: boolean;
   feedbackMessage: string | null;

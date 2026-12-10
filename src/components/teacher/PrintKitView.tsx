@@ -75,7 +75,7 @@ export function PrintKitView({ childrenList, activeLanguage }: PrintKitViewProps
       <article className="card print-sheet" data-testid="print-stimulus-sheet">
         <header className="print-sheet__header">
           <div className="print-sheet__title">
-            ☀️ KAWEPOD Grade 1 Child Stimulus Sheet — {pack.name} ({pack.code})
+            ☀️ SABIPOD Grade 1 Child Stimulus Sheet — {pack.name} ({pack.code})
           </div>
           <div className="print-sheet__meta">{pack.regionLabel}</div>
         </header>
@@ -164,7 +164,7 @@ export function PrintKitView({ childrenList, activeLanguage }: PrintKitViewProps
       >
         <header className="print-sheet__header">
           <div className="print-sheet__title">
-            ☀️ KAWEPOD Cut-Out Picture Badges (
+            ☀️ SABIPOD Cut-Out Picture Badges (
             {childrenList.length > 0 ? 'Active Roster' : 'Sample 16 Badges'})
           </div>
           <div className="print-sheet__meta">Cut along dashed lines</div>

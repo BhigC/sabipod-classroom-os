@@ -1,11 +1,11 @@
-# KawePod Classroom OS — Product & Deployment Specifications (Framework 2)
+# SabiPod Classroom OS — Product & Deployment Specifications (Framework 2)
 
 **Submission Track:** XPRIZE Accelerate Learning — Last Mile Moonshot (Sub-Saharan Africa)  
-**Team:** Team KawePod (Headquarters: Nigeria, Sub-Saharan Africa — \$0 Fee-Waiver Eligible)  
+**Team:** Team SabiPod (Headquarters: Nigeria, Sub-Saharan Africa — \$0 Fee-Waiver Eligible)  
 **Role Contacts (Confirm on `pop.xprize.org`):** Team Lead · Designated Safeguarding Officer · Data Protection Officer  
 **Document Version:** 1.0 (December 10, 2026)  
 **Target Learners:** Grade 1 (ages 6–7) in public and community primary schools across Nigeria, Rwanda, and Kenya  
-**Primary Runtime:** Offline-first Android Chrome PWA (`dist/`, Workbox Service Worker + IndexedDB `kawepod_db_v1`)  
+**Primary Runtime:** Offline-first Android Chrome PWA (`dist/`, Workbox Service Worker + IndexedDB `sabipod_db_v1`)  
 
 ---
 
@@ -17,10 +17,10 @@ Existing single-modality interventions fail at two predictable points:
 - **Pure offline tablet apps** plateau when learners guess through 2-choice quizzes, hit multi-day blackouts on central charging carts, or spend hours tapping screens disconnected from what the teacher teaches the rest of the day.
 - **Paper-only Teaching at the Right Level (TaRL)** delivers strong gains (+0.40 to +0.85 SD in Zambia and northern Nigeria RCTs), yet stalls at scale when a single teacher cannot diagnose 60 children weekly or run three differentiated lessons without costly in-person coaching workshops.
 
-**KawePod Classroom OS** closes that loop inside the XPRIZE Moonshot ceiling of **$\le$1 hour/day of student screen time** and **\$18.43/child/year** (strictly under the \$40.00 Moonshot cap):
+**SabiPod Classroom OS** closes that loop inside the XPRIZE Moonshot ceiling of **$\le$1 hour/day of student screen time** and **\$18.43/child/year** (strictly under the \$40.00 Moonshot cap):
 
 1. **20-Minute Anti-Guessing Child Pods:** Eight shared \$65 7-inch Android Go tablets (`POD-1` through `POD-8`, 8–10 learners each) run offline constructive Literacy, Concrete-Representational-Abstract (CRA) Numeracy, and micro-SEL tasks with zero reading required at login.
-2. **2-Second Zero-Wi-Fi Bidirectional QR Sync (`kawepod:v1`):** At the end of a pod rotation, the teacher's smartphone scans a single sub-900-byte QR code off each tablet (`pod_to_teacher`) and beams updated mastery verifications back (`teacher_to_pod`)—no router, SIM data, or cloud server involved.
+2. **2-Second Zero-Wi-Fi Bidirectional QR Sync (`sabipod:v1`):** At the end of a pod rotation, the teacher's smartphone scans a single sub-900-byte QR code off each tablet (`pod_to_teacher`) and beams updated mastery verifications back (`teacher_to_pod`)—no router, SIM data, or cloud server involved.
 3. **PIN-Locked Teacher TaRL Copilot:** Automatically sorts all 60 learners into three skill-matched TaRL circles for Literacy and Numeracy, surfaces a prioritized 15-second live oral Spot-Check Queue, and opens 5-minute scripted mother-tongue lessons for the remaining 4 hours of daily instruction.
 4. **1-Minute Oral EGRA/EGMA Assessor & Teacher Voice Studio:** Provides standardized timed fluency checks (`CLPM`, `CWPM`, 5-consecutive-miss early stop), printable stimulus sheets, and a 10-minute offline audio recorder so local teachers record authentic regional phonemes and stories in their own voices.
 
@@ -28,14 +28,14 @@ Existing single-modality interventions fail at two predictable points:
 
 ## 2. Point-by-Point Alignment with the 7 XPRIZE Judging Criteria
 
-| XPRIZE Judging Criterion | KawePod Design Mechanism & Verifiable Evidence |
+| XPRIZE Judging Criterion | SabiPod Design Mechanism & Verifiable Evidence |
 | :--- | :--- |
-| **1. Community-Specific / Child-Ecosystem Centered** | Co-designed for overcrowded SSA classrooms (`50–80` learners). Ships 5 regional starter language packs (`en-NG`, `yo-NG`, `ha-NG`, `rw-RW`, `sw-KE`) with culturally familiar contexts (market word problems, local learner names). **Teacher Voice Pack Studio** allows any local teacher to record authentic dialect phoneme and story clips in 10 minutes offline and share them across pod tablets as a single `.json` bundle (`kawepod-voicepack:v1`). |
+| **1. Community-Specific / Child-Ecosystem Centered** | Co-designed for overcrowded SSA classrooms (`50–80` learners). Ships 5 regional starter language packs (`en-NG`, `yo-NG`, `ha-NG`, `rw-RW`, `sw-KE`) with culturally familiar contexts (market word problems, local learner names). **Teacher Voice Pack Studio** allows any local teacher to record authentic dialect phoneme and story clips in 10 minutes offline and share them across pod tablets as a single `.json` bundle (`sabipod-voicepack:v1`). |
 | **2. Personalized / Learner-Centered** | Tracks mastery individually per `(childId, languageScope, skillId)` across 32 skills (16 language-scoped Literacy + 16 universal Numeracy). Uses non-blocking progression: learners waiting on teacher verification continue parallel Tier $N$ drills, and Tier $N+1$ unlocks automatically once $\ge$70% of Tier $N$ skills reach `mastered`. Teacher TaRL groups update dynamically from synced pod mastery and override cleanly whenever formal oral EGRA/EGMA scores indicate a learner needs review. |
-| **3. Resilient** | Runs 100% offline after initial PWA precache (`vite-plugin-pwa` Workbox `dist/sw.js`) inside IndexedDB (`kawepod_db_v1`). Three-tier audio fallback (`teacher_blob` -> OS Web Speech -> gentle Web Audio chime + phoneme mouth/visual cue) prevents crashes on silent or low-voice tablets without giving away answers. Hardware-independent fallbacks include **No-Mic Mode** (`"I Said It Aloud"`) for 80 dB tin-roof rooms and copy/paste token + `.json` file exchange when a tablet camera is damaged or lighting is dim. |
+| **3. Resilient** | Runs 100% offline after initial PWA precache (`vite-plugin-pwa` Workbox `dist/sw.js`) inside IndexedDB (`sabipod_db_v1`). Three-tier audio fallback (`teacher_blob` -> OS Web Speech -> gentle Web Audio chime + phoneme mouth/visual cue) prevents crashes on silent or low-voice tablets without giving away answers. Hardware-independent fallbacks include **No-Mic Mode** (`"I Said It Aloud"`) for 80 dB tin-roof rooms and copy/paste token + `.json` file exchange when a tablet camera is damaged or lighting is dim. |
 | **4. District-Scale Deployment** | Supports up to **80 learners per class** via 8 pod-pinned tablets and 80 unique colorblind-safe badges (`16` animals × `5` hues with distinct border patterns: stripes, dots, solid, checks, waves). Requires zero typing or reading at child login (`1-tap` pod grid for $\le$12 children; `2-step Color -> Animal` picker when >12). Daily timers display a gentle rotation banner at **20 min** (`1,200s`), a soft badge at **45 min** (`2,700s`), and an automatic hard lock at **60 min** (`3,600s`). |
 | **5. Effective** | Combines spaced retrieval, constructive production tasks, and live adult verification to eliminate tap-spam false mastery. Promotion to `needs_oral_check` requires $\ge$80% accuracy on $\ge$4 constructive items across **$\ge$2 distinct ISO calendar days** plus an oral speech attempt ($\ge$350ms RAM-only RMS Voice Activity Detection or explicit No-Mic self-check). Final `mastered` certification requires live 15-second Teacher Spot-Check or EGRA/EGMA pass. Built-in baseline/midline/endline assessor tracks `+X pp` mastery against the **$\ge$50pp Moonshot bar**. |
-| **6. Sustainably Scalable** | Zero recurring SaaS, cloud LLM, or per-seat licensing fees. Static client-side architecture (`dist/` < 350 KB gzipped main bundle) deploys via Android Chrome PWA ("Add to Home Screen") in Phase 1 and Capacitor `.apk` sideloading in Phase 2. Automated 5-minute scripted TaRL circles replace costly external residential teacher workshops, allowing government supervisors to adopt KawePod within existing termly budgets. |
+| **6. Sustainably Scalable** | Zero recurring SaaS, cloud LLM, or per-seat licensing fees. Static client-side architecture (`dist/` < 350 KB gzipped main bundle) deploys via Android Chrome PWA ("Add to Home Screen") in Phase 1 and Capacitor `.apk` sideloading in Phase 2. Automated 5-minute scripted TaRL circles replace costly external residential teacher workshops, allowing government supervisors to adopt SabiPod within existing termly budgets. |
 | **7. Equitable Cost** | Verified in `src/engines/teaEngine.ts` at **\$18.43 / child / year** under default Moonshot assumptions (60 kids, 8 tablets, 3-year life, 15% annual breakage, \$360/yr teacher support, \$330/yr field ops)—leaving a **\$21.57/child/year safety buffer** under XPRIZE's \$40 ceiling. Also includes a **Core Hardware-Light** configuration (**\$6.91 / child / year**, strictly under the \$10 Core cap) using one teacher smartphone and laminated print kits. |
 
 ---
@@ -88,7 +88,7 @@ Numeracy skills share the `'universal'` scope so quantitative mastery transfers 
 [1. CHILD POD (8x $65 Android Go Tablets)]
     3-sec picture-badge login (Pod-pinned 8-10 kids/tablet)
     -> 20-min Constructive Practice + RAM-only Oral Echo + 15s SEL Breath
-    -> "kawepod:v1:p2t" QR code (1 frame <= 900 bytes)
+    -> "sabipod:v1:p2t" QR code (1 frame <= 900 bytes)
                     |
                     v  (2-sec camera scan or paste/.json fallback)
 [2. TEACHER TARL COPILOT (Teacher Smartphone)]
@@ -97,13 +97,13 @@ Numeracy skills share the `'universal'` scope so quantitative mastery transfers 
     -> 5-min Scripted Daily Lesson per group (4 hours/day classroom impact)
     -> 1-Min EGRA/EGMA Assessor + Printable Stimulus & Cut-Out Badge Kit
                     |
-                    v  (teacher decisions beamed back via "kawepod:v1:t2p" QR)
+                    v  (teacher decisions beamed back via "sabipod:v1:t2p" QR)
 [3. POD TABLET UPDATED]
     -> Verified skills unlock Tier N+1 (>=70% rule); retry items reopen cleanly.
 ```
 
 ### 4.1 Bidirectional Zero-Wi-Fi Sync (`src/engines/qrSyncEngine.ts`)
-- **Compact Wire Tuple:** Encodes `EPOCH_DATE_ISO` (`2026-12-01`) day offsets, pod/animal/color integer indices, daily tech seconds, attempt counts, oral flags, and teacher verification timestamps into base64url frames prefixed `kawepod:v1:<p2t|t2p>:<part>/<total>:<payload>`.
+- **Compact Wire Tuple:** Encodes `EPOCH_DATE_ISO` (`2026-12-01`) day offsets, pod/animal/color integer indices, daily tech seconds, attempt counts, oral flags, and teacher verification timestamps into base64url frames prefixed `sabipod:v1:<p2t|t2p>:<part>/<total>:<payload>`.
 - **Single-Frame Efficiency:** An 8–10 child pod sync fits inside **one <=900-byte QR frame**, automatically chunking cleanly only if payloads grow larger.
 - **Deterministic Merge Authority:**
   - `distinctPracticeDays`: set union across devices (never loses verified multi-day spacing).
@@ -133,7 +133,7 @@ Every JSON file in `src/data/languagePacks/` is validated in CI by `validateLang
 
 **Teacher Voice Pack Studio (`src/components/teacher/VoicePackStudio.tsx`):**
 - Teachers record native prompts offline directly into IndexedDB store `teacherVoiceBlobs` (strictly capped at **4s / 120 KB** for single phonemes/words and **5s / 150 KB** per sentence slot for stories).
-- One click exports `kawepod-voicepack-<lang>.json` (`kawepod-voicepack:v1`) for offline file import across all 8 classroom pod tablets via OTG USB, Bluetooth file drop, or SD card.
+- One click exports `sabipod-voicepack-<lang>.json` (`sabipod-voicepack:v1`) for offline file import across all 8 classroom pod tablets via OTG USB, Bluetooth file drop, or SD card.
 
 ---
 

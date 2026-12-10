@@ -76,7 +76,7 @@ export function TeaSimulator({ initialPreset = 'moonshot_60' }: TeaSimulatorProp
     const csv = exportTeaCsv(inputs, breakdown);
     downloadTextFile(
       csv,
-      'kawepod-tea-appendix-c.csv',
+      'sabipod-tea-appendix-c.csv',
       'text/csv;charset=utf-8',
     );
   };

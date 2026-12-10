@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { getLanguagePack } from '../../data/languagePacks';
 import { applyTeacherSpotCheck } from '../../engines/masteryEngine';
-import type { KawePodStore } from '../../storage/db';
+import type { SabiPodStore } from '../../storage/db';
 import type { ChildProfile, LanguageCode, SkillProgress } from '../../types/domain';
 import { resolveChildBadge } from '../child/ChildPodLogin';
 
@@ -10,7 +10,7 @@ export interface SpotCheckQueueProps {
   progress: SkillProgress[];
   activeLanguage: LanguageCode;
   activePodId?: string;
-  store: KawePodStore;
+  store: SabiPodStore;
   todayIso?: string;
   onProgressChange: (nextProgress: SkillProgress[]) => void;
 }

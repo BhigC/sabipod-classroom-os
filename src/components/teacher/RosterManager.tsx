@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { listLanguagePacks } from '../../data/languagePacks';
 import { HARD_LOCK_SEC } from '../../engines/masteryEngine';
-import type { KawePodStore } from '../../storage/db';
+import type { SabiPodStore } from '../../storage/db';
 import {
   POD_IDS,
   getAllBadgeCombinations,
@@ -17,7 +17,7 @@ export interface RosterManagerProps {
   childrenList: ChildProfile[];
   progress?: SkillProgress[];
   settings: AppSettings;
-  store: KawePodStore;
+  store: SabiPodStore;
   todayIso?: string;
   onChildrenChange: (children: ChildProfile[]) => void;
   onProgressChange?: (progress: SkillProgress[]) => void;

@@ -1,8 +1,8 @@
-# KawePod Classroom OS — Appendix C TEA Cost Model & Scaling Plan (Framework 1)
+# SabiPod Classroom OS — Appendix C TEA Cost Model & Scaling Plan (Framework 1)
 
 **Submission Track:** XPRIZE Accelerate Learning — Last Mile Moonshot (Sub-Saharan Africa)  
 **Secondary Compatibility:** Core Track ("Design for Scale") via `core_hardware_light` preset  
-**Team:** Team KawePod (Headquarters: Nigeria, Sub-Saharan Africa — \$0 Fee-Waiver Eligible)  
+**Team:** Team SabiPod (Headquarters: Nigeria, Sub-Saharan Africa — \$0 Fee-Waiver Eligible)  
 **Verified Engine Source:** `src/engines/teaEngine.ts` + interactive `TEA Judge Hub` in the live PWA  
 **Document Version:** 1.0 (December 10, 2026)  
 
@@ -10,7 +10,7 @@
 
 ## 1. Mandatory XPRIZE Appendix C Declarations
 
-Per XPRIZE Accelerate Learning Framework 1 (Techno-Economic Analysis / Levelized Cost of Product — LCOP) guidelines, Team KawePod declares every modeling basis explicitly:
+Per XPRIZE Accelerate Learning Framework 1 (Techno-Economic Analysis / Levelized Cost of Product — LCOP) guidelines, Team SabiPod declares every modeling basis explicitly:
 
 1. **Deployment Scale (Unit & Trajectory):**
    - **Unit Classroom Basis:** **60 Grade 1 learners per classroom** (typical Nigerian/East African public primary Grade 1 class size), served by 8 shared learner tablets + 1 teacher smartphone + 1 solar lockbox + 8 headsets + 1 laminated print kit.
@@ -66,7 +66,7 @@ A common cost-model error is treating teacher coaching (`$360/class/yr`) and fie
 | **6. Core Hardware-Light (`core_hardware_light`)** | 60 | 0 | 3 | 10% | \$195.00 | \$1.08 | \$0.33 | \$3.00 | \$2.50 | **\$6.91** | **PASS** (\$33.09 buffer) | **PASS** (\$3.09 buffer) |
 
 ### Key Takeaways from Sensitivity Testing
-- Even under **simultaneous worst-case rural shocks** (35 students instead of 60, 2-year hardware write-off instead of 3 years, and 30% annual hardware breakage—double normal wear), KawePod lands at **\$35.95 / child / year**, clearing XPRIZE's \$40.00 ceiling without cutting teacher coaching or field QA.
+- Even under **simultaneous worst-case rural shocks** (35 students instead of 60, 2-year hardware write-off instead of 3 years, and 30% annual hardware breakage—double normal wear), SabiPod lands at **\$35.95 / child / year**, clearing XPRIZE's \$40.00 ceiling without cutting teacher coaching or field QA.
 - In `core_hardware_light` (**\$6.91 / child / year**), student pods drop to \$0 while the teacher still runs the full Android Copilot, QR/CSV/EGRA/EGMA scorer, 5-minute scripted TaRL circles, and laminated phonics/math cards (`$90` kit + `$80` teacher phone + `$25` solar powerbank + `$180/yr` support + `$150/yr` ops = `$6.91/child/yr`), providing ministries a **sub-\$10 Core Track scaling tier**.
 
 ---
@@ -91,11 +91,11 @@ A common cost-model error is treating teacher coaching (`$360/class/yr`) and fie
 - **Operational Shifts:**
   - Transition tablet/lockbox assembly to regional wholesale bulk orders (reducing 7" tablet unit landed price from \$65 toward \$50–\$55 and solar lockboxes from \$120 toward \$95).
   - Embed one local cluster technician per 10 schools on a motorbike route with a 15% hot-swap buffer of pre-flashed tablets and replacement headsets so broken hardware never interrupts instruction for more than 48 hours.
-  - Export standardized pseudonymous `kawepod-assessments-anonymized.csv` packets for external verification alongside IDinsight's independent enumerator tools.
+  - Export standardized pseudonymous `sabipod-assessments-anonymized.csv` packets for external verification alongside IDinsight's independent enumerator tools.
 
 ### Phase 4: District & Ministry Scale (2029+ — 1,000 Schools / ~60,000–120,000 Learners)
 - **Target Public Buyers & Governance Partners:** Nigerian State Universal Basic Education Boards (SUBEBs) & UBEC, Rwanda Ministry of Education (MINEDUC / REB), Kenya county education directorates, AUDA-NEPAD, and national NGO implementers.
-- **Why Governments Adopt KawePod Without Permanent Philanthropy:**
+- **Why Governments Adopt SabiPod Without Permanent Philanthropy:**
   1. **Zero Cloud/Data Bills:** No recurring mobile data bundles, cloud API token costs, or per-seat foreign SaaS licenses—eliminating the #1 failure mode of African EdTech procurements once donor grants end.
   2. **Bulk Hardware + Embedded Supervision:** At 1,000-school volume (8,000+ tablets), volume CapEx + absorption of routine teacher coaching into existing government School Support Officer (SSO) visits lowers total steady-state Moonshot LCOP toward **\$13.50–\$15.00 / child / year**.
   3. **Modular Budget Flexibility:** Districts with existing literacy budgets can adopt **Core Hardware-Light (\$6.91/child/yr)** across every rural school immediately, upgrading priority remediation schools to full 8-tablet Moonshot pods (**\$18.43/child/yr**) as capital budgets allow.

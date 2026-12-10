@@ -13,7 +13,7 @@ const REQUIRED_DOCS = [
 ];
 
 describe('XPRIZE submission pack integrity', () => {
-  it('ships all 6 submission/packaging docs + README with zero placeholders and consistent Team KawePod facts', () => {
+  it('ships all 6 submission/packaging docs + README with zero placeholders and consistent Team SabiPod facts', () => {
     for (const rel of REQUIRED_DOCS) {
       const abs = resolve(process.cwd(), rel);
       expect(existsSync(abs), `missing ${rel}`).toBe(true);
@@ -28,8 +28,8 @@ describe('XPRIZE submission pack integrity', () => {
       resolve(process.cwd(), 'docs/submission/product-and-deployment-spec.md'),
       'utf8',
     );
-    expect(productDoc).toContain('Team KawePod');
-    expect(productDoc).toContain('kawepod:v1');
+    expect(productDoc).toContain('Team SabiPod');
+    expect(productDoc).toContain('sabipod:v1');
 
     const teaDoc = readFileSync(
       resolve(process.cwd(), 'docs/submission/tea-cost-model-and-scaling.md'),
@@ -50,8 +50,8 @@ describe('XPRIZE submission pack integrity', () => {
       'utf8',
     );
     expect(privacyDoc).toMatch(/RAM-only|transient RAM/i);
-    expect(privacyDoc).toContain('Team KawePod');
-    expect(privacyDoc).toContain('kawepod_db_v1');
+    expect(privacyDoc).toContain('Team SabiPod');
+    expect(privacyDoc).toContain('sabipod_db_v1');
 
     const pilotDoc = readFileSync(
       resolve(process.cwd(), 'docs/submission/january-pilot-protocol.md'),

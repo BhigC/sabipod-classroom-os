@@ -9,7 +9,7 @@ import {
   getUnlockedMaxTier,
   recordSkillSession,
 } from '../../engines/masteryEngine';
-import type { KawePodStore } from '../../storage/db';
+import type { SabiPodStore } from '../../storage/db';
 import {
   resolveLanguageScope,
   type ChildProfile,
@@ -29,7 +29,7 @@ export interface ChildSessionViewProps {
   languageCode: LanguageCode;
   progress: SkillProgress[];
   demoSpacedMode: boolean;
-  store: KawePodStore;
+  store: SabiPodStore;
   todayIso: string;
   teacherPin?: string;
   onProgressUpdated: (updated: SkillProgress) => void;

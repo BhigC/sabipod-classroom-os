@@ -3,9 +3,9 @@ import { ChildPodLogin } from './components/child/ChildPodLogin';
 import { ChildSessionView } from './components/child/ChildSessionView';
 import { HARD_LOCK_SEC } from './engines/masteryEngine';
 import {
-  KAWEPOD_DB_NAME,
-  createKawePodStore,
-  type KawePodStore,
+  SABIPOD_DB_NAME,
+  createSabiPodStore,
+  type SabiPodStore,
 } from './storage/db';
 import { buildSampleNigerianClassroom } from './storage/seed';
 import {
@@ -40,13 +40,13 @@ function getTodayIso(): string {
 }
 
 /**
- * Root KawePod Classroom OS offline PWA shell:
- * - Boots IndexedDB (`kawepod_db_v1`) locally with zero cloud calls
+ * Root SabiPod Classroom OS offline PWA shell:
+ * - Boots IndexedDB (`sabipod_db_v1`) locally with zero cloud calls
  * - Exposes a live online/offline status pill and Child Pod <-> Teacher/Judge Hub switcher
  * - Presents a 1-tap "Load Sample 12-Child Nigerian Classroom" welcome card when empty
  */
-export function App({ dbName = KAWEPOD_DB_NAME }: AppProps) {
-  const [store, setStore] = useState<KawePodStore | null>(null);
+export function App({ dbName = SABIPOD_DB_NAME }: AppProps) {
+  const [store, setStore] = useState<SabiPodStore | null>(null);
   const [bootError, setBootError] = useState<string | null>(null);
 
   const [childrenList, setChildrenList] = useState<ChildProfile[]>([]);
@@ -108,7 +108,7 @@ export function App({ dbName = KAWEPOD_DB_NAME }: AppProps) {
     setStore(null);
     setBootError(null);
 
-    createKawePodStore(dbName)
+    createSabiPodStore(dbName)
       .then(async (openedStore) => {
         const [
           loadedChildren,
@@ -450,7 +450,7 @@ export function App({ dbName = KAWEPOD_DB_NAME }: AppProps) {
               <div className="card app-welcome-card">
                 <div>
                   <h2 className="teacher-section-title">
-                    Welcome to KawePod Classroom OS
+                    Welcome to SabiPod Classroom OS
                   </h2>
                   <p className="teacher-section-subtitle">
                     Offline-first Grade 1 literacy, CRA numeracy, TaRL Copilot, 1-min EGRA/EGMA,

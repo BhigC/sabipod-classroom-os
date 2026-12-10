@@ -10,8 +10,8 @@ import {
   type TeacherVoiceClip,
 } from '../types/domain';
 
-export const KAWEPOD_DB_NAME = 'kawepod_db_v1';
-const KAWEPOD_DB_VERSION = 1;
+export const SABIPOD_DB_NAME = 'sabipod_db_v1';
+const SABIPOD_DB_VERSION = 1;
 const SETTINGS_KEY = 'app';
 
 export const TEACHER_VOICE_LIMITS = {
@@ -19,7 +19,7 @@ export const TEACHER_VOICE_LIMITS = {
   sentence: { maxBytes: 150 * 1024, maxBytesLabel: '150 KB', maxDurationMs: 5000 },
 } as const;
 
-export const VOICE_PACK_FORMAT = 'kawepod-voicepack:v1' as const;
+export const VOICE_PACK_FORMAT = 'sabipod-voicepack:v1' as const;
 
 interface StoredTeacherVoiceRecord {
   promptKey: string;
@@ -31,7 +31,7 @@ interface StoredTeacherVoiceRecord {
   updatedAt: string;
 }
 
-interface KawePodDBSchema extends DBSchema {
+interface SabiPodDBSchema extends DBSchema {
   children: {
     key: string;
     value: ChildProfile;
@@ -72,7 +72,7 @@ export interface ExportedTeacherVoicePack {
   clips: SerializedVoiceClip[];
 }
 
-export interface KawePodStore {
+export interface SabiPodStore {
   listChildren(): Promise<ChildProfile[]>;
   saveChild(child: ChildProfile): Promise<void>;
   deleteChild(id: string): Promise<void>;
@@ -169,7 +169,7 @@ function isSupportedLanguage(code: unknown): code is LanguageCode {
 }
 
 async function deleteByChildIndex(
-  db: IDBPDatabase<KawePodDBSchema>,
+  db: IDBPDatabase<SabiPodDBSchema>,
   childId: string,
 ): Promise<void> {
   const tx = db.transaction(['children', 'skillProgress', 'assessments'], 'readwrite');
@@ -193,14 +193,14 @@ async function deleteByChildIndex(
 }
 
 /**
- * Opens the offline IndexedDB store (`kawepod_db_v1` by default).
+ * Opens the offline IndexedDB store (`sabipod_db_v1` by default).
  * Privacy-by-design: only learner progress, metadata, settings, and teacher clips are stored;
  * no child biometric voice audio store is ever created.
  */
-export async function createKawePodStore(
-  dbName: string = KAWEPOD_DB_NAME,
-): Promise<KawePodStore> {
-  const db = await openDB<KawePodDBSchema>(dbName, KAWEPOD_DB_VERSION, {
+export async function createSabiPodStore(
+  dbName: string = SABIPOD_DB_NAME,
+): Promise<SabiPodStore> {
+  const db = await openDB<SabiPodDBSchema>(dbName, SABIPOD_DB_VERSION, {
     upgrade(database) {
       if (!database.objectStoreNames.contains('children')) {
         database.createObjectStore('children', { keyPath: 'id' });

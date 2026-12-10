@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { playPromptAudio } from '../../audio/audioEngine';
 import { listLanguagePacks } from '../../data/languagePacks';
 import { getDailyTechState } from '../../engines/masteryEngine';
-import type { KawePodStore } from '../../storage/db';
+import type { SabiPodStore } from '../../storage/db';
 import {
   BADGE_ANIMALS,
   BADGE_COLORS,
@@ -25,7 +25,7 @@ export interface ChildPodLoginProps {
   onChangeLanguage: (lang: LanguageCode) => void;
   onRequestTeacherMode: () => void;
   onTeacherUnlockChild?: (childId: string) => void;
-  store?: KawePodStore;
+  store?: SabiPodStore;
 }
 
 const WELCOME_PROMPTS: Record<LanguageCode, string> = {
@@ -38,7 +38,7 @@ const WELCOME_PROMPTS: Record<LanguageCode, string> = {
 
 const FALLBACK_AUDIO_STORE = {
   getTeacherVoiceBlob: async () => undefined,
-} as unknown as KawePodStore;
+} as unknown as SabiPodStore;
 
 /** Resolves a learner's animal and colorblind-safe color metadata with safe defaults. */
 export function resolveChildBadge(
@@ -163,7 +163,7 @@ export function ChildPodLogin({
     <div className="app-shell">
       <header className="app-topbar">
         <div className="child-topbar__brand">
-          <span className="child-brand-title">☀️ KAWEPOD</span>
+          <span className="child-brand-title">☀️ SABIPOD</span>
           <span className="status-pill status-pill--info">Pod Mode</span>
         </div>
 

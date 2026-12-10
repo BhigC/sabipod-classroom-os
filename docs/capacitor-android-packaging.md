@@ -1,14 +1,14 @@
 # Semifinals Packaging Guide: Capacitor Android `.apk` (Zero-Internet Distribution)
 
 **Scope:** Phase 2 / XPRIZE Moonshot Semifinals (~10 schools / ~160 learner tablets + 20 teacher phones, Mid-2027)  
-**Phase 1 Reality Note:** During December 2026 – January 2027 Nigeria pilots and the February 15, 2027 Qualifying Submission, **KawePod runs natively as an Android Chrome PWA ("Add to Home Screen")** built directly by `vite-plugin-pwa` (`dist/sw.js`). Chrome PWA handles IndexedDB, `getUserMedia` mic/camera, and browser `<a download>` exports with zero Android Studio dependency.  
+**Phase 1 Reality Note:** During December 2026 – January 2027 Nigeria pilots and the February 15, 2027 Qualifying Submission, **SabiPod runs natively as an Android Chrome PWA ("Add to Home Screen")** built directly by `vite-plugin-pwa` (`dist/sw.js`). Chrome PWA handles IndexedDB, `getUserMedia` mic/camera, and browser `<a download>` exports with zero Android Studio dependency.  
 **Why Add Capacitor in Phase 2:** On managed multi-school Android Go tablet fleets, an installed `.apk` removes Chrome's address bar and tab switcher, locks reliably into Android Screen Pinning / Kiosk mode for 6-year-olds, and installs cleanly from an OTG USB stick or SD card with zero internet access.
 
 ---
 
 ## 1. Capacitor Stack & Initialization
 
-KawePod's production build already outputs static client assets into `dist/` (`npm run build`). Packaging into Android requires these exact packages in Phase 2:
+SabiPod's production build already outputs static client assets into `dist/` (`npm run build`). Packaging into Android requires these exact packages in Phase 2:
 
 - `@capacitor/core`
 - `@capacitor/cli` (devDependency)
@@ -22,7 +22,7 @@ KawePod's production build already outputs static client assets into `dist/` (`n
 npm install @capacitor/core @capacitor/filesystem @capacitor/share
 npm install -D @capacitor/cli
 npm install @capacitor/android
-npx cap init "KawePod Classroom OS" org.kawepod.classroom --web-dir dist
+npx cap init "SabiPod Classroom OS" org.sabipod.classroom --web-dir dist
 npx cap add android
 ```
 
@@ -32,8 +32,8 @@ Recommended `capacitor.config.ts` aligned with `vite.config.ts`:
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'org.kawepod.classroom',
-  appName: 'KawePod Classroom OS',
+  appId: 'org.sabipod.classroom',
+  appName: 'SabiPod Classroom OS',
   webDir: 'dist',
   server: {
     androidScheme: 'https',
@@ -52,7 +52,7 @@ Keeping `androidScheme: 'https'` is critical so `navigator.mediaDevices.getUserM
 
 ## 2. Android Manifest & Runtime Permissions (`android/app/src/main/AndroidManifest.xml`)
 
-KawePod uses microphone capture (`OralEchoBar`, `VoicePackStudio`), rear camera scanning (`QrSyncPanel` via `jsqr`), and local file exports. Add the exact permissions below inside `<manifest>` in `android/app/src/main/AndroidManifest.xml`:
+SabiPod uses microphone capture (`OralEchoBar`, `VoicePackStudio`), rear camera scanning (`QrSyncPanel` via `jsqr`), and local file exports. Add the exact permissions below inside `<manifest>` in `android/app/src/main/AndroidManifest.xml`:
 
 ```xml
 <!-- Oral phonics VAD + Teacher Voice Pack recording -->
@@ -74,7 +74,7 @@ Unlike desktop Chrome, Android System WebView blocks `getUserMedia()` unless the
 
 1. Request Android OS `RECORD_AUDIO` and `CAMERA` permissions on first Teacher/Pod boot (or before invoking `getUserMedia`).
 2. In `MainActivity.java` / `BridgeWebChromeClient` customization, verify `request.getOrigin()` matches `https://localhost` (Capacitor's local bundled origin) and call `request.grant(request.getResources())` only for `PermissionRequest.RESOURCE_AUDIO_CAPTURE` and `PermissionRequest.RESOURCE_VIDEO_CAPTURE`.
-3. Never weaken origin checks or grant permissions to external origins (KawePod loads zero external URLs).
+3. Never weaken origin checks or grant permissions to external origins (SabiPod loads zero external URLs).
 
 ---
 
@@ -83,11 +83,11 @@ Unlike desktop Chrome, Android System WebView blocks `getUserMedia()` unless the
 Inside standard Android Chrome PWA, `Blob` + `URL.createObjectURL()` + `<a download>` triggers the OS download manager cleanly. Inside an embedded Android WebView (`Capacitor`), clicking a synthetic `<a download>` `blob:` link frequently fails silently or produces zero file output.
 
 ### 3.1 Exact Codebase Callsites to Bridge
-Every offline export in KawePod flows through one unified helper in **`src/utils/browserFile.ts` (`downloadTextFile(content, filename, mimeType)`)**:
-- `src/components/teacher/EgraAssessor.tsx` -> `kawepod-assessments-anonymized.csv`
-- `src/components/teacher/VoicePackStudio.tsx` -> `kawepod-voicepack-<lang>.json`
-- `src/components/judge/TeaSimulator.tsx` -> `kawepod-tea-appendix-c.csv`
-- `src/components/teacher/QrSyncPanel.tsx` -> `kawepod-<podId>-<direction>.json`
+Every offline export in SabiPod flows through one unified helper in **`src/utils/browserFile.ts` (`downloadTextFile(content, filename, mimeType)`)**:
+- `src/components/teacher/EgraAssessor.tsx` -> `sabipod-assessments-anonymized.csv`
+- `src/components/teacher/VoicePackStudio.tsx` -> `sabipod-voicepack-<lang>.json`
+- `src/components/judge/TeaSimulator.tsx` -> `sabipod-tea-appendix-c.csv`
+- `src/components/teacher/QrSyncPanel.tsx` -> `sabipod-<podId>-<direction>.json`
 
 ### 3.2 Native Export Adapter (`Capacitor.isNativePlatform()`)
 
@@ -110,7 +110,7 @@ export async function exportTextArtifact(
 
   // 1. Write file into app cache or public Documents directory offline
   const written = await Filesystem.writeFile({
-    path: `KawePod/${filename}`,
+    path: `SabiPod/${filename}`,
     data: content,
     directory: Directory.Documents,
     encoding: Encoding.UTF8,
@@ -120,7 +120,7 @@ export async function exportTextArtifact(
   // 2. Hand file URI to Android Share / Nearby Share / Bluetooth / Files viewer
   await Share.share({
     title: filename,
-    text: 'KawePod offline classroom export',
+    text: 'SabiPod offline classroom export',
     url: written.uri,
     dialogTitle: `Save or share ${filename}`,
   });
@@ -150,25 +150,25 @@ cd android
 ./gradlew assembleRelease
 ```
 
-Sign `app-release-unsigned.apk` with Team KawePod's offline release keystore using Android `apksigner` and generate a verification hash:
+Sign `app-release-unsigned.apk` with Team SabiPod's offline release keystore using Android `apksigner` and generate a verification hash:
 
 ```bash
 apksigner sign \
-  --ks kawepod-release.jks \
-  --ks-key-alias kawepod-deploy \
-  --out kawepod-classroom-os-v0.2.0.apk \
+  --ks sabipod-release.jks \
+  --ks-key-alias sabipod-deploy \
+  --out sabipod-classroom-os-v0.2.0.apk \
   android/app/build/outputs/apk/release/app-release-unsigned.apk
 
-apksigner verify --verbose kawepod-classroom-os-v0.2.0.apk
-shasum -a 256 kawepod-classroom-os-v0.2.0.apk > kawepod-classroom-os.sha256
+apksigner verify --verbose sabipod-classroom-os-v0.2.0.apk
+shasum -a 256 sabipod-classroom-os-v0.2.0.apk > sabipod-classroom-os.sha256
 ```
 
 ### 4.2 Zero-Internet Classroom Provisioning (8 Tablets + 1 Teacher Phone)
 At a school cluster with **zero internet**:
-1. **Master USB OTG Drive / microSD Kit:** Copy `kawepod-classroom-os-v0.2.0.apk`, `kawepod-classroom-os.sha256`, regional `kawepod-voicepack-<lang>.json` bundle(s), and printable PDF stimulus sheets onto an OTG USB-A/USB-C drive (plus one backup microSD card).
+1. **Master USB OTG Drive / microSD Kit:** Copy `sabipod-classroom-os-v0.2.0.apk`, `sabipod-classroom-os.sha256`, regional `sabipod-voicepack-<lang>.json` bundle(s), and printable PDF stimulus sheets onto an OTG USB-A/USB-C drive (plus one backup microSD card).
 2. **Sideload via USB (`adb`) or On-Device File Manager:**
-   - **Fastest fleet method (laptop + USB cable):** Enable USB Debugging temporarily -> run `adb install -r kawepod-classroom-os-v0.2.0.apk` on each tablet -> disable USB Debugging immediately after verification.
+   - **Fastest fleet method (laptop + USB cable):** Enable USB Debugging temporarily -> run `adb install -r sabipod-classroom-os-v0.2.0.apk` on each tablet -> disable USB Debugging immediately after verification.
    - **Zero-laptop method:** Plug OTG drive into tablet -> allow temporary `"Install unknown apps"` for Android Files -> install APK -> **revoke `"Install unknown apps"` permission immediately** afterward so children cannot sideload software.
 3. **Pod Pinning & Offline Smoke Test:**
-   - Open KawePod on each tablet -> unlock Teacher Copilot (PIN `1234`, then set school Teacher PIN in `Roster`) -> import the recorded `kawepod-voicepack-<lang>.json` in `Voice Studio` -> assign tablet's pod (`POD-1`..`POD-8`) -> return to `Pod View` -> enable **Android Screen Pinning** (Settings -> Security -> App Pinning) so Grade 1 learners stay safely inside KawePod without exiting to device settings.
+   - Open SabiPod on each tablet -> unlock Teacher Copilot (PIN `1234`, then set school Teacher PIN in `Roster`) -> import the recorded `sabipod-voicepack-<lang>.json` in `Voice Studio` -> assign tablet's pod (`POD-1`..`POD-8`) -> return to `Pod View` -> enable **Android Screen Pinning** (Settings -> Security -> App Pinning) so Grade 1 learners stay safely inside SabiPod without exiting to device settings.
 4. **Verify QR Sync Round-Trip:** Scan a test `Pod -> Teacher QR` from `POD-1` onto the Teacher Smartphone in Airplane Mode before leaving the school staging room.

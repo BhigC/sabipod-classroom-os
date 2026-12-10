@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createKawePodStore } from '../src/storage/db';
+import { createSabiPodStore } from '../src/storage/db';
 import { buildSampleNigerianClassroom } from '../src/storage/seed';
 import {
   analyzeVoiceActivityMs,
@@ -36,7 +36,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
   });
 
   it('persists children, skillProgress, assessments, and enforces teacher voice size caps', async () => {
-    const store = await createKawePodStore(`test-db-${Date.now()}`);
+    const store = await createSabiPodStore(`test-db-${Date.now()}`);
     const seed = buildSampleNigerianClassroom('2026-12-10');
     expect(seed.children).toHaveLength(12);
     for (const c of seed.children) await store.saveChild(c);
@@ -80,7 +80,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
     for (let i = 0; i < 4000; i++) speech[i] = Math.sin(i * 0.2) * 0.25; // 500ms active speech
     expect(meetsOralVadThreshold(analyzeVoiceActivityMs(speech, sampleRate))).toBe(true);
 
-    const store = await createKawePodStore(`test-audio-${Date.now()}`);
+    const store = await createSabiPodStore(`test-audio-${Date.now()}`);
     const source = await playPromptAudio({
       promptKey: 'sw-KE::missing',
       spokenText: 'ba',
@@ -91,7 +91,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
   });
 
   it('enforces sentence size cap (150 KB), duration caps, and supports voice pack import round-trip', async () => {
-    const store = await createKawePodStore(`test-voicepack-${Date.now()}`);
+    const store = await createSabiPodStore(`test-voicepack-${Date.now()}`);
 
     const oversizedSentence = new Blob([new Uint8Array(151 * 1024)], { type: 'audio/webm' });
     await expect(
@@ -141,7 +141,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
     expect(await store.listTeacherVoiceKeys('yo-NG')).toEqual(['yo-NG::lit.L0.01::i1']);
     const exportedJson = await store.exportTeacherVoicePack('yo-NG');
 
-    const targetStore = await createKawePodStore(`test-voicepack-import-${Date.now()}`);
+    const targetStore = await createSabiPodStore(`test-voicepack-import-${Date.now()}`);
     const importResult = await targetStore.importTeacherVoicePack(exportedJson);
     expect(importResult).toEqual({ importedCount: 1 });
 
@@ -157,7 +157,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
 
   it('provides default settings, single-item CRUD, and clearAllData without creating a child audio store', async () => {
     const dbName = `test-settings-${Date.now()}`;
-    const store = await createKawePodStore(dbName);
+    const store = await createSabiPodStore(dbName);
 
     const defaults = await store.getSettings();
     expect(defaults).toEqual({
@@ -290,7 +290,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
 
   it('routes playPromptAudio through teacher_blob and speech_synthesis cascades and enforces privacy-by-design stores', async () => {
     const dbName = `test-cascade-${Date.now()}`;
-    const store = await createKawePodStore(dbName);
+    const store = await createSabiPodStore(dbName);
 
     // Verify exact 5 IndexedDB object stores (no child audio store)
     const rawDb = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -461,7 +461,7 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
   });
 
   it('resumes suspended AudioContext, falls back to chime on zero speech voices, and stops superseded getUserMedia tracks', async () => {
-    const store = await createKawePodStore(`test-audio-guards-${Date.now()}`);
+    const store = await createSabiPodStore(`test-audio-guards-${Date.now()}`);
 
     // Zero-voice Web Speech synthesis falls back to chime_fallback without calling speak()
     const speakMock = vi.fn();
