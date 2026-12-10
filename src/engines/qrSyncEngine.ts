@@ -14,6 +14,7 @@ import {
 
 export const DEFAULT_MAX_CHUNK_BYTES = 900;
 const MIN_CHUNK_BYTES = 64;
+const MAX_SYNC_CHUNKS = 1024;
 const MS_PER_DAY = 86_400_000;
 const WIRE_VERSION = 1;
 
@@ -600,6 +601,7 @@ export function decodeSyncChunks(chunks: string[]): DecodeSyncResult {
         String(total) !== totalStr ||
         part < 1 ||
         total < 1 ||
+        total > MAX_SYNC_CHUNKS ||
         part > total
       ) {
         return { ok: false, error: 'Invalid QR chunk part/total numbering.' };
@@ -757,12 +759,14 @@ function mergeProgressRecords(local: SkillProgress, incoming: SkillProgress): Sk
   const localHasFresherTeacher =
     local.teacherDecision !== undefined &&
     Number.isFinite(localVerifiedMs) &&
+    localVerifiedMs >= localUpdatedMs &&
     localVerifiedMs > incomingVerifiedMs &&
     localVerifiedMs >= incomingUpdatedMs;
 
   const incomingHasFresherTeacher =
     incoming.teacherDecision !== undefined &&
     Number.isFinite(incomingVerifiedMs) &&
+    incomingVerifiedMs >= incomingUpdatedMs &&
     incomingVerifiedMs > localVerifiedMs &&
     incomingVerifiedMs >= localUpdatedMs;
 

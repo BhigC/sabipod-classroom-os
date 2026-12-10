@@ -229,10 +229,11 @@ describe('bidirectional somaloop:v1 QR sync engine', () => {
     const conflict = valid2Parts[0].replace(/:([^:]+)$/, ':AAAA');
     expect(decodeSyncChunks([valid2Parts[0], conflict]).ok).toBe(false);
 
-    // Invalid base64url / invalid JSON / invalid payload shape
+    // Invalid base64url / invalid JSON / invalid payload shape / absurd total
     expect(decodeSyncChunks(['somaloop:v1:p2t:1/1:%%%']).ok).toBe(false);
     expect(decodeSyncChunks(['somaloop:v1:p2t:1/1:bm90LWpzb24']).ok).toBe(false);
     expect(decodeSyncChunks(['somaloop:v1:p2t:1/1:e30']).ok).toBe(false); // "{}"
+    expect(decodeSyncChunks(['somaloop:v1:p2t:1/999999999:e30']).ok).toBe(false);
   });
 
   it('enforces monotonic status, fresher teacher mastered override, stale retry protection, and attempt resolution', () => {
@@ -319,5 +320,50 @@ describe('bidirectional somaloop:v1 QR sync engine', () => {
     expect(protectedMerge.progress[0].status).toBe('needs_oral_check');
     expect(protectedMerge.progress[0].oralAttemptRecorded).toBe(true);
     expect(protectedMerge.progress[0].attempts).toBe(12);
+  });
+
+  it('does not let historical teacher retry demote post-retry recovered progress when merged with an older pre-retry snapshot', () => {
+    const cLocal = makeChild(1);
+    const pPreRetry: SkillProgress = {
+      key: 'CL1-01::en-NG::lit.L0.01',
+      childId: 'CL1-01',
+      languageScope: 'en-NG',
+      skillId: 'lit.L0.01',
+      domain: 'literacy',
+      tier: 0,
+      status: 'practicing',
+      attempts: 5,
+      correctAttempts: 4,
+      distinctPracticeDays: ['2026-12-09'],
+      oralAttemptRecorded: false,
+      updatedAt: '2026-12-10T09:00:00Z',
+    };
+    const pPostRetryRecovered: SkillProgress = {
+      ...pPreRetry,
+      status: 'needs_oral_check',
+      attempts: 10,
+      correctAttempts: 9,
+      distinctPracticeDays: ['2026-12-09', '2026-12-10'],
+      oralAttemptRecorded: true,
+      teacherDecision: 'retry',
+      teacherVerifiedAt: '2026-12-10T11:00:00Z',
+      updatedAt: '2026-12-10T14:00:00Z',
+    };
+
+    const recoveredLocalMerge = mergeSyncState(
+      { children: [cLocal], progress: [pPostRetryRecovered] },
+      { children: [cLocal], progress: [pPreRetry] },
+    );
+    expect(recoveredLocalMerge.progress[0].status).toBe('needs_oral_check');
+    expect(recoveredLocalMerge.progress[0].oralAttemptRecorded).toBe(true);
+    expect(recoveredLocalMerge.progress[0].attempts).toBe(10);
+
+    const recoveredIncomingMerge = mergeSyncState(
+      { children: [cLocal], progress: [pPreRetry] },
+      { children: [cLocal], progress: [pPostRetryRecovered] },
+    );
+    expect(recoveredIncomingMerge.progress[0].status).toBe('needs_oral_check');
+    expect(recoveredIncomingMerge.progress[0].oralAttemptRecorded).toBe(true);
+    expect(recoveredIncomingMerge.progress[0].attempts).toBe(10);
   });
 });
