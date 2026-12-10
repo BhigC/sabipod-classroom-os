@@ -35,6 +35,14 @@ export interface ChildSessionViewProps {
   onExitChild: () => void;
 }
 
+interface CompletedRoundContext {
+  skillId: string;
+  preRoundProgress: SkillProgress | undefined;
+  correctCount: number;
+  totalCount: number;
+  nowIso: string;
+}
+
 function formatMmSs(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds));
   const mins = Math.floor(safe / 60);
@@ -133,6 +141,8 @@ export function ChildSessionView({
   const [itemIndex, setItemIndex] = useState(0);
   const [itemSolved, setItemSolved] = useState(false);
   const [roundCompleted, setRoundCompleted] = useState(false);
+  const [completedRoundContext, setCompletedRoundContext] =
+    useState<CompletedRoundContext | null>(null);
   const [firstTryResults, setFirstTryResults] = useState<Array<boolean | undefined>>([]);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
 
@@ -243,6 +253,7 @@ export function ChildSessionView({
     setItemIndex(0);
     setItemSolved(false);
     setRoundCompleted(false);
+    setCompletedRoundContext(null);
     setFirstTryResults([]);
     setFeedbackMessage(null);
     setWrongTimestampsMs([]);
@@ -270,6 +281,15 @@ export function ChildSessionView({
     const oralRecorded = Boolean(sessionOralRecorded || activeProgress?.oralAttemptRecorded);
     const oralFallback =
       sessionOralRecorded ? sessionOralFallbackNoMic : activeProgress?.oralFallbackNoMic;
+    const nowIso = buildTodayNowIso(todayIso);
+
+    setCompletedRoundContext({
+      skillId: activeSkill.id,
+      preRoundProgress: activeProgress,
+      correctCount,
+      totalCount,
+      nowIso,
+    });
 
     const updated = recordSkillSession(activeProgress, {
       childId: child.id,
@@ -281,7 +301,7 @@ export function ChildSessionView({
       totalCount,
       oralAttemptRecorded: oralRecorded,
       oralFallbackNoMic: oralFallback,
-      nowIso: buildTodayNowIso(todayIso),
+      nowIso,
       demoSpacedMode,
     });
 
@@ -366,12 +386,24 @@ export function ChildSessionView({
     setSessionOralRecorded(true);
     setSessionOralFallbackNoMic(result.oralFallbackNoMic);
 
-    // If round already finished before oral check was tapped, persist the oral flag safely.
-    if (roundCompleted && activeProgress) {
-      const updated: SkillProgress = {
-        ...activeProgress,
+    // If round already finished before oral check was tapped, re-evaluate mastery promotion
+    // against the pre-round snapshot without double-counting attempts or losing spacing proof.
+    if (roundCompleted && completedRoundContext?.skillId === activeSkill.id) {
+      const evaluated = recordSkillSession(completedRoundContext.preRoundProgress, {
+        childId: child.id,
+        domain,
+        languageCode,
+        skillId: activeSkill.id,
+        tier: activeSkill.tier,
+        correctCount: completedRoundContext.correctCount,
+        totalCount: completedRoundContext.totalCount,
         oralAttemptRecorded: true,
         oralFallbackNoMic: result.oralFallbackNoMic,
+        nowIso: completedRoundContext.nowIso,
+        demoSpacedMode,
+      });
+      const updated: SkillProgress = {
+        ...evaluated,
         updatedAt: buildTodayNowIso(todayIso),
       };
       setLocalProgressUpdates((prev) => ({ ...prev, [updated.key]: updated }));

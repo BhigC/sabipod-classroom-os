@@ -458,4 +458,83 @@ describe('Child Learning Pod UI', () => {
     expect(stopTrack).toHaveBeenCalled();
     expect(await store.listTeacherVoiceKeys('en-NG')).toEqual([]);
   });
+
+  it('promotes qualifying spaced round to needs_oral_check when oral check is recorded post-round', async () => {
+    const store = await createSomaLoopStore(`child-post-oral-${Date.now()}`);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-10T10:05:00.000Z'));
+
+    const kid = makeKid(0);
+    const onProgressUpdated = vi.fn();
+    const priorSpacedProgress: SkillProgress = {
+      key: `${kid.id}::en-NG::lit.L0.01`,
+      childId: kid.id,
+      languageScope: 'en-NG',
+      skillId: 'lit.L0.01',
+      domain: 'literacy',
+      tier: 0,
+      status: 'practicing',
+      attempts: 4,
+      correctAttempts: 4,
+      distinctPracticeDays: ['2026-12-10'],
+      lastDemoSessionAt: '2026-12-10T10:00:00.000Z',
+      oralAttemptRecorded: false,
+      updatedAt: '2026-12-10T10:00:00.000Z',
+    };
+
+    render(
+      <ChildSessionView
+        child={kid}
+        languageCode="en-NG"
+        progress={[priorSpacedProgress]}
+        demoSpacedMode={true}
+        store={store}
+        todayIso="2026-12-10"
+        onProgressUpdated={onProgressUpdated}
+        onSecondsTick={vi.fn()}
+        onExitChild={vi.fn()}
+      />,
+    );
+
+    // Complete all 4 constructive items BEFORE tapping OralEchoBar
+    for (let step = 0; step < 4; step++) {
+      fireEvent.click(screen.getByTestId('choice-correct'));
+      if (step < 3) {
+        fireEvent.click(screen.getByRole('button', { name: /Next/i }));
+      }
+    }
+
+    expect(screen.getByTestId('round-complete-card')).toBeInTheDocument();
+    expect(onProgressUpdated).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        skillId: 'lit.L0.01',
+        status: 'practicing',
+        oralAttemptRecorded: false,
+        attempts: 8,
+        correctAttempts: 8,
+      }),
+    );
+
+    // Now follow the post-round instruction and complete oral check
+    fireEvent.click(screen.getByTestId('oral-fallback-btn'));
+
+    await waitFor(() => {
+      expect(onProgressUpdated).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          skillId: 'lit.L0.01',
+          status: 'needs_oral_check',
+          oralAttemptRecorded: true,
+          oralFallbackNoMic: true,
+          attempts: 8,
+          correctAttempts: 8,
+        }),
+      );
+    });
+
+    expect(screen.getByText(/Ready for Teacher Spot-Check/i)).toBeInTheDocument();
+    const persisted = await store.getSkillProgress(`${kid.id}::en-NG::lit.L0.01`);
+    expect(persisted?.status).toBe('needs_oral_check');
+    expect(persisted?.oralAttemptRecorded).toBe(true);
+    expect(persisted?.attempts).toBe(8);
+  });
 });
