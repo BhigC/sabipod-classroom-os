@@ -264,6 +264,14 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
     },
 
     async start() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        try {
+          mediaRecorder.stop();
+        } catch {
+          // Ignore stop errors before starting a fresh session
+        }
+      }
+      cleanupCaptureResources();
       revokeLastUrl();
       recordedChunks = [];
       pcmChunks = [];
@@ -276,47 +284,54 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
       mediaStream = stream;
       startedAtMs = Date.now();
 
-      const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
-      const supportedMime =
-        typeof MediaRecorder.isTypeSupported === 'function'
-          ? preferredTypes.find((t) => MediaRecorder.isTypeSupported(t))
-          : undefined;
+      try {
+        const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+        const supportedMime =
+          typeof MediaRecorder.isTypeSupported === 'function'
+            ? preferredTypes.find((t) => MediaRecorder.isTypeSupported(t))
+            : undefined;
 
-      const recorder = supportedMime
-        ? new MediaRecorder(stream, { mimeType: supportedMime })
-        : new MediaRecorder(stream);
+        const recorder = supportedMime
+          ? new MediaRecorder(stream, { mimeType: supportedMime })
+          : new MediaRecorder(stream);
 
-      recorder.ondataavailable = (event: BlobEvent) => {
-        if (event.data && event.data.size > 0) {
-          recordedChunks.push(event.data);
-        }
-      };
-
-      mediaRecorder = recorder;
-
-      // Capture raw PCM in transient RAM for deterministic RMS VAD scoring.
-      const AudioCtx = getAudioContextConstructor();
-      if (AudioCtx) {
-        try {
-          const ctx = new AudioCtx();
-          audioCtx = ctx;
-          sampleRate = ctx.sampleRate || 16000;
-          if (typeof ctx.createMediaStreamSource === 'function' && typeof ctx.createScriptProcessor === 'function') {
-            sourceNode = ctx.createMediaStreamSource(stream);
-            processorNode = ctx.createScriptProcessor(1024, 1, 1);
-            processorNode.onaudioprocess = (event: AudioProcessingEvent) => {
-              const input = event.inputBuffer.getChannelData(0);
-              pcmChunks.push(new Float32Array(input));
-            };
-            sourceNode.connect(processorNode);
-            processorNode.connect(ctx.destination);
+        recorder.ondataavailable = (event: BlobEvent) => {
+          if (event.data && event.data.size > 0) {
+            recordedChunks.push(event.data);
           }
-        } catch {
-          // Proceed with MediaRecorder-only capture if WebAudio metering fails.
-        }
-      }
+        };
 
-      recorder.start();
+        mediaRecorder = recorder;
+
+        // Capture raw PCM in transient RAM for deterministic RMS VAD scoring.
+        const AudioCtx = getAudioContextConstructor();
+        if (AudioCtx) {
+          try {
+            const ctx = new AudioCtx();
+            audioCtx = ctx;
+            sampleRate = ctx.sampleRate || 16000;
+            if (typeof ctx.createMediaStreamSource === 'function' && typeof ctx.createScriptProcessor === 'function') {
+              sourceNode = ctx.createMediaStreamSource(stream);
+              processorNode = ctx.createScriptProcessor(1024, 1, 1);
+              processorNode.onaudioprocess = (event: AudioProcessingEvent) => {
+                const input = event.inputBuffer.getChannelData(0);
+                pcmChunks.push(new Float32Array(input));
+              };
+              sourceNode.connect(processorNode);
+              processorNode.connect(ctx.destination);
+            }
+          } catch {
+            // Proceed with MediaRecorder-only capture if WebAudio metering fails.
+          }
+        }
+
+        recorder.start();
+      } catch (err) {
+        cleanupCaptureResources();
+        recordedChunks = [];
+        pcmChunks = [];
+        throw err;
+      }
     },
 
     async stop() {
@@ -337,12 +352,30 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
           resolve();
           return;
         }
+        let settled = false;
+        let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          if (fallbackTimer !== undefined) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = undefined;
+          }
+          resolve();
+        };
+
+        fallbackTimer = setTimeout(finish, 750);
         const prevOnStop = recorder.onstop;
         recorder.onstop = (ev: Event) => {
           prevOnStop?.call(recorder, ev);
-          resolve();
+          finish();
         };
-        recorder.stop();
+
+        try {
+          recorder.stop();
+        } catch {
+          finish();
+        }
       });
 
       const pcmSnapshot = mergeFloat32Chunks(pcmChunks);

@@ -382,4 +382,81 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
 
     delete (window as unknown as { speechSynthesis?: unknown }).speechSynthesis;
   });
+
+  it('cleans up mic tracks when MediaRecorder.start() fails and when stop() stalls or throws', async () => {
+    const trackStopA = vi.fn();
+    const trackStopB = vi.fn();
+    const trackStopC = vi.fn();
+    const getUserMedia = vi
+      .fn()
+      .mockResolvedValueOnce({ getTracks: () => [{ stop: trackStopA }] })
+      .mockResolvedValueOnce({ getTracks: () => [{ stop: trackStopB }] })
+      .mockResolvedValueOnce({ getTracks: () => [{ stop: trackStopC }] });
+
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia },
+    });
+
+    // Case (a): MediaRecorder.start() throws -> acquired track is stopped immediately
+    class ThrowingStartRecorder {
+      static isTypeSupported = () => true;
+      state: 'inactive' | 'recording' = 'inactive';
+      start() {
+        throw new Error('Hardware start failure');
+      }
+      stop() {}
+    }
+    vi.stubGlobal('MediaRecorder', ThrowingStartRecorder);
+
+    const recorderA = createRamOnlyChildRecorder();
+    await expect(recorderA.start()).rejects.toThrow('Hardware start failure');
+    expect(trackStopA).toHaveBeenCalledTimes(1);
+
+    // Case (b1): recorder.stop() throws -> stop() still resolves and cleans up track
+    class ThrowingStopRecorder {
+      static isTypeSupported = () => true;
+      state: 'inactive' | 'recording' = 'inactive';
+      start() {
+        this.state = 'recording';
+      }
+      stop() {
+        throw new Error('InvalidStateError');
+      }
+    }
+    vi.stubGlobal('MediaRecorder', ThrowingStopRecorder);
+
+    const recorderB = createRamOnlyChildRecorder();
+    await recorderB.start();
+    const resB = await recorderB.stop();
+    expect(resB.activeMs).toBe(0);
+    expect(trackStopB).toHaveBeenCalledTimes(1);
+
+    // Case (b2): onstop never fires -> fallback timer resolves stop() and cleans up track
+    vi.useFakeTimers();
+    try {
+      class StallingStopRecorder {
+        static isTypeSupported = () => true;
+        state: 'inactive' | 'recording' = 'inactive';
+        onstop: (() => void) | null = null;
+        start() {
+          this.state = 'recording';
+        }
+        stop() {
+          // Intentionally never invokes onstop
+        }
+      }
+      vi.stubGlobal('MediaRecorder', StallingStopRecorder);
+
+      const recorderC = createRamOnlyChildRecorder();
+      await recorderC.start();
+      const stopPromise = recorderC.stop();
+      await vi.advanceTimersByTimeAsync(800);
+      const resC = await stopPromise;
+      expect(resC.activeMs).toBe(0);
+      expect(trackStopC).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
