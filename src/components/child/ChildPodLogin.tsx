@@ -12,16 +12,19 @@ import {
   type ChildProfile,
   type LanguageCode,
 } from '../../types/domain';
+import { TeacherPinUnlockBox } from './TeacherPinUnlockBox';
 
 export interface ChildPodLoginProps {
   childrenList: ChildProfile[];
   activePodId: string;
   activeLanguage: LanguageCode;
   todayIso: string;
+  teacherPin?: string;
   onSelectChild: (child: ChildProfile) => void;
   onChangePod: (podId: string) => void;
   onChangeLanguage: (lang: LanguageCode) => void;
   onRequestTeacherMode: () => void;
+  onTeacherUnlockChild?: (childId: string) => void;
   store?: SomaLoopStore;
 }
 
@@ -59,14 +62,16 @@ export function ChildPodLogin({
   activePodId,
   activeLanguage,
   todayIso,
+  teacherPin,
   onSelectChild,
   onChangePod,
   onChangeLanguage,
   onRequestTeacherMode,
+  onTeacherUnlockChild,
   store,
 }: ChildPodLoginProps) {
   const [selectedColorId, setSelectedColorId] = useState<string | null>(null);
-  const [lockedNotice, setLockedNotice] = useState<string | null>(null);
+  const [lockedChildId, setLockedChildId] = useState<string | null>(null);
 
   const packs = useMemo(() => listLanguagePacks(), []);
 
@@ -78,11 +83,18 @@ export function ChildPodLogin({
     [childrenList, activePodId],
   );
 
+  const lockedChild = useMemo(() => {
+    if (!lockedChildId) return null;
+    const match = childrenList.find((c) => c.id === lockedChildId);
+    if (!match) return null;
+    return getDailyTechState(match, todayIso).status === 'hard_locked' ? match : null;
+  }, [childrenList, lockedChildId, todayIso]);
+
   const useTwoStepPicker = filteredChildren.length > 12;
 
   useEffect(() => {
     setSelectedColorId(null);
-    setLockedNotice(null);
+    setLockedChildId(null);
   }, [activePodId, useTwoStepPicker]);
 
   const handlePlayWelcome = () => {
@@ -101,10 +113,10 @@ export function ChildPodLogin({
   const handleBadgeTap = (child: ChildProfile) => {
     const tech = getDailyTechState(child, todayIso);
     if (tech.status === 'hard_locked') {
-      setLockedNotice(`${child.displayName}: 60m Done Today — Ask Teacher`);
+      setLockedChildId(child.id);
       return;
     }
-    setLockedNotice(null);
+    setLockedChildId(null);
     onSelectChild(child);
   };
 
@@ -226,9 +238,22 @@ export function ChildPodLogin({
           </button>
         </div>
 
-        {lockedNotice && (
-          <div className="status-pill status-pill--danger child-locked-alert" role="alert">
-            🔒 {lockedNotice}
+        {lockedChild && (
+          <div className="child-locked-banner" role="alert">
+            <div className="status-pill status-pill--danger child-locked-alert">
+              🔒 {lockedChild.displayName}: 60m Done Today — Ask Teacher
+            </div>
+            <TeacherPinUnlockBox
+              inputId="pod-unlock-pin"
+              teacherPin={teacherPin}
+              resetKey={lockedChild.id}
+              errorRole="status"
+              onUnlock={() => {
+                const unlockedId = lockedChild.id;
+                setLockedChildId(null);
+                onTeacherUnlockChild?.(unlockedId);
+              }}
+            />
           </div>
         )}
 

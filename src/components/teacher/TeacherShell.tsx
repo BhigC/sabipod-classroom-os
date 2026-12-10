@@ -150,7 +150,10 @@ export function TeacherShell({
   };
 
   const handleChildrenChange = (nextChildren: ChildProfile[]) => {
+    const remainingIds = new Set(nextChildren.map((c) => c.id));
     setLocalChildren(nextChildren);
+    setLocalProgress((prev) => prev.filter((p) => remainingIds.has(p.childId)));
+    setLocalAssessments((prev) => prev.filter((a) => remainingIds.has(a.childId)));
     onChildrenChange(nextChildren);
   };
 

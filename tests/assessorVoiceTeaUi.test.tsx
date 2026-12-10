@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { StrictMode } from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EgraAssessor } from '../src/components/teacher/EgraAssessor';
@@ -130,6 +131,10 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
     expect(screen.getByText(/Ada has a red mat by the door\./i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Back to Assessor/i }));
 
+    // Select learner and snapshot BEFORE starting their 60s timer (switching learners resets timers/marks)
+    fireEvent.change(screen.getByLabelText(/Select Learner/i), { target: { value: 'CL1-03' } });
+    fireEvent.change(screen.getByLabelText(/Snapshot/i), { target: { value: 'endline' } });
+
     // Verify 60s countdown timer ticks cleanly and computes CLPM from elapsed seconds
     vi.useFakeTimers();
     fireEvent.click(screen.getAllByRole('button', { name: /Start 60s Timer/i })[0]);
@@ -140,9 +145,7 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /Pause Timer/i }));
     vi.useRealTimers();
 
-    // Select learner, snapshot, mark 2 letters missed, check 2 comprehension boxes, mark 1 number missed
-    fireEvent.change(screen.getByLabelText(/Select Learner/i), { target: { value: 'CL1-03' } });
-    fireEvent.change(screen.getByLabelText(/Snapshot/i), { target: { value: 'endline' } });
+    // Mark 2 letters missed, check 2 comprehension boxes, mark 1 number missed
 
     const letters = screen.getAllByTestId(/^egra-letter-/);
     fireEvent.click(letters[0]);
@@ -495,5 +498,121 @@ describe('EGRA Assessor, Voice Pack Studio, and TEA/LCOP Simulator UI', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: /Print Kit/i }));
     expect(within(screen.getByRole('tabpanel')).getByText(/Print Kit/i, { selector: 'h2, h3' })).toBeInTheDocument();
+  });
+
+  it('resets EgraAssessor state on learner/snapshot switch and clamps Elapsed (s) only on blur/save', () => {
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onSaveAssessment = vi.fn();
+
+    render(
+      <EgraAssessor
+        childrenList={seed.children}
+        assessments={seed.assessments}
+        activeLanguage="en-NG"
+        onSaveAssessment={onSaveAssessment}
+      />,
+    );
+
+    // Allow raw typing ("", "2", "25", "0", "99") without snapping mid-typing, then clamp on blur
+    const letterElapsed = screen.getByLabelText(/Letter sounds elapsed seconds/i) as HTMLInputElement;
+    fireEvent.change(letterElapsed, { target: { value: '' } });
+    expect(letterElapsed.value).toBe('');
+    fireEvent.change(letterElapsed, { target: { value: '2' } });
+    expect(letterElapsed.value).toBe('2');
+    fireEvent.change(letterElapsed, { target: { value: '25' } });
+    expect(letterElapsed.value).toBe('25');
+    fireEvent.blur(letterElapsed);
+    expect(letterElapsed.value).toBe('25');
+
+    fireEvent.change(letterElapsed, { target: { value: '99' } });
+    expect(letterElapsed.value).toBe('99');
+    fireEvent.blur(letterElapsed);
+    expect(letterElapsed.value).toBe('60');
+
+    fireEvent.change(letterElapsed, { target: { value: '0' } });
+    expect(letterElapsed.value).toBe('0');
+    fireEvent.blur(letterElapsed);
+    expect(letterElapsed.value).toBe('1');
+
+    // Mark misses, tick comprehension, and save Child 1
+    fireEvent.click(screen.getByTestId('egra-letter-0'));
+    fireEvent.click(screen.getByTestId('egra-comp-0'));
+    fireEvent.click(screen.getByRole('button', { name: /Save Assessment/i }));
+    expect(screen.getByRole('status')).toHaveTextContent(/Saved endline EGRA\/EGMA/i);
+
+    // Snapshot change clears saveNotice
+    fireEvent.change(screen.getByLabelText(/Snapshot/i), { target: { value: 'midline' } });
+    expect(screen.queryByText(/Saved endline EGRA\/EGMA/i)).not.toBeInTheDocument();
+
+    // Switching learner resets marks, comprehension ticks, elapsed input/timer, and saveNotice
+    fireEvent.change(screen.getByLabelText(/Select Learner/i), { target: { value: 'CL1-02' } });
+    expect(screen.getByTestId('egra-letter-0')).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByTestId('egra-comp-0')).not.toBeChecked();
+    expect(letterElapsed.value).toBe('60');
+  });
+
+  it('prunes in-memory assessments on child deletion and refreshes todayIso across midnight rollover', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+    vi.setSystemTime(new Date('2026-12-10T23:59:30.000Z'));
+
+    const dbName = `somaloop-prune-midnight-${Date.now()}`;
+    const store = await createSomaLoopStore(dbName);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    // Hard-lock Amina on 2026-12-10
+    const lockedAmina = {
+      ...seed.children[0],
+      dailyTechSeconds: { '2026-12-10': 3600 },
+    };
+    const lockedChidi = {
+      ...seed.children[1],
+      dailyTechSeconds: { '2026-12-10': 3600 },
+    };
+    await store.saveChild(lockedAmina);
+    await store.saveChild(lockedChidi);
+    for (const c of seed.children.slice(2)) await store.saveChild(c);
+    await store.bulkPutSkillProgress(seed.progress);
+    for (const a of seed.assessments) await store.saveAssessment(a);
+
+    render(
+      <StrictMode>
+        <App dbName={dbName} />
+      </StrictMode>,
+    );
+
+    const aminaBtn = await screen.findByRole('button', { name: /Amina/i });
+    expect(aminaBtn).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('button', { name: /Chidi/i })).toHaveAttribute('aria-disabled', 'true');
+
+    // Unlock Amina via Teacher PIN inside Pod View -> persists dailyTechSeconds[todayIso] = 0
+    fireEvent.click(aminaBtn);
+    const lockAlert = screen.getByRole('alert');
+    fireEvent.click(within(lockAlert).getByRole('button', { name: /Teacher Unlock/i }));
+    fireEvent.change(within(lockAlert).getByLabelText(/Teacher PIN/i), { target: { value: '1234' } });
+    fireEvent.click(within(lockAlert).getByRole('button', { name: /^Unlock$/i }));
+    expect(screen.getByRole('button', { name: /Amina/i })).toHaveAttribute('aria-disabled', 'false');
+    await waitFor(async () => {
+      const saved = (await store.listChildren()).find((c) => c.id === 'CL1-01');
+      expect(saved?.dailyTechSeconds['2026-12-10']).toBe(0);
+    });
+
+    // Cross midnight and trigger window focus -> todayIso becomes 2026-12-11, unlocking Chidi
+    act(() => {
+      vi.setSystemTime(new Date('2026-12-11T00:00:10.000Z'));
+      window.dispatchEvent(new Event('focus'));
+    });
+    expect(screen.getByRole('button', { name: /Chidi/i })).toHaveAttribute('aria-disabled', 'false');
+
+    // Switch to Teacher mode, unlock, delete CL1-01 in Roster, and verify EGRA record count drops from 24 -> 22
+    fireEvent.click(screen.getByRole('button', { name: /Teacher Mode/i }));
+    fireEvent.change(await screen.findByLabelText(/Teacher PIN/i), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: /Unlock/i }));
+
+    fireEvent.click(screen.getByRole('tab', { name: /Roster/i }));
+    const aminaRow = screen.getByTestId('roster-row-CL1-01');
+    fireEvent.click(within(aminaRow).getByRole('button', { name: /^Delete$/i }));
+    fireEvent.click(within(aminaRow).getByRole('button', { name: /Confirm Delete/i }));
+
+    fireEvent.click(screen.getByRole('tab', { name: /EGRA\/EGMA/i }));
+    expect(screen.getByText(/22 total records/i)).toBeInTheDocument();
   });
 });

@@ -617,4 +617,76 @@ describe('Teacher TaRL Copilot UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /Start Empty Class/i }));
     expect(onClearClassroom).toHaveBeenCalledTimes(1);
   });
+
+  it('shows Reset Today Timer in RosterManager for active/locked learners and routes QrSyncPanel download through deferred revoke', async () => {
+    const store = await createSomaLoopStore(`roster-reset-qrsync-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const lockedChild = {
+      ...seed.children[0],
+      dailyTechSeconds: { '2026-12-10': 3600 },
+    };
+    const onChildrenChange = vi.fn();
+
+    render(
+      <RosterManager
+        childrenList={[lockedChild, seed.children[1]]}
+        progress={seed.progress}
+        settings={DEFAULT_SETTINGS}
+        store={store}
+        todayIso="2026-12-10"
+        onChildrenChange={onChildrenChange}
+        onSettingsChange={vi.fn()}
+        onLoadSeedClassroom={vi.fn()}
+        onClearClassroom={vi.fn()}
+      />,
+    );
+
+    const lockedRow = screen.getByTestId(`roster-row-${lockedChild.id}`);
+    fireEvent.click(within(lockedRow).getByRole('button', { name: /Reset Today's Timer/i }));
+    expect(onChildrenChange).toHaveBeenCalledTimes(1);
+    expect(onChildrenChange.mock.calls[0][0][0].dailyTechSeconds['2026-12-10']).toBe(0);
+    await waitFor(async () => {
+      const saved = await store.listChildren();
+      expect(saved.find((c) => c.id === lockedChild.id)?.dailyTechSeconds['2026-12-10']).toBe(0);
+    });
+
+    // QrSyncPanel download defers URL.revokeObjectURL by 1000ms
+    const origCreate = Object.getOwnPropertyDescriptor(URL, 'createObjectURL');
+    const origRevoke = Object.getOwnPropertyDescriptor(URL, 'revokeObjectURL');
+    const revokeSpy = vi.fn();
+    Object.defineProperty(URL, 'createObjectURL', {
+      configurable: true,
+      value: vi.fn(() => 'blob:qrsync-json'),
+    });
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      configurable: true,
+      value: revokeSpy,
+    });
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    vi.useFakeTimers();
+    try {
+      render(
+        <QrSyncPanel
+          childrenList={seed.children}
+          progress={seed.progress}
+          activePodId="POD-1"
+          store={store}
+          onSyncMerged={vi.fn()}
+        />,
+      );
+      fireEvent.click(screen.getByRole('button', { name: /Download \.json/i }));
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(revokeSpy).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(revokeSpy).toHaveBeenCalledWith('blob:qrsync-json');
+    } finally {
+      vi.useRealTimers();
+      if (origCreate) Object.defineProperty(URL, 'createObjectURL', origCreate);
+      else delete (URL as unknown as { createObjectURL?: unknown }).createObjectURL;
+      if (origRevoke) Object.defineProperty(URL, 'revokeObjectURL', origRevoke);
+      else delete (URL as unknown as { revokeObjectURL?: unknown }).revokeObjectURL;
+    }
+  });
 });

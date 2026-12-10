@@ -61,9 +61,32 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
 
-  const todayIso = useMemo(() => getTodayIso(), []);
+  const [todayIso, setTodayIso] = useState<string>(() => getTodayIso());
   const childrenRef = useRef<ChildProfile[]>([]);
   const ticksSinceSaveRef = useRef(0);
+
+  useEffect(() => {
+    const syncTodayIso = () => {
+      const latest = getTodayIso();
+      setTodayIso((prev) => (prev === latest ? prev : latest));
+    };
+
+    const handleVisibilityChange = () => {
+      if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+        syncTodayIso();
+      }
+    };
+
+    window.addEventListener('focus', syncTodayIso);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    const intervalId = setInterval(syncTodayIso, 60_000);
+
+    return () => {
+      window.removeEventListener('focus', syncTodayIso);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   useEffect(() => {
     childrenRef.current = childrenList;
@@ -157,33 +180,69 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
 
   const handleSecondsTick = useCallback(
     (childId: string, addSeconds: number) => {
-      setChildrenList((prev) => {
-        const next = prev.map((child) => {
-          if (child.id !== childId) return child;
-          const nextSeconds = (child.dailyTechSeconds[todayIso] ?? 0) + addSeconds;
-          const updatedChild: ChildProfile = {
-            ...child,
-            dailyTechSeconds: {
-              ...child.dailyTechSeconds,
-              [todayIso]: nextSeconds,
-            },
-          };
-          ticksSinceSaveRef.current += 1;
-          if (
-            store &&
-            (ticksSinceSaveRef.current >= 10 || nextSeconds >= HARD_LOCK_SEC)
-          ) {
-            ticksSinceSaveRef.current = 0;
-            void store.saveChild(updatedChild).catch(() => {});
-          }
-          return updatedChild;
-        });
-        childrenRef.current = next;
-        return next;
+      let updatedChild: ChildProfile | undefined;
+      const nextChildren = childrenRef.current.map((child) => {
+        if (child.id !== childId) return child;
+        const nextSeconds = (child.dailyTechSeconds[todayIso] ?? 0) + addSeconds;
+        updatedChild = {
+          ...child,
+          dailyTechSeconds: {
+            ...child.dailyTechSeconds,
+            [todayIso]: nextSeconds,
+          },
+        };
+        return updatedChild;
       });
+
+      if (!updatedChild) return;
+
+      childrenRef.current = nextChildren;
+      ticksSinceSaveRef.current += 1;
+      const nextSeconds = updatedChild.dailyTechSeconds[todayIso] ?? 0;
+      if (store && (ticksSinceSaveRef.current >= 10 || nextSeconds >= HARD_LOCK_SEC)) {
+        ticksSinceSaveRef.current = 0;
+        void store.saveChild(updatedChild).catch(() => {});
+      }
+
+      setChildrenList(nextChildren);
     },
     [store, todayIso],
   );
+
+  const handleTeacherUnlockChild = useCallback(
+    (childId: string) => {
+      let unlockedChild: ChildProfile | undefined;
+      const nextChildren = childrenRef.current.map((child) => {
+        if (child.id !== childId) return child;
+        unlockedChild = {
+          ...child,
+          dailyTechSeconds: {
+            ...child.dailyTechSeconds,
+            [todayIso]: 0,
+          },
+        };
+        return unlockedChild;
+      });
+
+      if (!unlockedChild) return;
+
+      childrenRef.current = nextChildren;
+      ticksSinceSaveRef.current = 0;
+      setChildrenList(nextChildren);
+      if (store) {
+        void store.saveChild(unlockedChild).catch(() => {});
+      }
+    },
+    [store, todayIso],
+  );
+
+  const handleChildrenChange = useCallback((nextChildren: ChildProfile[]) => {
+    const remainingIds = new Set(nextChildren.map((c) => c.id));
+    childrenRef.current = nextChildren;
+    setChildrenList(nextChildren);
+    setProgress((prev) => prev.filter((p) => remainingIds.has(p.childId)));
+    setAssessments((prev) => prev.filter((a) => remainingIds.has(a.childId)));
+  }, []);
 
   const flushSelectedChildTime = useCallback(() => {
     if (store && selectedChildId) {
@@ -350,9 +409,10 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
             onLanguageChange={handleLanguageChange}
             onPodChange={handlePodChange}
             onSettingsChange={updateSettings}
-            onChildrenChange={setChildrenList}
+            onChildrenChange={handleChildrenChange}
             onProgressChange={setProgress}
             onSyncMerged={(merged) => {
+              childrenRef.current = merged.children;
               setChildrenList(merged.children);
               setProgress(merged.progress);
             }}
@@ -377,9 +437,11 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
           demoSpacedMode={settings.demoSpacedMode}
           store={store}
           todayIso={todayIso}
+          teacherPin={settings.teacherPin}
           onProgressUpdated={handleProgressUpdated}
           onSecondsTick={handleSecondsTick}
           onExitChild={handleExitChild}
+          onTeacherUnlockChild={handleTeacherUnlockChild}
         />
       ) : (
         <>
@@ -422,6 +484,7 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
             activePodId={settings.activePodId}
             activeLanguage={settings.activeLanguage}
             todayIso={todayIso}
+            teacherPin={settings.teacherPin}
             onSelectChild={(child) => setSelectedChildId(child.id)}
             onChangePod={handlePodChange}
             onChangeLanguage={handleLanguageChange}
@@ -429,6 +492,7 @@ export function App({ dbName = SOMALOOP_DB_NAME }: AppProps) {
               setSelectedChildId(null);
               setMode('teacher');
             }}
+            onTeacherUnlockChild={handleTeacherUnlockChild}
             store={store}
           />
         </>

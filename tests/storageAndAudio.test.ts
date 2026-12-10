@@ -459,4 +459,111 @@ describe('offline IndexedDB store and RAM-only audio engine', () => {
       vi.useRealTimers();
     }
   });
+
+  it('resumes suspended AudioContext, falls back to chime on zero speech voices, and stops superseded getUserMedia tracks', async () => {
+    const store = await createSomaLoopStore(`test-audio-guards-${Date.now()}`);
+
+    // Zero-voice Web Speech synthesis falls back to chime_fallback without calling speak()
+    const speakMock = vi.fn();
+    vi.stubGlobal(
+      'SpeechSynthesisUtterance',
+      class {
+        text: string;
+        lang = '';
+        rate = 1;
+        constructor(text: string) {
+          this.text = text;
+        }
+      },
+    );
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: { speak: speakMock, cancel: vi.fn(), getVoices: () => [] },
+    });
+
+    const fallbackSource = await playPromptAudio({
+      promptKey: 'en-NG::missing',
+      spokenText: 'ba',
+      languageCode: 'en-NG',
+      store,
+    });
+    expect(fallbackSource).toBe('chime_fallback');
+    expect(speakMock).not.toHaveBeenCalled();
+    delete (window as unknown as { speechSynthesis?: unknown }).speechSynthesis;
+
+    // Suspended AudioContext is resumed during start()
+    const resumeMock = vi.fn().mockResolvedValue(undefined);
+    const closeMock = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal(
+      'AudioContext',
+      class {
+        state = 'suspended';
+        sampleRate = 16000;
+        destination = {};
+        resume = resumeMock;
+        close = closeMock;
+        createMediaStreamSource() {
+          return { connect: vi.fn(), disconnect: vi.fn() };
+        }
+        createScriptProcessor() {
+          return { connect: vi.fn(), disconnect: vi.fn(), onaudioprocess: null };
+        }
+      },
+    );
+
+    class FakeMediaRecorder {
+      static isTypeSupported = () => true;
+      state: 'inactive' | 'recording' = 'inactive';
+      ondataavailable: ((e: { data: Blob }) => void) | null = null;
+      onstop: (() => void) | null = null;
+      start() {
+        this.state = 'recording';
+      }
+      stop() {
+        this.state = 'inactive';
+        this.onstop?.();
+      }
+    }
+    vi.stubGlobal('MediaRecorder', FakeMediaRecorder);
+
+    let resolveFirst!: (s: MediaStream) => void;
+    let resolveSecond!: (s: MediaStream) => void;
+    let resolveThird!: (s: MediaStream) => void;
+    const stopFirst = vi.fn();
+    const stopSecond = vi.fn();
+    const stopThird = vi.fn();
+
+    const getUserMedia = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise<MediaStream>((r) => { resolveFirst = r; }))
+      .mockImplementationOnce(() => new Promise<MediaStream>((r) => { resolveSecond = r; }))
+      .mockImplementationOnce(() => new Promise<MediaStream>((r) => { resolveThird = r; }));
+
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia },
+    });
+
+    const recorder = createRamOnlyChildRecorder();
+    const p1 = recorder.start();
+    const p2 = recorder.start();
+
+    resolveFirst({ getTracks: () => [{ stop: stopFirst }] } as unknown as MediaStream);
+    await p1;
+    expect(stopFirst).toHaveBeenCalledTimes(1);
+    expect(resumeMock).not.toHaveBeenCalled();
+
+    resolveSecond({ getTracks: () => [{ stop: stopSecond }] } as unknown as MediaStream);
+    await p2;
+    expect(resumeMock).toHaveBeenCalledTimes(1);
+    await recorder.stop();
+    expect(stopSecond).toHaveBeenCalledTimes(1);
+
+    // Pending start() superseded by dispose() stops late stream cleanly
+    const p3 = recorder.start();
+    recorder.dispose();
+    resolveThird({ getTracks: () => [{ stop: stopThird }] } as unknown as MediaStream);
+    await p3;
+    expect(stopThird).toHaveBeenCalledTimes(1);
+  });
 });

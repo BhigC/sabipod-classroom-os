@@ -15,6 +15,7 @@ import {
   type ChildProfile,
   type SkillProgress,
 } from '../../types/domain';
+import { downloadTextFile, readFileText } from '../../utils/browserFile';
 
 export interface QrSyncPanelProps {
   childrenList: ChildProfile[];
@@ -57,18 +58,6 @@ function parseTokenLines(raw: string): string[] {
     .split(/\s+/)
     .map((line) => line.trim())
     .filter(Boolean);
-}
-
-async function readFileAsText(file: File): Promise<string> {
-  if (typeof file.text === 'function') {
-    return file.text();
-  }
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Unable to read file'));
-    reader.readAsText(file);
-  });
 }
 
 async function persistMergedState(
@@ -391,17 +380,11 @@ export function QrSyncPanel({
       chunks,
     };
     const json = JSON.stringify(payload, null, 2);
-    if (typeof URL.createObjectURL !== 'function') return;
-
-    const blob = new Blob([json], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `somaloop-${selectedPodId.toLowerCase()}-${direction}.json`;
-    link.click();
-    if (typeof URL.revokeObjectURL === 'function') {
-      URL.revokeObjectURL(url);
-    }
+    downloadTextFile(
+      json,
+      `somaloop-${selectedPodId.toLowerCase()}-${direction}.json`,
+      'application/json',
+    );
   };
 
   const handleImportText = () => {
@@ -418,7 +401,7 @@ export function QrSyncPanel({
     if (!file) return;
 
     try {
-      const text = await readFileAsText(file);
+      const text = await readFileText(file);
       const tokens = parseTokenLines(text);
       applyDecodedChunks(tokens);
     } catch {

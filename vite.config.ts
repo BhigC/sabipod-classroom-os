@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['manifest-icon-192.svg', 'manifest-icon-512.svg'],
+      includeManifestIcons: false,
       manifest: {
         name: 'SomaLoop Classroom OS',
         short_name: 'SomaLoop',
@@ -19,21 +19,27 @@ export default defineConfig({
         start_url: '/',
         icons: [
           {
-            src: '/manifest-icon-192.svg',
+            src: '/manifest-icon-192.png',
             sizes: '192x192',
-            type: 'image/svg+xml',
+            type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/manifest-icon-512.svg',
+            src: '/manifest-icon-512.png',
             sizes: '512x512',
-            type: 'image/svg+xml',
-            purpose: 'any maskable',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/manifest-icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
           },
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,json}'],
       },
     }),
   ],

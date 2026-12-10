@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { listLanguagePacks } from '../../data/languagePacks';
+import { HARD_LOCK_SEC } from '../../engines/masteryEngine';
 import type { SomaLoopStore } from '../../storage/db';
 import {
   POD_IDS,
@@ -48,6 +49,7 @@ export function RosterManager({
   progress,
   settings,
   store,
+  todayIso = new Date().toISOString().slice(0, 10),
   onChildrenChange,
   onProgressChange,
   onSettingsChange,
@@ -157,6 +159,29 @@ export function RosterManager({
       setRosterNotice({
         kind: 'error',
         text: 'Could not remove learner from offline store.',
+      });
+    });
+  };
+
+  const handleResetDailyTimer = (child: ChildProfile) => {
+    const updated: ChildProfile = {
+      ...child,
+      dailyTechSeconds: {
+        ...child.dailyTechSeconds,
+        [todayIso]: 0,
+      },
+    };
+    const nextChildren = childrenList.map((c) => (c.id === child.id ? updated : c));
+    onChildrenChange(nextChildren);
+    setRosterNotice({
+      kind: 'success',
+      text: `Reset today's tablet timer for ${child.displayName}.`,
+    });
+
+    void store.saveChild(updated).catch(() => {
+      setRosterNotice({
+        kind: 'error',
+        text: 'Could not save timer reset to offline store.',
       });
     });
   };
@@ -364,6 +389,7 @@ export function RosterManager({
             {childrenList.map((child) => {
               const { animal, color } = resolveChildBadge(child.badgeAnimal, child.badgeColor);
               const confirmingDelete = pendingDeleteId === child.id;
+              const usedTodaySec = child.dailyTechSeconds[todayIso] ?? 0;
               return (
                 <div
                   key={child.id}
@@ -382,6 +408,14 @@ export function RosterManager({
                       <div className="roster-row__name">{child.displayName}</div>
                       <div className="roster-row__meta">
                         {child.id} · {animal.label} · {color.label}
+                        {usedTodaySec > 0 && (
+                          <>
+                            {' · '}
+                            {usedTodaySec >= HARD_LOCK_SEC
+                              ? `🔒 ${Math.floor(usedTodaySec / 60)}m (Locked)`
+                              : `${Math.floor(usedTodaySec / 60)}m today`}
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -399,6 +433,15 @@ export function RosterManager({
                         </option>
                       ))}
                     </select>
+
+                    {usedTodaySec > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => handleResetDailyTimer(child)}
+                      >
+                        Reset Today&apos;s Timer
+                      </button>
+                    )}
 
                     {confirmingDelete ? (
                       <div className="roster-delete-confirm">

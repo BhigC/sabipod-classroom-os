@@ -22,6 +22,7 @@ import { LiteracyActivity } from './LiteracyActivity';
 import { NumeracyActivity } from './NumeracyActivity';
 import { OralEchoBar } from './OralEchoBar';
 import { RotationCelebrationBanner, SelBreathOverlay } from './SelBreathOverlay';
+import { TeacherPinUnlockBox } from './TeacherPinUnlockBox';
 
 export interface ChildSessionViewProps {
   child: ChildProfile;
@@ -30,9 +31,11 @@ export interface ChildSessionViewProps {
   demoSpacedMode: boolean;
   store: SomaLoopStore;
   todayIso: string;
+  teacherPin?: string;
   onProgressUpdated: (updated: SkillProgress) => void;
   onSecondsTick: (childId: string, addSeconds: number) => void;
   onExitChild: () => void;
+  onTeacherUnlockChild?: (childId: string) => void;
 }
 
 interface CompletedRoundContext {
@@ -132,9 +135,11 @@ export function ChildSessionView({
   demoSpacedMode,
   store,
   todayIso,
+  teacherPin,
   onProgressUpdated,
   onSecondsTick,
   onExitChild,
+  onTeacherUnlockChild,
 }: ChildSessionViewProps) {
   const [domain, setDomain] = useState<Domain>('literacy');
   const [localProgressUpdates, setLocalProgressUpdates] = useState<Record<string, SkillProgress>>({});
@@ -676,13 +681,21 @@ export function ChildSessionView({
               Great learning today, {child.displayName}! Ask your teacher to unlock or switch
               to another classmate.
             </p>
-            <button
-              type="button"
-              className="btn-child btn-primary touch-target-child"
-              onClick={onExitChild}
-            >
-              Switch Child
-            </button>
+            <div className="child-overlay-actions">
+              <button
+                type="button"
+                className="btn-child btn-primary touch-target-child"
+                onClick={onExitChild}
+              >
+                Switch Child
+              </button>
+              <TeacherPinUnlockBox
+                inputId="session-unlock-pin"
+                teacherPin={teacherPin}
+                resetKey={`${child.id}::${isHardLocked}`}
+                onUnlock={() => onTeacherUnlockChild?.(child.id)}
+              />
+            </div>
           </div>
         </div>
       )}

@@ -59,6 +59,12 @@ function clampSeconds(raw: number): number {
   return Math.min(EGRA_MAX_SEC, Math.max(EGRA_MIN_SEC, Math.round(raw)));
 }
 
+function resolveClampedInputSeconds(raw: string): number {
+  const trimmed = raw.trim();
+  if (trimmed === '') return EGRA_MIN_SEC;
+  return clampSeconds(Number(trimmed));
+}
+
 /**
  * 1-Minute Oral EGRA & EGMA Classroom Assessor:
  * - Top Cohort Progress Card comparing Baseline -> Latest vs +50 pp Moonshot Target + CSV export
@@ -99,6 +105,12 @@ export function EgraAssessor({
 
   const [letterTimer, setLetterTimer] = useState<SubtaskTimerState>(INITIAL_TIMER_STATE);
   const [wordTimer, setWordTimer] = useState<SubtaskTimerState>(INITIAL_TIMER_STATE);
+  const [letterElapsedInput, setLetterElapsedInput] = useState<string>(
+    String(EGRA_MAX_SEC),
+  );
+  const [wordElapsedInput, setWordElapsedInput] = useState<string>(
+    String(EGRA_MAX_SEC),
+  );
 
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
@@ -121,12 +133,26 @@ export function EgraAssessor({
     setOperationMarks(createTrueMask(pack.egmaGrid.operations.length));
     setLetterTimer(INITIAL_TIMER_STATE);
     setWordTimer(INITIAL_TIMER_STATE);
+    setLetterElapsedInput(String(EGRA_MAX_SEC));
+    setWordElapsedInput(String(EGRA_MAX_SEC));
   };
 
   useEffect(() => {
     resetAllMarksAndTimers();
     setSaveNotice(null);
-  }, [activeLanguage]);
+  }, [activeLanguage, selectedChildId]);
+
+  useEffect(() => {
+    setSaveNotice(null);
+  }, [snapshot]);
+
+  useEffect(() => {
+    setLetterElapsedInput(String(letterTimer.elapsedSec));
+  }, [letterTimer.elapsedSec]);
+
+  useEffect(() => {
+    setWordElapsedInput(String(wordTimer.elapsedSec));
+  }, [wordTimer.elapsedSec]);
 
   useEffect(() => {
     if (!letterTimer.running) return;
@@ -172,20 +198,23 @@ export function EgraAssessor({
   const quantityCorrect = quantityMarks.filter(Boolean).length;
   const operationsCorrect = operationMarks.filter(Boolean).length;
 
+  const effectiveLetterElapsedSec = resolveClampedInputSeconds(letterElapsedInput);
+  const effectiveWordElapsedSec = resolveClampedInputSeconds(wordElapsedInput);
+
   const literacyPreview = useMemo(
     () =>
       scoreEgraLiteracy({
         letterCorrect,
-        letterElapsedSec: letterTimer.elapsedSec,
+        letterElapsedSec: effectiveLetterElapsedSec,
         wordCorrect,
-        wordElapsedSec: wordTimer.elapsedSec,
+        wordElapsedSec: effectiveWordElapsedSec,
         comprehensionCorrect,
       }),
     [
       letterCorrect,
-      letterTimer.elapsedSec,
+      effectiveLetterElapsedSec,
       wordCorrect,
-      wordTimer.elapsedSec,
+      effectiveWordElapsedSec,
       comprehensionCorrect,
     ],
   );
@@ -221,6 +250,16 @@ export function EgraAssessor({
 
   const handleSave = () => {
     if (!selectedChildId) return;
+    setLetterElapsedInput(String(literacyPreview.letterElapsedSec));
+    setWordElapsedInput(String(literacyPreview.wordElapsedSec));
+    setLetterTimer((prev) => ({
+      ...prev,
+      elapsedSec: literacyPreview.letterElapsedSec,
+    }));
+    setWordTimer((prev) => ({
+      ...prev,
+      elapsedSec: literacyPreview.wordElapsedSec,
+    }));
     const nowIso = new Date().toISOString();
     const record: AssessmentRecord = {
       id: `${selectedChildId}::${activeLanguage}::${snapshot}::${Date.now()}`,
@@ -481,7 +520,10 @@ export function EgraAssessor({
             </button>
             <button
               type="button"
-              onClick={() => setLetterTimer(INITIAL_TIMER_STATE)}
+              onClick={() => {
+                setLetterTimer(INITIAL_TIMER_STATE);
+                setLetterElapsedInput(String(EGRA_MAX_SEC));
+              }}
             >
               Reset
             </button>
@@ -493,9 +535,11 @@ export function EgraAssessor({
                 max={60}
                 aria-label="Letter sounds elapsed seconds"
                 className="egra-sec-input"
-                value={letterTimer.elapsedSec}
-                onChange={(e) => {
-                  const clamped = clampSeconds(Number(e.target.value));
+                value={letterElapsedInput}
+                onChange={(e) => setLetterElapsedInput(e.target.value)}
+                onBlur={() => {
+                  const clamped = resolveClampedInputSeconds(letterElapsedInput);
+                  setLetterElapsedInput(String(clamped));
                   setLetterTimer((prev) => ({ ...prev, elapsedSec: clamped }));
                 }}
               />
@@ -568,7 +612,10 @@ export function EgraAssessor({
             </button>
             <button
               type="button"
-              onClick={() => setWordTimer(INITIAL_TIMER_STATE)}
+              onClick={() => {
+                setWordTimer(INITIAL_TIMER_STATE);
+                setWordElapsedInput(String(EGRA_MAX_SEC));
+              }}
             >
               Reset
             </button>
@@ -580,9 +627,11 @@ export function EgraAssessor({
                 max={60}
                 aria-label="Familiar words elapsed seconds"
                 className="egra-sec-input"
-                value={wordTimer.elapsedSec}
-                onChange={(e) => {
-                  const clamped = clampSeconds(Number(e.target.value));
+                value={wordElapsedInput}
+                onChange={(e) => setWordElapsedInput(e.target.value)}
+                onBlur={() => {
+                  const clamped = resolveClampedInputSeconds(wordElapsedInput);
+                  setWordElapsedInput(String(clamped));
                   setWordTimer((prev) => ({ ...prev, elapsedSec: clamped }));
                 }}
               />

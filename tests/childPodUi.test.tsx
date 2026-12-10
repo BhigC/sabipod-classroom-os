@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChildPodLogin } from '../src/components/child/ChildPodLogin';
 import { ChildSessionView } from '../src/components/child/ChildSessionView';
@@ -536,5 +536,65 @@ describe('Child Learning Pod UI', () => {
     expect(persisted?.status).toBe('needs_oral_check');
     expect(persisted?.oralAttemptRecorded).toBe(true);
     expect(persisted?.attempts).toBe(8);
+  });
+
+  it('supports Teacher PIN unlock on hard-locked ChildSessionView and ChildPodLogin lock alert', async () => {
+    const store = await createSomaLoopStore(`child-unlock-${Date.now()}`);
+    const onSessionUnlock = vi.fn();
+
+    render(
+      <ChildSessionView
+        child={makeKid(0, 3600)}
+        languageCode="en-NG"
+        progress={[]}
+        demoSpacedMode={false}
+        store={store}
+        todayIso="2026-12-10"
+        teacherPin="4821"
+        onProgressUpdated={vi.fn()}
+        onSecondsTick={vi.fn()}
+        onExitChild={vi.fn()}
+        onTeacherUnlockChild={onSessionUnlock}
+      />,
+    );
+
+    const dialog = screen.getByTestId('hard-lock-overlay');
+    fireEvent.click(within(dialog).getByRole('button', { name: /Teacher Unlock/i }));
+    fireEvent.change(within(dialog).getByLabelText(/Teacher PIN/i), { target: { value: '1234' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: /^Unlock$/i }));
+    expect(within(dialog).getByText(/Incorrect PIN/i)).toBeInTheDocument();
+    expect(onSessionUnlock).not.toHaveBeenCalled();
+
+    fireEvent.change(within(dialog).getByLabelText(/Teacher PIN/i), { target: { value: '4821' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: /^Unlock$/i }));
+    expect(onSessionUnlock).toHaveBeenCalledWith('CL1-0');
+
+    // ChildPodLogin defaults teacherPin to '1234' when omitted
+    const onPodUnlock = vi.fn();
+    render(
+      <ChildPodLogin
+        childrenList={[makeKid(0, 0), makeKid(1, 3600)]}
+        activePodId="POD-1"
+        activeLanguage="en-NG"
+        todayIso="2026-12-10"
+        onSelectChild={vi.fn()}
+        onChangePod={vi.fn()}
+        onChangeLanguage={vi.fn()}
+        onRequestTeacherMode={vi.fn()}
+        onTeacherUnlockChild={onPodUnlock}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Kid1/i }));
+    const alert = screen.getByRole('alert');
+    fireEvent.click(within(alert).getByRole('button', { name: /Teacher Unlock/i }));
+    fireEvent.change(within(alert).getByLabelText(/Teacher PIN/i), { target: { value: '9999' } });
+    fireEvent.click(within(alert).getByRole('button', { name: /^Unlock$/i }));
+    expect(within(alert).getByText(/Incorrect PIN/i)).toBeInTheDocument();
+    expect(onPodUnlock).not.toHaveBeenCalled();
+
+    fireEvent.change(within(alert).getByLabelText(/Teacher PIN/i), { target: { value: '1234' } });
+    fireEvent.click(within(alert).getByRole('button', { name: /^Unlock$/i }));
+    expect(onPodUnlock).toHaveBeenCalledWith('CL1-1');
   });
 });

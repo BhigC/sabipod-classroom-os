@@ -83,13 +83,11 @@ Unlike desktop Chrome, Android System WebView blocks `getUserMedia()` unless the
 Inside standard Android Chrome PWA, `Blob` + `URL.createObjectURL()` + `<a download>` triggers the OS download manager cleanly. Inside an embedded Android WebView (`Capacitor`), clicking a synthetic `<a download>` `blob:` link frequently fails silently or produces zero file output.
 
 ### 3.1 Exact Codebase Callsites to Bridge
-Every offline export in SomaLoop currently flows through two exact places:
-1. **`src/utils/browserFile.ts` (`downloadTextFile(content, filename, mimeType)`):**
-   - Called by `src/components/teacher/EgraAssessor.tsx` -> `somaloop-assessments-anonymized.csv`
-   - Called by `src/components/teacher/VoicePackStudio.tsx` -> `somaloop-voicepack-<lang>.json`
-   - Called by `src/components/judge/TeaSimulator.tsx` -> `somaloop-tea-appendix-c.csv`
-2. **`src/components/teacher/QrSyncPanel.tsx` (`handleDownloadJson`):**
-   - Currently builds `somaloop-<podId>-<direction>.json` via `URL.createObjectURL` + `<a download>`; route this through `downloadTextFile()` so all 4 exports share one native Capacitor bridge.
+Every offline export in SomaLoop flows through one unified helper in **`src/utils/browserFile.ts` (`downloadTextFile(content, filename, mimeType)`)**:
+- `src/components/teacher/EgraAssessor.tsx` -> `somaloop-assessments-anonymized.csv`
+- `src/components/teacher/VoicePackStudio.tsx` -> `somaloop-voicepack-<lang>.json`
+- `src/components/judge/TeaSimulator.tsx` -> `somaloop-tea-appendix-c.csv`
+- `src/components/teacher/QrSyncPanel.tsx` -> `somaloop-<podId>-<direction>.json`
 
 ### 3.2 Native Export Adapter (`Capacitor.isNativePlatform()`)
 

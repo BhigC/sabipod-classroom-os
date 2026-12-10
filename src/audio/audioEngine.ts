@@ -170,12 +170,17 @@ export async function playPromptAudio(
       window.speechSynthesis &&
       typeof SpeechSynthesisUtterance !== 'undefined'
     ) {
-      window.speechSynthesis.cancel?.();
-      const utterance = new SpeechSynthesisUtterance(opts.spokenText);
-      utterance.lang = opts.languageCode;
-      utterance.rate = 0.9;
-      window.speechSynthesis.speak(utterance);
-      return 'speech_synthesis';
+      const synth = window.speechSynthesis;
+      const hasUsableVoices =
+        typeof synth.getVoices !== 'function' || synth.getVoices().length > 0;
+      if (hasUsableVoices) {
+        synth.cancel?.();
+        const utterance = new SpeechSynthesisUtterance(opts.spokenText);
+        utterance.lang = opts.languageCode;
+        utterance.rate = 0.9;
+        synth.speak(utterance);
+        return 'speech_synthesis';
+      }
     }
   } catch {
     // Fall through to chime
@@ -221,6 +226,7 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
   let sampleRate = 16000;
   let startedAtMs = 0;
   let lastObjectUrl: string | null = null;
+  let startSessionId = 0;
 
   const revokeLastUrl = () => {
     if (lastObjectUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
@@ -264,6 +270,7 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
     },
 
     async start() {
+      const sessionId = ++startSessionId;
       if (mediaRecorder && mediaRecorder.state !== 'inactive') {
         try {
           mediaRecorder.stop();
@@ -281,7 +288,43 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
       }
 
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (sessionId !== startSessionId) {
+        for (const track of stream.getTracks()) {
+          track.stop();
+        }
+        return;
+      }
+
+      let localCtx: AudioContext | null = null;
+      const AudioCtx = getAudioContextConstructor();
+      if (AudioCtx) {
+        try {
+          const ctx = new AudioCtx();
+          localCtx = ctx;
+          if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+            await ctx.resume().catch(() => {});
+          }
+        } catch {
+          if (localCtx) {
+            void localCtx.close().catch(() => {});
+            localCtx = null;
+          }
+        }
+      }
+
+      if (sessionId !== startSessionId) {
+        if (localCtx) {
+          void localCtx.close().catch(() => {});
+        }
+        for (const track of stream.getTracks()) {
+          track.stop();
+        }
+        return;
+      }
+
       mediaStream = stream;
+      audioCtx = localCtx;
+      sampleRate = localCtx?.sampleRate || 16000;
       startedAtMs = Date.now();
 
       try {
@@ -304,22 +347,20 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
         mediaRecorder = recorder;
 
         // Capture raw PCM in transient RAM for deterministic RMS VAD scoring.
-        const AudioCtx = getAudioContextConstructor();
-        if (AudioCtx) {
+        if (
+          localCtx &&
+          typeof localCtx.createMediaStreamSource === 'function' &&
+          typeof localCtx.createScriptProcessor === 'function'
+        ) {
           try {
-            const ctx = new AudioCtx();
-            audioCtx = ctx;
-            sampleRate = ctx.sampleRate || 16000;
-            if (typeof ctx.createMediaStreamSource === 'function' && typeof ctx.createScriptProcessor === 'function') {
-              sourceNode = ctx.createMediaStreamSource(stream);
-              processorNode = ctx.createScriptProcessor(1024, 1, 1);
-              processorNode.onaudioprocess = (event: AudioProcessingEvent) => {
-                const input = event.inputBuffer.getChannelData(0);
-                pcmChunks.push(new Float32Array(input));
-              };
-              sourceNode.connect(processorNode);
-              processorNode.connect(ctx.destination);
-            }
+            sourceNode = localCtx.createMediaStreamSource(stream);
+            processorNode = localCtx.createScriptProcessor(1024, 1, 1);
+            processorNode.onaudioprocess = (event: AudioProcessingEvent) => {
+              const input = event.inputBuffer.getChannelData(0);
+              pcmChunks.push(new Float32Array(input));
+            };
+            sourceNode.connect(processorNode);
+            processorNode.connect(localCtx.destination);
           } catch {
             // Proceed with MediaRecorder-only capture if WebAudio metering fails.
           }
@@ -335,6 +376,7 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
     },
 
     async stop() {
+      startSessionId += 1;
       if (!mediaRecorder) {
         return {
           activeMs: 0,
@@ -415,6 +457,7 @@ export function createRamOnlyChildRecorder(): RamOnlyChildRecorder {
     },
 
     dispose() {
+      startSessionId += 1;
       if (mediaRecorder && mediaRecorder.state !== 'inactive') {
         try {
           mediaRecorder.stop();
