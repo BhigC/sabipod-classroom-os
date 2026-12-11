@@ -1641,6 +1641,17 @@ button:disabled {
   font-size: 0.85rem;
 }
 
+.app-utility-btn:not(.btn-primary):not(.btn-ochre) {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--ink-on-dark);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.app-utility-btn:not(.btn-primary):not(.btn-ochre):hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
 .app-welcome-wrap {
   max-width: 1080px;
   margin: var(--space-3) auto 0;
