@@ -1652,6 +1652,17 @@ button:disabled {
   border-color: rgba(255, 255, 255, 0.7);
 }
 
+.teacher-pin-hint {
+  margin: var(--space-3) 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--status-info-bg);
+  color: var(--status-info);
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 .app-welcome-wrap {
   max-width: 1080px;
   margin: var(--space-3) auto 0;

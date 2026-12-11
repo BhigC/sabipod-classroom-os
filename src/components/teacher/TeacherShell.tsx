@@ -287,9 +287,10 @@ export function TeacherShell({
                 </p>
 
                 {!localSettings.pinCustomized && (
-                  <div className="status-pill status-pill--info" role="note">
-                    First time? Default PIN is <strong>1234</strong> — or create your own PIN below.
-                  </div>
+                  <p className="teacher-pin-hint" role="note">
+                    First time? Default PIN is <strong>1234</strong> — or tap{' '}
+                    <strong>Create My PIN</strong> below.
+                  </p>
                 )}
 
                 <form className="teacher-pin-form" onSubmit={handleUnlockSubmit}>
