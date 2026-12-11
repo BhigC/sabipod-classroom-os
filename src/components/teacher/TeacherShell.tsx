@@ -102,6 +102,14 @@ export function TeacherShell({
   const [unlocked, setUnlocked] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState<string | null>(null);
+  const [gateMode, setGateMode] = useState<'unlock' | 'create' | 'recover'>('unlock');
+  const [newPinInput, setNewPinInput] = useState('');
+  const [confirmPinInput, setConfirmPinInput] = useState('');
+  const [recoveryAnswer, setRecoveryAnswer] = useState('');
+  const [recoveryChallenge, setRecoveryChallenge] = useState<{ a: number; b: number }>({
+    a: 7,
+    b: 8,
+  });
   const [activeTab, setActiveTab] = useState<TeacherTabId>('tarl');
   const [pinBannerDismissed, setPinBannerDismissed] = useState(false);
 
@@ -133,6 +141,45 @@ export function TeacherShell({
     [localProgress, activeLanguage],
   );
 
+  const openRecoveryMode = () => {
+    const a = 6 + Math.floor(Math.random() * 4); // 6..9
+    const b = 6 + Math.floor(Math.random() * 4); // 6..9
+    setRecoveryChallenge({ a, b });
+    setRecoveryAnswer('');
+    setNewPinInput('');
+    setConfirmPinInput('');
+    setPinError(null);
+    setGateMode('recover');
+  };
+
+  const openCreatePinMode = () => {
+    setNewPinInput('');
+    setConfirmPinInput('');
+    setPinError(null);
+    setGateMode('create');
+  };
+
+  const saveNewPinAndUnlock = async (cleanedPin: string) => {
+    const nextSettings: AppSettings = {
+      ...localSettings,
+      teacherPin: cleanedPin,
+      pinCustomized: true,
+    };
+    try {
+      await store.saveSettings(nextSettings);
+      handleSettingsChange(nextSettings);
+      setUnlocked(true);
+      setPinError(null);
+      setPinInput('');
+      setNewPinInput('');
+      setConfirmPinInput('');
+      setRecoveryAnswer('');
+      setGateMode('unlock');
+    } catch {
+      setPinError('Could not save your new Teacher PIN offline. Please try again.');
+    }
+  };
+
   const handleUnlockSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (pinInput.trim() === localSettings.teacherPin) {
@@ -142,6 +189,39 @@ export function TeacherShell({
       return;
     }
     setPinError('Incorrect PIN. Please try again.');
+  };
+
+  const handleCreatePinSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const cleaned = newPinInput.trim();
+    if (!/^\d{4,8}$/.test(cleaned)) {
+      setPinError('Teacher PIN must be 4 to 8 digits.');
+      return;
+    }
+    if (cleaned !== confirmPinInput.trim()) {
+      setPinError('PINs do not match. Please enter the same PIN twice.');
+      return;
+    }
+    void saveNewPinAndUnlock(cleaned);
+  };
+
+  const handleRecoverPinSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const expected = recoveryChallenge.a * recoveryChallenge.b;
+    if (Number.parseInt(recoveryAnswer.trim(), 10) !== expected) {
+      setPinError('Adult math check is incorrect. Please check your answer and try again.');
+      return;
+    }
+    const cleaned = newPinInput.trim();
+    if (!/^\d{4,8}$/.test(cleaned)) {
+      setPinError('New Teacher PIN must be 4 to 8 digits.');
+      return;
+    }
+    if (cleaned !== confirmPinInput.trim()) {
+      setPinError('PINs do not match. Please enter the same PIN twice.');
+      return;
+    }
+    void saveNewPinAndUnlock(cleaned);
   };
 
   const handleProgressChange = (nextProgress: SkillProgress[]) => {
@@ -198,42 +278,200 @@ export function TeacherShell({
 
         <main className="app-main">
           <div className="card teacher-pin-card">
-            <h1 className="teacher-pin-title">🔒 Teacher Copilot</h1>
-            <p className="teacher-section-subtitle">
-              Enter your Teacher PIN to open TaRL groups, Spot-Checks, QR Sync, and Roster
-              Settings.
-            </p>
+            {gateMode === 'unlock' && (
+              <>
+                <h1 className="teacher-pin-title">🔒 Teacher Copilot</h1>
+                <p className="teacher-section-subtitle">
+                  Enter your Teacher PIN to open TaRL groups, Spot-Checks, QR Sync, and Roster
+                  Settings.
+                </p>
 
-            <form className="teacher-pin-form" onSubmit={handleUnlockSubmit}>
-              <label className="teacher-field" htmlFor="teacher-pin-input">
-                <span className="teacher-field__label">Teacher PIN</span>
-                <input
-                  id="teacher-pin-input"
-                  type="password"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  className="teacher-input"
-                  placeholder="Enter Teacher PIN"
-                  value={pinInput}
-                  onChange={(e) => setPinInput(e.target.value)}
-                />
-              </label>
+                {!localSettings.pinCustomized && (
+                  <div className="status-pill status-pill--info" role="note">
+                    First time? Default PIN is <strong>1234</strong> — or create your own PIN below.
+                  </div>
+                )}
 
-              {pinError && (
-                <div className="status-pill status-pill--danger" role="alert">
-                  {pinError}
-                </div>
-              )}
+                <form className="teacher-pin-form" onSubmit={handleUnlockSubmit}>
+                  <label className="teacher-field" htmlFor="teacher-pin-input">
+                    <span className="teacher-field__label">Teacher PIN</span>
+                    <input
+                      id="teacher-pin-input"
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      className="teacher-input"
+                      placeholder={
+                        localSettings.pinCustomized ? 'Enter your Teacher PIN' : 'Default PIN: 1234'
+                      }
+                      value={pinInput}
+                      onChange={(e) => setPinInput(e.target.value)}
+                    />
+                  </label>
 
-              <div className="teacher-pin-actions">
-                <button type="submit" className="btn-primary">
-                  Unlock
-                </button>
-                <button type="button" onClick={onSwitchToChildPod}>
-                  ← Back to Child Pod
-                </button>
-              </div>
-            </form>
+                  {pinError && (
+                    <div className="status-pill status-pill--danger" role="alert">
+                      {pinError}
+                    </div>
+                  )}
+
+                  <div className="teacher-pin-actions">
+                    <button type="submit" className="btn-primary">
+                      Unlock
+                    </button>
+                    {!localSettings.pinCustomized && (
+                      <button type="button" className="btn-ochre" onClick={openCreatePinMode}>
+                        Create My PIN
+                      </button>
+                    )}
+                    <button type="button" onClick={openRecoveryMode}>
+                      Forgot PIN?
+                    </button>
+                    <button type="button" onClick={onSwitchToChildPod}>
+                      ← Back to Child Pod
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
+
+            {gateMode === 'create' && (
+              <>
+                <h1 className="teacher-pin-title">🔑 Create Your Teacher PIN</h1>
+                <p className="teacher-section-subtitle">
+                  Choose a 4–8 digit PIN to protect your Teacher Copilot from 6-year-old pupils.
+                  Saved offline on this device.
+                </p>
+
+                <form className="teacher-pin-form" onSubmit={handleCreatePinSubmit}>
+                  <label className="teacher-field" htmlFor="create-teacher-pin">
+                    <span className="teacher-field__label">New Teacher PIN (4–8 digits)</span>
+                    <input
+                      id="create-teacher-pin"
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      className="teacher-input"
+                      placeholder="Enter 4–8 digit PIN"
+                      value={newPinInput}
+                      onChange={(e) => setNewPinInput(e.target.value)}
+                    />
+                  </label>
+
+                  <label className="teacher-field" htmlFor="confirm-teacher-pin">
+                    <span className="teacher-field__label">Confirm Teacher PIN</span>
+                    <input
+                      id="confirm-teacher-pin"
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      className="teacher-input"
+                      placeholder="Re-enter your PIN"
+                      value={confirmPinInput}
+                      onChange={(e) => setConfirmPinInput(e.target.value)}
+                    />
+                  </label>
+
+                  {pinError && (
+                    <div className="status-pill status-pill--danger" role="alert">
+                      {pinError}
+                    </div>
+                  )}
+
+                  <div className="teacher-pin-actions">
+                    <button type="submit" className="btn-primary">
+                      Save PIN &amp; Unlock
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPinError(null);
+                        setGateMode('unlock');
+                      }}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
+
+            {gateMode === 'recover' && (
+              <>
+                <h1 className="teacher-pin-title">🛟 Offline PIN Recovery</h1>
+                <p className="teacher-section-subtitle">
+                  No internet needed and all pupil records stay safe. Solve the adult math check
+                  below to set a new Teacher PIN.
+                </p>
+
+                <form className="teacher-pin-form" onSubmit={handleRecoverPinSubmit}>
+                  <label className="teacher-field" htmlFor="recovery-math-answer">
+                    <span className="teacher-field__label">
+                      Adult Check: What is {recoveryChallenge.a} × {recoveryChallenge.b}?
+                    </span>
+                    <input
+                      id="recovery-math-answer"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      className="teacher-input"
+                      placeholder="Enter the answer"
+                      value={recoveryAnswer}
+                      onChange={(e) => setRecoveryAnswer(e.target.value)}
+                    />
+                  </label>
+
+                  <label className="teacher-field" htmlFor="recover-new-pin">
+                    <span className="teacher-field__label">New Teacher PIN (4–8 digits)</span>
+                    <input
+                      id="recover-new-pin"
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      className="teacher-input"
+                      placeholder="Enter new 4–8 digit PIN"
+                      value={newPinInput}
+                      onChange={(e) => setNewPinInput(e.target.value)}
+                    />
+                  </label>
+
+                  <label className="teacher-field" htmlFor="recover-confirm-pin">
+                    <span className="teacher-field__label">Confirm New PIN</span>
+                    <input
+                      id="recover-confirm-pin"
+                      type="password"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      className="teacher-input"
+                      placeholder="Re-enter new PIN"
+                      value={confirmPinInput}
+                      onChange={(e) => setConfirmPinInput(e.target.value)}
+                    />
+                  </label>
+
+                  {pinError && (
+                    <div className="status-pill status-pill--danger" role="alert">
+                      {pinError}
+                    </div>
+                  )}
+
+                  <div className="teacher-pin-actions">
+                    <button type="submit" className="btn-primary">
+                      Reset PIN &amp; Unlock
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPinError(null);
+                        setGateMode('unlock');
+                      }}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
           </div>
         </main>
       </div>

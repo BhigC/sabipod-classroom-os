@@ -689,4 +689,99 @@ describe('Teacher TaRL Copilot UI', () => {
       else delete (URL as unknown as { revokeObjectURL?: unknown }).revokeObjectURL;
     }
   });
+
+  it('shows default 1234 hint, lets a teacher create their own PIN on the gate, and recovers forgotten PIN offline', async () => {
+    const store = await createSabiPodStore(`teacher-pin-recovery-${Date.now()}`);
+    const seed = buildSampleNigerianClassroom('2026-12-10');
+    const onSettingsChange = vi.fn();
+
+    const { unmount } = render(
+      <TeacherShell
+        childrenList={seed.children}
+        progress={seed.progress}
+        assessments={seed.assessments}
+        activeLanguage="en-NG"
+        activePodId="POD-1"
+        settings={DEFAULT_SETTINGS}
+        store={store}
+        onLanguageChange={vi.fn()}
+        onPodChange={vi.fn()}
+        onSettingsChange={onSettingsChange}
+        onChildrenChange={vi.fn()}
+        onProgressChange={vi.fn()}
+        onSyncMerged={vi.fn()}
+        onLoadSeedClassroom={vi.fn()}
+        onClearClassroom={vi.fn()}
+        onSwitchToChildPod={vi.fn()}
+      />,
+    );
+
+    // 1. Default PIN hint is visible before customization
+    expect(screen.getByText(/Default PIN is/i)).toBeInTheDocument();
+    expect(screen.getByText('1234')).toBeInTheDocument();
+
+    // 2. Teacher can create their own PIN directly from the gate
+    fireEvent.click(screen.getByRole('button', { name: /Create My PIN/i }));
+    fireEvent.change(screen.getByLabelText(/New Teacher PIN/i), { target: { value: '5678' } });
+    fireEvent.change(screen.getByLabelText(/Confirm Teacher PIN/i), { target: { value: '5678' } });
+    fireEvent.click(screen.getByRole('button', { name: /Save PIN & Unlock/i }));
+
+    await waitFor(() => {
+      expect(onSettingsChange).toHaveBeenCalledWith(
+        expect.objectContaining({ teacherPin: '5678', pinCustomized: true }),
+      );
+      expect(screen.getByText(/Level 0/i)).toBeInTheDocument();
+    });
+
+    unmount();
+
+    // 3. Re-mount locked with customized PIN: no default hint, and Forgot PIN adult recovery works offline
+    const onRecoveredSettings = vi.fn();
+    render(
+      <TeacherShell
+        childrenList={seed.children}
+        progress={seed.progress}
+        assessments={seed.assessments}
+        activeLanguage="en-NG"
+        activePodId="POD-1"
+        settings={{ ...DEFAULT_SETTINGS, teacherPin: '5678', pinCustomized: true }}
+        store={store}
+        onLanguageChange={vi.fn()}
+        onPodChange={vi.fn()}
+        onSettingsChange={onRecoveredSettings}
+        onChildrenChange={vi.fn()}
+        onProgressChange={vi.fn()}
+        onSyncMerged={vi.fn()}
+        onLoadSeedClassroom={vi.fn()}
+        onClearClassroom={vi.fn()}
+        onSwitchToChildPod={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByText(/Default PIN is/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Forgot PIN\?/i }));
+
+    const labelEl = screen.getByText(/Adult Check: What is (\d+) × (\d+)\?/i);
+    const match = labelEl.textContent?.match(/What is (\d+) × (\d+)\?/);
+    expect(match).not.toBeNull();
+    const product = Number(match![1]) * Number(match![2]);
+
+    // Wrong adult check answer is rejected
+    fireEvent.change(screen.getByLabelText(/Adult Check/i), { target: { value: '12' } });
+    fireEvent.change(screen.getByLabelText(/New Teacher PIN/i), { target: { value: '4321' } });
+    fireEvent.change(screen.getByLabelText(/Confirm New PIN/i), { target: { value: '4321' } });
+    fireEvent.click(screen.getByRole('button', { name: /Reset PIN & Unlock/i }));
+    expect(screen.getByText(/Adult math check is incorrect/i)).toBeInTheDocument();
+
+    // Correct adult check resets PIN and unlocks
+    fireEvent.change(screen.getByLabelText(/Adult Check/i), { target: { value: String(product) } });
+    fireEvent.click(screen.getByRole('button', { name: /Reset PIN & Unlock/i }));
+
+    await waitFor(() => {
+      expect(onRecoveredSettings).toHaveBeenCalledWith(
+        expect.objectContaining({ teacherPin: '4321', pinCustomized: true }),
+      );
+      expect(screen.getByText(/Level 0/i)).toBeInTheDocument();
+    });
+  });
 });

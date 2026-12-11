@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { playPromptAudio } from '../../audio/audioEngine';
 import type {
   LiteracyItem,
@@ -19,6 +19,62 @@ export interface LiteracyActivityProps {
   onWrongAttempt: () => void;
 }
 
+/**
+ * Deterministically shuffles sound/letter tiles per prompt so the target word
+ * is never handed to the learner in left-to-right order (e.g. "p i n s t" -> "p n s i t").
+ */
+export function shuffleSoundTiles(
+  tiles: readonly string[],
+  targetTiles: readonly string[],
+  seed: string,
+): string[] {
+  const result = [...tiles];
+  if (result.length <= 1) return result;
+
+  // Deterministic FNV-1a seed from audioPromptId
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i += 1) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+
+  // Fisher-Yates shuffle with xorshift32
+  let state = (h >>> 0) || 1;
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    const j = (state >>> 0) % (i + 1);
+    const tmp = result[i];
+    result[i] = result[j];
+    result[j] = tmp;
+  }
+
+  // Guarantee the shuffled tiles do not start with targetTiles in exact order
+  const startsWithTarget =
+    targetTiles.length > 0 &&
+    targetTiles.length <= result.length &&
+    targetTiles.every((expected, pos) => result[pos] === expected);
+
+  if (startsWithTarget) {
+    // Find a tile that differs from result[0] (preferring a distractor past targetTiles)
+    let swapIdx = -1;
+    for (let i = result.length - 1; i >= 1; i -= 1) {
+      if (result[i] !== result[0]) {
+        swapIdx = i;
+        break;
+      }
+    }
+    if (swapIdx > 0) {
+      const tmp = result[0];
+      result[0] = result[swapIdx];
+      result[swapIdx] = tmp;
+    }
+  }
+
+  return result;
+}
+
 function TileAssemblyView({
   item,
   pictureEmoji,
@@ -35,13 +91,17 @@ function TileAssemblyView({
   onWrongAttempt: () => void;
 }) {
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
+  const displayTiles = useMemo(
+    () => shuffleSoundTiles(item.tiles, item.targetTiles, item.audioPromptId),
+    [item.tiles, item.targetTiles, item.audioPromptId],
+  );
 
   useEffect(() => {
     setSelectedIndices([]);
   }, [item.audioPromptId]);
 
   const allSlotsFilled = selectedIndices.length === item.targetTiles.length;
-  const builtTiles = selectedIndices.map((idx) => item.tiles[idx]);
+  const builtTiles = selectedIndices.map((idx) => displayTiles[idx]);
   const isBuiltCorrectly =
     allSlotsFilled &&
     item.targetTiles.every((expected, pos) => builtTiles[pos] === expected);
@@ -82,7 +142,7 @@ function TileAssemblyView({
       <div className="tile-slots-row" aria-label="Sound Card Slots">
         {item.targetTiles.map((_, slotIdx) => {
           const pickedIdx = selectedIndices[slotIdx];
-          const tileText = pickedIdx !== undefined ? item.tiles[pickedIdx] : '';
+          const tileText = pickedIdx !== undefined ? displayTiles[pickedIdx] : '';
           return (
             <div
               key={slotIdx}
@@ -95,7 +155,7 @@ function TileAssemblyView({
       </div>
 
       <div className="tile-pool-row" aria-label="Available Sound Cards">
-        {item.tiles.map((tile, idx) => {
+        {displayTiles.map((tile, idx) => {
           const used = selectedIndices.includes(idx);
           return (
             <button

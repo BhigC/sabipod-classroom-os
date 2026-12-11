@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor, act, within } from '@testing-librar
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChildPodLogin } from '../src/components/child/ChildPodLogin';
 import { ChildSessionView } from '../src/components/child/ChildSessionView';
+import { shuffleSoundTiles } from '../src/components/child/LiteracyActivity';
 import { OralEchoBar } from '../src/components/child/OralEchoBar';
 import { getLanguagePack } from '../src/data/languagePacks';
 import { createSabiPodStore } from '../src/storage/db';
@@ -596,5 +597,15 @@ describe('Child Learning Pod UI', () => {
     fireEvent.change(within(alert).getByLabelText(/Teacher PIN/i), { target: { value: '1234' } });
     fireEvent.click(within(alert).getByRole('button', { name: /^Unlock$/i }));
     expect(onPodUnlock).toHaveBeenCalledWith('CL1-1');
+  });
+
+  it('shuffles sound tiles so target words are never handed out in left-to-right order', () => {
+    const tiles = ['p', 'i', 'n', 's', 't'];
+    const target = ['p', 'i', 'n'];
+    const shuffled = shuffleSoundTiles(tiles, target, 'en-NG::lit.L2.01::pin');
+
+    expect(shuffled).toHaveLength(tiles.length);
+    expect([...shuffled].sort()).toEqual([...tiles].sort());
+    expect(shuffled.slice(0, target.length)).not.toEqual(target);
   });
 });
